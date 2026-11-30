@@ -4,7 +4,7 @@ import type { Diagram, DiagramNode } from '@/content/types'
 
 const props = defineProps<{ diagram: Diagram }>()
 
-const NODE_W = 172
+const NODE_W = 184
 const NODE_H = 66
 const PAD = 24
 
@@ -70,7 +70,7 @@ function toneStroke(n: DiagramNode): string {
             :key="e.key"
             :d="e.d"
             pathLength="1"
-            class="edge"
+            class="arch-edge"
             :style="{ '--i': e.i }"
             marker-end="url(#arrow)"
           />
@@ -86,7 +86,7 @@ function toneStroke(n: DiagramNode): string {
           <text :x="e.mid.x" :y="e.mid.y - 8" text-anchor="middle" class="fill-muted font-mono text-[12px]">{{ e.label }}</text>
         </g>
 
-        <g v-for="(n, i) in diagram.nodes" :key="n.id" class="node" :style="{ '--i': i }">
+        <g v-for="(n, i) in diagram.nodes" :key="n.id" class="arch-node" :style="{ '--i': i }">
           <rect
             :x="n.x - NODE_W / 2"
             :y="n.y - NODE_H / 2"
@@ -113,41 +113,40 @@ function toneStroke(n: DiagramNode): string {
   </figure>
 </template>
 
-<style scoped>
-.edge {
+<style>
+/* Global (not scoped): reveal state lives on the <figure> via v-reveal. */
+.arch-edge {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
 
-.node {
+.arch-node {
   opacity: 0;
 }
 
-:global(.is-revealed) .edge {
+.is-revealed .arch-edge {
   animation: draw 900ms var(--ease-out) forwards;
   animation-delay: calc(var(--i) * 110ms + 200ms);
 }
 
-:global(.is-revealed) .node {
-  animation: node-in 500ms var(--ease-out) forwards;
+.is-revealed .arch-node {
+  animation: arch-node-in 500ms var(--ease-out) forwards;
   animation-delay: calc(var(--i) * 70ms);
 }
 
-:global(html:not(.reveal-ready)) .edge {
+html:not(.reveal-ready) .arch-edge {
   stroke-dashoffset: 0;
+  animation: none;
 }
 
-:global(html:not(.reveal-ready)) .node {
+html:not(.reveal-ready) .arch-node {
   opacity: 1;
+  animation: none;
 }
 
-@keyframes node-in {
+@keyframes arch-node-in {
   to {
     opacity: 1;
   }
-}
-
-.packet {
-  opacity: 0.9;
 }
 </style>

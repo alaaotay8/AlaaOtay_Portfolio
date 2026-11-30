@@ -99,7 +99,7 @@ const mitus: CaseStudy = {
     {
       kind: 'video',
       src: '/media/mitus-rehab-demo.mp4',
-      poster: 'mitus-rehab-poster',
+      poster: 'mitus-rehab-reco',
       caption: 'Rehab V4, « filmer une fois, voir chaque exercice ». Enregistré sur l’app de production avec un compte de clinique de démonstration.'
     },
     { kind: 'image', key: 'mitus-rehab-board', alt: 'Tableau Rehab listant les séances à revoir et les dossiers en attente de décision', caption: 'La journée de la clinique : séances à revoir, dossiers qui attendent une décision.' },
