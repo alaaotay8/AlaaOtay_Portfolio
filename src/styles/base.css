@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: oklch(var(--c-bg));
+    color: oklch(var(--c-text));
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background: oklch(var(--c-bg));
+    font-size: var(--step-0);
+    line-height: 1.6;
+    letter-spacing: 0.003em;
+    overflow-x: clip;
+  }
+
+  :root[data-theme='dark'] body {
+    line-height: 1.66;
+    letter-spacing: 0.008em;
+  }
+
+  /* Texture: hairline grid in dark, paper grain in light. Fixed, non-interactive, low contrast. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--texture-opacity);
+    background-image:
+      linear-gradient(oklch(var(--c-text)) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(var(--c-text)) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 120% 70% at 50% 0%, black 30%, transparent 85%);
+  }
+
+  :root[data-theme='light'] body::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 0 0.12 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    mask-image: none;
+    opacity: 0.16;
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background: oklch(var(--c-ember) / 0.35);
+    color: oklch(var(--c-text));
+  }
+
+  :focus-visible {
+    outline: 2px solid oklch(var(--c-ember));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(var(--c-muted));
+  }
+
+  .prose-measure {
+    max-width: var(--measure);
+  }
+
+  .rule {
+    border-color: oklch(var(--c-line) / 0.7);
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: oklch(var(--c-ember) / 0.55);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+
+  .link-underline:hover {
+    text-decoration-color: oklch(var(--c-ember));
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid oklch(var(--c-line) / 0.8);
+    border-radius: 999px;
+    color: oklch(var(--c-muted));
+    white-space: nowrap;
+  }
+
+  .live-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: oklch(var(--c-signal));
+    box-shadow: 0 0 0 0 oklch(var(--c-signal) / 0.6);
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+}
+
+/* Reveal on scroll (driven by v-reveal). Content is visible by default if JS fails. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 oklch(var(--c-signal) / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px oklch(var(--c-signal) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(var(--c-signal) / 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fill-rail {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* View transition for profile switch and route changes. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  :root {
+    --c-bg: 1 0 0;
+    --c-surface: 1 0 0;
+    --c-text: 0.2 0.01 70;
+    --c-muted: 0.42 0.01 70;
+    --c-line: 0.8 0.01 70;
+    --c-ember: 0.5 0.17 38;
+  }
+
+  body::before,
+  .site-chrome,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+}

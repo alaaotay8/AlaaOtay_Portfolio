@@ -1,37 +1,43 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `oklch(var(--c-${name}) / <alpha-value>)`
+
 export default {
-  darkMode: 'class',
-  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+  darkMode: ['selector', '[data-theme="dark"]'],
+  content: ['./index.html', './src/**/*.{vue,ts}'],
   theme: {
     extend: {
       colors: {
-        //Generate your palette in https://uicolors.app/create
-        primary: {
-          50: '#f2f5fc',
-          100: '#e2e9f7',
-          200: '#cbd7f2',
-          300: '#a8bfe8',
-          400: '#7e9ddc',
-          500: '#607ed2',
-          600: '#4b63c5',
-          700: '#4152b4',
-          800: '#3a4593',
-          900: '#333c75',
-          950: '#232748'
-        },
-        base: {
-          50: '#f6f6f6',
-          100: '#e7e7e7',
-          200: '#d1d1d1',
-          300: '#b0b0b0',
-          400: '#888888',
-          500: '#6d6d6d',
-          600: '#5d5d5d',
-          700: '#4f4f4f',
-          800: '#454545',
-          900: '#3d3d3d',
-          950: '#000000'
-        }
+        bg: token('bg'),
+        surface: token('surface'),
+        'surface-2': token('surface-2'),
+        line: token('line'),
+        ink: token('text'),
+        muted: token('muted'),
+        faint: token('faint'),
+        ember: token('ember'),
+        'on-ember': token('on-ember'),
+        signal: token('signal'),
+        console: token('console'),
+        'console-ink': token('console-text')
+      },
+      fontFamily: {
+        display: ['var(--font-display)'],
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-mono)']
+      },
+      fontSize: {
+        'step--1': 'var(--step--1)',
+        'step-0': 'var(--step-0)',
+        'step-1': 'var(--step-1)',
+        'step-2': 'var(--step-2)',
+        'step-3': 'var(--step-3)',
+        'step-4': 'var(--step-4)'
+      },
+      spacing: {
+        section: 'var(--space-section)'
+      },
+      transitionTimingFunction: {
+        out: 'var(--ease-out)'
       }
     }
   },

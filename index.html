@@ -1,17 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/public/favicon.svg" sizes="180x180"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AlaaOtay Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Alaa Otay · Full-stack & AI engineer, CTO at Mitus AI</title>
     <meta
       name="description"
-      content="Welcome to Alaa’s portfolio—step into the world of innovative web and AI development, where creativity meets cutting-edge technology. Discover projects, skills, and the journey of a passionate full-stack engineer harnessing artificial intelligence to shape the future of the web"
+      content="Full-stack and AI engineer who takes products from architecture to production: frontend, backend, AI agents, computer vision, n8n automation, security and DevOps. CTO at Mitus AI."
     />
+    <meta name="author" content="Alaa Otay" />
+    <meta name="theme-color" content="#100f0d" />
+    <link rel="canonical" href="https://alaaotay.netlify.app/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href="https://alaaotay.netlify.app/" />
+    <link rel="alternate" hreflang="fr" href="https://alaaotay.netlify.app/" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Alaa Otay" />
+    <meta property="og:title" content="Alaa Otay · Full-stack & AI engineer, CTO at Mitus AI" />
+    <meta
+      property="og:description"
+      content="One engineer from the first diagram to production: AI agents, computer vision, n8n automation, full-stack and DevOps."
+    />
+    <meta property="og:url" content="https://alaaotay.netlify.app/" />
+    <meta property="og:image" content="https://alaaotay.netlify.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Set theme before first paint: stored choice, else system preference.
+      ;(function () {
+        var t = null
+        try { t = localStorage.getItem('ao.theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3eee4')
+      })()
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Alaa Otay",
+          "jobTitle": "CTO, Mitus AI · Full-stack & AI engineer",
+          "worksFor": { "@type": "Organization", "name": "Mitus AI", "url": "https://mitus.ai" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "ISIMM, University of Monastir" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Monastir", "addressCountry": "TN" },
+          "url": "https://alaaotay.netlify.app",
+          "sameAs": ["https://www.linkedin.com/in/alaa-otay8", "https://github.com/alaaotay8"],
+          "knowsAbout": ["Full-stack development", "AI agents", "Computer vision", "n8n automation", "DevOps", "FastAPI", "Vue", "React"]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui">
+        Alaa Otay, full-stack &amp; AI engineer. Email alaaotay8@gmail.com ·
+        <a href="https://www.linkedin.com/in/alaa-otay8">LinkedIn</a> · <a href="/cv_en.pdf">CV (PDF)</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,0 +1,111 @@
+import type { ProcessStep, Service } from '../types'
+
+export const services: Service[] = [
+  {
+    id: 'automation',
+    name: 'Automation sprint',
+    forWho: 'Teams losing hours to manual ops work',
+    outcome: 'One painful process mapped and automated in n8n, with error branches, alerts and an audit log.',
+    includes: ['Process map and time-saved estimate', 'n8n workflows with error handling', 'Alerts to Slack, Discord or email', 'Docs and a recorded walkthrough'],
+    timeline: '1–2 weeks',
+    price: '',
+    proof: '14 h of ops time saved per week in a production trial'
+  },
+  {
+    id: 'agents',
+    name: 'AI assistant on your data',
+    forWho: 'Support, sales or ops teams answering the same questions',
+    outcome: 'A RAG assistant or agent over your docs and tools, on web, WhatsApp or voice, with a human review queue and a cost ledger.',
+    includes: ['Ingestion from Drive, Notion or PDFs', 'An eval set and a quality score', 'Guardrails and escalation to a human', 'Usage and cost dashboard'],
+    timeline: '2–3 weeks',
+    price: '',
+    proof: '91% answer quality; 1,042 AI calls for $0.24'
+  },
+  {
+    id: 'mvp',
+    name: 'MVP sprint',
+    forWho: 'Founders with a validated idea and no engineering team',
+    outcome: 'A scoped web app built and deployed: auth, database, admin, real-time features, tests and CI.',
+    includes: ['Architecture and data model', 'Vue or React frontend', 'FastAPI or Node on Postgres', 'Deploy, monitoring and handover'],
+    timeline: '4–6 weeks',
+    price: '',
+    proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo'
+  },
+  {
+    id: 'rescue',
+    name: 'Production rescue',
+    forWho: 'Apps or pipelines that break, leak or silently stop',
+    outcome: 'An audit, fixes for the critical issues, then tests, monitoring and runbooks so it stays fixed.',
+    includes: ['Code and infra audit, ranked', 'Fixes for critical and high issues', 'Tests and alerts on failure paths', 'Runbook for your team'],
+    timeline: '1–3 weeks',
+    price: '',
+    proof: 'A 5-month silent outage recovered with 0 data lost'
+  },
+  {
+    id: 'gtm',
+    name: 'GTM engineering',
+    forWho: 'Startups that need pipeline without a sales-ops hire',
+    outcome: 'Lead sourcing, scoring, enrichment and multi-channel sequences wired into your CRM, with consent and deliverability guards.',
+    includes: ['ICP and a scoring rubric', 'Enrichment and list building', 'Sequences with reply classification', 'CRM sync and funnel dashboard'],
+    timeline: '2–4 weeks',
+    price: '',
+    proof: '128 cold emails, 0 bounces; a UCLA call booked in 4 days'
+  },
+  {
+    id: 'fractional',
+    name: 'Fractional CTO',
+    forWho: 'Early teams that need technical leadership part-time',
+    outcome: 'Architecture, release process, security and hiring for a young product, a few days a week.',
+    includes: ['Architecture and roadmap reviews', 'Release process, CI and monitoring', 'Security review and secret hygiene', 'Hiring loops and mentoring'],
+    timeline: 'Monthly',
+    price: '',
+    proof: 'Release owner at Mitus AI; ran an intern hiring pipeline'
+  },
+  {
+    id: 'founding',
+    name: 'Founding engineer',
+    forWho: 'Seed to Series A teams',
+    outcome: 'Full-time, remote or relocating. I own a product surface end to end, from customer call to on-call.',
+    includes: ['Product discovery with users', 'Full-stack and AI delivery', 'Production ownership and on-call', 'GTM automation around the product'],
+    timeline: 'Full-time',
+    price: '',
+    proof: '1,745 commits and 387 PRs in 12 months at Mitus AI'
+  },
+  {
+    id: 'roles',
+    name: 'Roles I am targeting',
+    forWho: 'Product companies and enterprise AI teams',
+    outcome: 'Full-stack engineer, AI or ML engineer, platform or automation engineer, forward-deployed engineer.',
+    includes: ['AI product engineering: LLMs, agents, computer vision', 'Full-stack product teams in TypeScript and Python', 'Platform, automation and internal tools', 'Customer-facing solutions engineering'],
+    timeline: 'Full-time',
+    price: '',
+    proof: 'Software engineering degree, ISIMM, 2026'
+  }
+]
+
+export const process: ProcessStep[] = [
+  {
+    index: '01',
+    title: 'Scope',
+    body: 'A free 30-minute call, then a written scope: the problem, the success metric, what is in and out, the timeline and a fixed price.',
+    artifact: 'Scope document'
+  },
+  {
+    index: '02',
+    title: 'Build',
+    body: 'Short cycles with a demo every week on a staging link. You see working software, not status updates.',
+    artifact: 'Weekly demo + changelog'
+  },
+  {
+    index: '03',
+    title: 'Harden',
+    body: 'Tests on the failure paths, a security review, monitoring and alerts before anything touches real users.',
+    artifact: 'Test report + security checklist'
+  },
+  {
+    index: '04',
+    title: 'Hand over',
+    body: 'You own every account, repository, workflow and prompt. Docs, runbooks and a recorded walkthrough included.',
+    artifact: 'Runbook + walkthrough video'
+  }
+]

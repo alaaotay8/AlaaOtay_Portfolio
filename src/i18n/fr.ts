@@ -1,0 +1,167 @@
+import type { Messages } from './en'
+
+const fr: Messages = {
+  a11y: {
+    skip: 'Aller au contenu',
+    menu: 'Menu',
+    close: 'Fermer',
+    external: 's’ouvre dans un nouvel onglet'
+  },
+  nav: {
+    work: 'Projets',
+    cycle: 'Cycle complet',
+    services: 'Services',
+    experience: 'Parcours',
+    contact: 'Contact',
+    cv: 'CV',
+    home: 'Accueil'
+  },
+  status: {
+    open: 'Disponible',
+    local: 'heure locale',
+    prod: 'Mitus AI en production',
+    proof: 'Preuves, mesurées par rapport à l’existant'
+  },
+  switcher: {
+    label: 'Je viens en tant que',
+    reset: 'Tout afficher'
+  },
+  section: {
+    work: 'Projets',
+    cycle: 'Cycle complet',
+    services: 'Services',
+    process: 'Méthode',
+    story: 'Production',
+    experience: 'Parcours',
+    faq: 'Questions',
+    contact: 'Contact'
+  },
+  work: {
+    readCase: 'Lire l’étude de cas',
+    more: 'Autres projets',
+    moreIntro: 'Projets plus courts, travaux antérieurs et prototypes.',
+    role: 'Rôle',
+    stack: 'Stack',
+    period: 'Quand'
+  },
+  cycle: {
+    title: 'De l’architecture à la production, un seul responsable',
+    intro:
+      'La plupart des projets bloquent aux passages de relais entre design, frontend, backend, données, IA et ops. Je couvre chaque étape moi-même, et chacune renvoie à une preuve.',
+    proof: 'Preuve'
+  },
+  services: {
+    includes: 'Inclus',
+    timeline: 'Délai',
+    price: 'Prix',
+    priceFallback: 'Prix fixe après un appel de cadrage gratuit',
+    proof: 'Preuve',
+    cta: 'Commencer par un appel de cadrage'
+  },
+  process: {
+    title: 'Comment se déroule un projet',
+    intro: 'Quatre étapes, chacune avec un livrable à lire, tester ou garder.',
+    artifact: 'Livrable'
+  },
+  story: {
+    lesson: 'Ce qui a changé'
+  },
+  experience: {
+    title: 'Parcours',
+    education: 'Formation',
+    languages: 'Langues',
+    certifications: 'Certifications',
+    present: 'auj.',
+    downloadCv: 'Télécharger le CV (PDF)',
+    viewCv: 'CV en page web'
+  },
+  faq: {
+    title: 'Questions fréquentes'
+  },
+  contact: {
+    email: 'E-mail',
+    copy: 'Copier',
+    copied: 'Copié',
+    or: 'ou écrivez ici',
+    reply: 'Réponse sous un jour ouvré',
+    name: 'Nom',
+    namePh: 'Votre nom',
+    emailLabel: 'E-mail',
+    emailPh: "vous{'@'}entreprise.com",
+    about: 'C’est à propos de',
+    topics: {
+      project: 'Un projet',
+      role: 'Un poste',
+      other: 'Autre chose'
+    },
+    message: 'Message',
+    messagePh: 'Le problème, le délai, et un lien si vous en avez un.',
+    send: 'Envoyer',
+    sending: 'Envoi',
+    sent: 'Envoyé. Je réponds sous un jour ouvré.',
+    error: 'L’envoi a échoué. Écrivez-moi directement par e-mail.',
+    cooldown: 'Message envoyé récemment. Prochain envoi possible dans {time}.',
+    invalid: 'Ajoutez votre nom, un e-mail valide et un message.'
+  },
+  caseStudy: {
+    back: 'Tous les projets',
+    context: 'Contexte',
+    role: 'Mon rôle',
+    constraints: 'Contraintes',
+    architecture: 'Architecture',
+    built: 'Ce que j’ai construit',
+    decisions: 'Décisions et compromis',
+    reliability: 'Évaluation et fiabilité',
+    results: 'Résultats',
+    media: 'Dans le produit',
+    next: 'La suite que je proposerais',
+    nextCase: 'Étude de cas suivante',
+    links: 'Liens',
+    notFound: 'Cette étude de cas n’existe pas.',
+    play: 'Lire la vidéo de démo',
+    videoError: 'La vidéo n’a pas pu se charger.'
+  },
+  palette: {
+    open: 'Rechercher ou aller à',
+    placeholder: 'Tapez une commande ou une recherche',
+    navigate: 'Aller à',
+    profiles: 'Voir en tant que',
+    cases: 'Études de cas',
+    settings: 'Réglages',
+    theme: 'Thème clair / sombre',
+    language: 'Switch to English',
+    cv: 'Télécharger le CV',
+    copyEmail: 'Copier l’adresse e-mail',
+    empty: 'Aucun résultat',
+    hint: 'Entrée pour choisir, Échap pour fermer'
+  },
+  theme: {
+    toLight: 'Passer au thème clair',
+    toDark: 'Passer au thème sombre'
+  },
+  lang: {
+    label: 'Langue',
+    switch: 'English'
+  },
+  cv: {
+    title: 'CV',
+    print: 'Imprimer ou enregistrer en PDF',
+    pdf: 'Télécharger le PDF',
+    summary: 'Résumé',
+    selected: 'Projets choisis',
+    skills: 'Compétences',
+    contact: 'Contact'
+  },
+  notFound: {
+    title: 'Rien ici.',
+    body: 'La page a été déplacée ou n’a jamais existé.',
+    home: 'Retour à l’accueil'
+  },
+  footer: {
+    built: 'Conçu et développé par Alaa Otay avec Vue 3, TypeScript et Tailwind. Aucun traceur.',
+    updated: 'Mis à jour',
+    top: 'Haut de page'
+  }
+}
+
+export default fr

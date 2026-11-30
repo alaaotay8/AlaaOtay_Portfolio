@@ -1,0 +1,181 @@
+import type { About, Education, Faq, Job, Story } from '../types'
+
+export const about: About = {
+  name: 'Alaa Otay',
+  role: 'Full-stack & AI engineer · CTO, Mitus AI',
+  location: 'Monastir, Tunisia',
+  timezone: 'UTC+1',
+  availability: 'Open to freelance projects and full-time roles',
+  bio: [
+    'I build software the way an owner would: decide what to build, design it, write it, ship it, watch it in production and fix it at 2 am if I have to.',
+    'In 2026 that meant leading engineering at Mitus AI, tech-leading a medical wearable platform, and running 140 automations for a health-tech company, while finishing a software engineering degree with a thesis measured in production.'
+  ],
+  portraitAlt: 'Portrait of Alaa Otay',
+  languages: [
+    { name: 'Arabic', level: 'Native' },
+    { name: 'English', level: 'Fluent' },
+    { name: 'French', level: 'Fluent' }
+  ],
+  certifications: [
+    { title: 'Generative AI learning path', issuer: 'Google Cloud', date: '2025-02' },
+    { title: 'Vue.js', issuer: 'Independent study', date: '2024-09' },
+    { title: 'Laravel', issuer: 'Brightcoding', date: '2024-01' }
+  ]
+}
+
+export const story: Story = {
+  kicker: 'Production story',
+  title: 'The data pipeline that had been dead for five months',
+  lede: 'In June 2026, working alone, I found that the eSteps sensor-data collector had stopped months earlier without a single alert. The insoles kept recording. The cloud had stopped listening.',
+  timeline: [
+    { at: 'Detect', text: 'Spotted the gap between what phones recorded and what the cloud stored.' },
+    { at: 'Trace', text: 'Followed the break across the MQTT broker, the Python collector and Parse.' },
+    { at: 'Fix', text: '11 pull requests across 6 repositories: collector, safe-to-retry ingest, alerts.' },
+    { at: 'Secure', text: 'Closed 3 security holes and rotated 4 credentials found on the way.' },
+    { at: 'Recover', text: 'Backfilled 156 accounts with a guarded migration script: dry run, batches, audit log.' }
+  ],
+  results: [
+    { value: '11', label: 'pull requests in 6 repos' },
+    { value: '156', label: 'accounts backfilled' },
+    { value: '0', label: 'data lost', tone: 'signal' }
+  ],
+  lesson: 'Silence is a failure mode. Every pipeline I build now alerts when data stops arriving, not only when something throws.'
+}
+
+export const experience: Job[] = [
+  {
+    company: 'Mitus AI · eSteps Health',
+    place: 'Remote',
+    role: 'CTO, Mitus AI · previously tech lead, eSteps care platform',
+    start: '2026-05',
+    end: null,
+    summary: 'Engineering lead and release owner for a sports and rehab computer-vision platform; tech lead on a smart-insole medical platform.',
+    highlights: [
+      'Shipped Rehab “Record once”, the Ask MITUS voice assistant on Claude and a GPU computer-vision engine',
+      'Player scans 115× faster (61.6 min → 32 s); first-load JavaScript −36%',
+      '1,745 commits, 387 pull requests and 81 release notes in twelve months',
+      'eSteps platform: 1,325 of 1,325 tests green at deploy; mobile releases 1.0.47 → 1.0.61',
+      'Built 140 n8n workflows across 17 systems and a Claude Code toolkit of 49 skills for the team',
+      'Supervised an intern and ran the intern hiring pipeline'
+    ],
+    stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'Postgres', 'PyTorch', 'Azure', 'n8n', 'Claude API']
+  },
+  {
+    company: 'eSteps Health',
+    place: 'Monastir · remote',
+    role: 'Software engineer, engineering thesis (ES-OPS-09)',
+    start: '2026-02',
+    end: '2026-07',
+    summary: 'Designed and built an AI operations control plane for five n8n pipelines, measured in a 4-week production trial.',
+    highlights: [
+      'Lead processing −52%, log review −76%, critical response 4–8 h → 47 min',
+      '14 h of ops time saved per week; 1,042 AI calls for $0.24',
+      '847 production callbacks with 0 duplicates; 9 of 10 OWASP API risks tested'
+    ],
+    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'n8n', 'Gemini', 'Vue 3', 'Docker']
+  },
+  {
+    company: 'Novalize (Nexilan Agency)',
+    place: 'Switzerland · remote',
+    role: 'Backend engineer intern',
+    start: '2025-07',
+    end: '2025-09',
+    summary: 'Backend features for client applications at a Swiss digital agency.',
+    highlights: [
+      'FastAPI services with Supabase (Postgres, Auth, Storage)',
+      'Nearby-driver search, WebSocket location tracking and driver notifications for a ride-hailing backend'
+    ],
+    stack: ['FastAPI', 'Supabase', 'WebSockets']
+  },
+  {
+    company: '5DS',
+    place: 'France · remote',
+    role: 'Backend engineer intern',
+    start: '2025-06',
+    end: '2025-08',
+    summary: 'Backend microservices for ComptaHub, an accounting SaaS.',
+    highlights: [
+      'Auth service with JWT, OAuth2 (Google, LinkedIn) and RBAC',
+      'Real-time dashboards on PostgreSQL LISTEN/NOTIFY; async Excel export with live progress',
+      'Docker, GitLab CI, SonarQube and OWASP checks in an Agile Scrum team'
+    ],
+    stack: ['FastAPI', 'PostgreSQL', 'Docker', 'GitLab CI']
+  },
+  {
+    company: 'Yes2Dev',
+    place: 'Medenine, Tunisia',
+    role: 'Web developer intern',
+    start: '2024-07',
+    end: '2024-08',
+    summary: 'A full restaurant management system.',
+    highlights: ['Ordering, booking and an admin dashboard with RBAC and sales analytics'],
+    stack: ['Laravel', 'MySQL', 'Bootstrap']
+  }
+]
+
+export const education: Education[] = [
+  {
+    degree: 'Engineering degree in Software Engineering',
+    school: 'ISIMM, University of Monastir',
+    place: 'Monastir, Tunisia',
+    start: '2021-09',
+    end: '2026-07',
+    detail: 'Thesis ES-OPS-09, an AI operations control plane, defended July 2026.'
+  },
+  {
+    degree: 'Baccalaureate in Technical Sciences',
+    school: 'Technical high school',
+    place: 'Medenine, Tunisia',
+    start: '2017-09',
+    end: '2021-07',
+    detail: 'With honours, 16.65 / 20.'
+  }
+]
+
+export const faq: Faq[] = [
+  {
+    id: 'freelanceAvailability',
+    q: 'Do you take freelance projects alongside your role?',
+    a: 'Yes, scoped ones. I keep only a few builds running at a time so each gets full attention, and I never reuse an employer’s or a client’s code.'
+  },
+  {
+    id: 'pricing',
+    q: 'How do you price?',
+    a: 'A fixed price per scope, agreed before work starts, after a free 30-minute call. Paid in milestones. No hourly meter running.'
+  },
+  {
+    id: 'scope',
+    q: 'Can one person really cover design, frontend, backend, AI and DevOps?',
+    a: 'For products from MVP to early scale, yes, and it is usually faster because nothing gets lost in hand-offs. I did exactly that on Mitus AI, the eSteps platform and Conductores Unidos. If a project needs a specialist (native iOS, a full brand identity), I say so in the scope.'
+  },
+  {
+    id: 'ownership',
+    q: 'Who owns the code and the accounts?',
+    a: 'You do. Everything lives in your accounts or is transferred at handover: repositories, cloud, n8n, API keys, prompts and docs.'
+  },
+  {
+    id: 'stack',
+    q: 'Which stack do you use?',
+    a: 'Python (FastAPI) or TypeScript (Node) on Postgres or Supabase, Vue or React on the front, n8n for automation, Claude, Gemini or OpenAI for AI, Docker on Azure, AWS or a VPS. If you already have a stack, I work in yours.'
+  },
+  {
+    id: 'timezone',
+    q: 'Where are you, and when are you online?',
+    a: 'Monastir, Tunisia, UTC+1 all year. Full overlap with Europe, most of the day with the Gulf, and US East Coast mornings.'
+  },
+  {
+    id: 'nda',
+    q: 'Can I see the code of your employer and client work?',
+    a: 'No. That code stays private, and this site shows outcomes, architecture and public material only. I am happy to walk through my own repositories or do a live technical session.'
+  },
+  {
+    id: 'startupRole',
+    q: 'Would you join a startup full-time?',
+    a: 'Yes, as a founding or early engineer, if the problem is real and the team ships. Remote or relocating.'
+  },
+  {
+    id: 'relocation',
+    q: 'Are you open to full-time roles and relocation?',
+    a: 'Yes. Remote with EU or Gulf hours, or relocation. My CV is on this site as a PDF and as a printable page.'
+  }
+]

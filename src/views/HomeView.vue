@@ -1,27 +1,49 @@
-<template>
-  <div data-aos="fade-up">
-    <HeroSection />
-  </div>
-  <div data-aos="fade-up" data-aos-delay="80">
-    <ExperienceSection />
-  </div>
-  <div data-aos="fade-up" data-aos-delay="90">
-    <ProjectsSection />
-  </div>
-  <div data-aos="fade-up" data-aos-delay="100">
-    <AboutSection />
-  </div>
-  <div data-aos="fade-up" data-aos-delay="110">
-    <ContactSection />
-  </div>
-</template>
+<script setup lang="ts">
+import { computed, watchEffect, type Component } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useContent } from '@/content'
+import { useProfile } from '@/composables/useProfile'
+import { setPageMeta } from '@/composables/meta'
+import type { SectionId } from '@/content/types'
+import HeroSection from '@/components/sections/HeroSection.vue'
+import WorkSection from '@/components/sections/WorkSection.vue'
+import CycleSection from '@/components/sections/CycleSection.vue'
+import ServicesSection from '@/components/sections/ServicesSection.vue'
+import ProcessSection from '@/components/sections/ProcessSection.vue'
+import StorySection from '@/components/sections/StorySection.vue'
+import ExperienceSection from '@/components/sections/ExperienceSection.vue'
+import FaqSection from '@/components/sections/FaqSection.vue'
+import ContactSection from '@/components/sections/ContactSection.vue'
 
-<script lang="ts" setup>
-import HeroSection from '@/components/home/HeroSection.vue'
-import ExperienceSection from '@/components/home/ExperienceSection.vue'
-import ProjectsSection from '@/components/home/ProjectsSection.vue'
-import AboutSection from '@/components/home/AboutSection.vue'
-import ContactSection from '@/components/home/ContactSection.vue'
+const SECTION_COMPONENTS: Readonly<Record<SectionId, Component>> = {
+  work: WorkSection,
+  cycle: CycleSection,
+  services: ServicesSection,
+  process: ProcessSection,
+  story: StorySection,
+  experience: ExperienceSection,
+  faq: FaqSection,
+  contact: ContactSection
+}
+
+const route = useRoute()
+const router = useRouter()
+const content = useContent()
+const { id, config } = useProfile(router)
+
+const sections = computed(() =>
+  config.value.sections.map((s, i) => ({ id: s, index: String(i + 1).padStart(2, '0'), component: SECTION_COMPONENTS[s] }))
+)
+
+watchEffect(() => {
+  const copy = content.value.profiles[id.value]
+  setPageMeta(copy.seoTitle, copy.seoDescription, route.path)
+})
 </script>
 
-<style></style>
+<template>
+  <div>
+    <HeroSection />
+    <component :is="s.component" v-for="s in sections" :key="s.id" :index="s.index" />
+  </div>
+</template>

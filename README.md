@@ -129,13 +129,13 @@ Hi, I’m **Alaa Otay** – a passionate developer specializing in modern web ap
 I thrive on building robust, accessible, and visually appealing websites.  
 Always eager to learn, collaborate, and take on new challenges!
 
-- 💼 [LinkedIn](https://www.linkedin.com/in/alaa-otay8/)
-- 🌐 [Portfolio Website](#)
-- 📫 Contact: [alaaotay8@gamil.com](mailto:alaaotay8@gamil.com)
+- 💼 [LinkedIn](https://linkedin.com/in/alaa-otay8)
+- 🌐 [Portfolio Website](https://alaaotay.netlify.app)
+- 📫 Contact: [alaaotay8@gmail.com](mailto:alaaotay8@gmail.com)
 - 💬 WhatsApp: [+216 54056747](https://wa.me/+21654056747)
 
 ---
-
++
 ## 📝 License
 
 This project is licensed under the [MIT License](LICENSE).
