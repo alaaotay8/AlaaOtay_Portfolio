@@ -32,3 +32,10 @@ export function formatFigure(n: number, f: Figure): string {
   const grouped = f.group ? int.replace(/\B(?=(\d{3})+(?!\d))/g, f.group) : int
   return `${f.prefix}${grouped}${frac ? f.decimal + frac : ''}${f.suffix}`
 }
+
+/** True for single figures worth counting up; false for zero, ranges ("1–3 min") and transitions ("4 → 2"). */
+export function isAnimatable(raw: string): boolean {
+  const f = parseFigure(raw)
+  if (!f || f.target === 0) return false
+  return !/\d/.test(f.suffix)
+}

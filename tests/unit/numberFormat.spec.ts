@@ -39,3 +39,17 @@ describe('formatFigure', () => {
     if (p) expect(formatFigure(1000, p)).toBe('1,000')
   })
 })
+
+describe('isAnimatable', () => {
+  it.each([
+    ['1,325', true],
+    ['−52%', true],
+    ['0', false],
+    ['1–3 min', false],
+    ['4 → 2', false],
+    ['n/a', false]
+  ])('%s → %s', async (raw, expected) => {
+    const { isAnimatable } = await import('@/lib/figure')
+    expect(isAnimatable(raw)).toBe(expected)
+  })
+})

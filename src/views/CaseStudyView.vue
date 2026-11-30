@@ -5,7 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
 import { PROFILES, profilePath } from '@/content/profiles'
 import { useProfile } from '@/composables/useProfile'
-import { setPageMeta } from '@/composables/meta'
+import { setPageMeta, setRobots } from '@/composables/meta'
+import { useProfileCtas } from '@/composables/useCtas'
 import ArchDiagram from '@/components/ui/ArchDiagram.vue'
 import ProofLedger from '@/components/ui/ProofLedger.vue'
 import MediaImage from '@/components/ui/MediaImage.vue'
@@ -30,11 +31,15 @@ const nextProject = computed(() => {
   return content.value.projects.find((p) => p.slug === nextSlug)
 })
 
-const primaryCta = computed(() => content.value.profiles[profileId.value].ctas[0])
+const ctas = useProfileCtas(profileId)
+const primaryCta = computed(() => ctas.value.find((c) => !c.download) ?? ctas.value[0])
 
 watchEffect(() => {
   if (study.value && project.value) {
     setPageMeta(`${project.value.title} · ${study.value.headline} · Alaa Otay`, study.value.context.slice(0, 155), route.path)
+  } else {
+    setPageMeta(`404 · ${t('caseStudy.notFound')}`, t('notFound.body'), route.path)
+    setRobots(false)
   }
 })
 </script>
@@ -181,6 +186,6 @@ watchEffect(() => {
 
   <section v-else class="container-x py-section">
     <p class="font-display text-step-3">{{ t('caseStudy.notFound') }}</p>
-    <RouterLink to="/" class="link-underline mt-6 inline-block">{{ t('notFound.home') }}</RouterLink>
+    <RouterLink :to="home" class="link-underline mt-6 inline-block">{{ t('notFound.home') }}</RouterLink>
   </section>
 </template>

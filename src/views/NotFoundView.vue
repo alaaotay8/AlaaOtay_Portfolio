@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { watchEffect } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { onMounted } from 'vue'
+import { setPageMeta, setRobots } from '@/composables/meta'
 
 const { t } = useI18n()
-onMounted(() => {
-  document.title = `404 · Alaa Otay`
+const route = useRoute()
+watchEffect(() => {
+  setPageMeta(`404 · ${t('notFound.title')} · Alaa Otay`, t('notFound.body'), route.path)
+  setRobots(false)
 })
 </script>
 

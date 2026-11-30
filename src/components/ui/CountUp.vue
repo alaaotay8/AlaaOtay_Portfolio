@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { formatFigure, parseFigure } from '@/lib/figure'
+import { formatFigure, isAnimatable, parseFigure } from '@/lib/figure'
 
 /** Counts the numeric part of a figure up from zero once it scrolls into view. Final text is always the exact source string. */
 const props = defineProps<{ value: string }>()
@@ -13,7 +13,7 @@ const DURATION = 1100
 
 function run(): void {
   const fig = parseFigure(props.value)
-  if (!fig || fig.target === 0) return
+  if (!fig || !isAnimatable(props.value)) return
   const start = performance.now()
   const tick = (now: number): void => {
     const t = Math.min(1, (now - start) / DURATION)
@@ -26,12 +26,13 @@ function run(): void {
 onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const fig = parseFigure(props.value)
-  if (reduced || !fig || fig.target === 0 || typeof IntersectionObserver === 'undefined' || !el.value) return
+  if (reduced || !fig || !isAnimatable(props.value) || typeof IntersectionObserver === 'undefined' || !el.value) return
   display.value = formatFigure(0, fig)
   observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return
       observer?.disconnect()
+      observer = null
       run()
     },
     { threshold: 0.4 }
@@ -43,7 +44,9 @@ watch(
   () => props.value,
   (v) => {
     cancelAnimationFrame(frame)
-    display.value = v
+    const fig = parseFigure(v)
+    // Still waiting to scroll into view: keep the zero seed so the count-up does not flash.
+    display.value = observer && fig && isAnimatable(v) ? formatFigure(0, fig) : v
   }
 )
 

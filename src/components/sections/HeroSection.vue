@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
 import { PROFILES } from '@/content/profiles'
-import { LINKS } from '@/content/links'
+import { useProfileCtas } from '@/composables/useCtas'
 import { useProfile } from '@/composables/useProfile'
 import { useClock } from '@/composables/useClock'
 import ProfileSwitcher from './ProfileSwitcher.vue'
@@ -19,20 +19,21 @@ const { id } = useProfile(router)
 const time = useClock(locale)
 
 const copy = computed(() => content.value.profiles[id.value])
-const ctas = computed(() =>
-  copy.value.ctas.map((c) => (c.download ? { ...c, href: locale.value === 'fr' ? LINKS.cv.fr : LINKS.cv.en } : c))
-)
+const ctas = useProfileCtas(id)
 const metrics = computed(() => PROFILES[id.value].metrics.map((m) => content.value.metrics[m]))
 
 /** Headline split into words; words belonging to the accent phrase are coloured. */
 const words = computed(() => {
   const { headline, accent } = copy.value
-  const at = headline.lastIndexOf(accent)
-  const before = at >= 0 ? headline.slice(0, at) : headline
-  const tail = at >= 0 ? accent : ''
-  const plain = before.split(/\s+/).filter(Boolean).map((w) => ({ w, accent: false }))
-  const lit = tail.split(/\s+/).filter(Boolean).map((w) => ({ w, accent: true }))
-  return [...plain, ...lit]
+  const at = accent ? headline.lastIndexOf(accent) : -1
+  const split = (text: string, isAccent: boolean): { w: string; accent: boolean }[] =>
+    text.split(/\s+/).filter(Boolean).map((w) => ({ w, accent: isAccent }))
+  if (at < 0) return split(headline, false)
+  return [
+    ...split(headline.slice(0, at), false),
+    ...split(accent, true),
+    ...split(headline.slice(at + accent.length), false)
+  ]
 })
 </script>
 

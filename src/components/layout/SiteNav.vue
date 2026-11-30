@@ -105,15 +105,15 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
       </button>
     </nav>
 
-    <div v-show="menuOpen" id="mobile-menu" class="container-x pb-6 lg:hidden">
+    <div v-show="menuOpen" id="mobile-menu" class="container-x pb-6 lg:hidden" @keydown.esc="menuOpen = false">
       <ul class="grid gap-1 border-t rule pt-4">
         <li v-for="l in links" :key="l.key">
-          <RouterLink :to="l.to" class="flex min-h-12 items-center justify-between font-display text-2xl">
+          <RouterLink :to="l.to" class="flex min-h-12 items-center justify-between font-display text-2xl" @click="menuOpen = false">
             {{ l.label }}<span aria-hidden="true" class="text-faint">→</span>
           </RouterLink>
         </li>
         <li>
-          <button type="button" class="mt-3 flex min-h-12 w-full items-center justify-between rounded-full border border-line px-5 text-muted" @click="palette.show()">
+          <button type="button" class="mt-3 flex min-h-12 w-full items-center justify-between rounded-full border border-line px-5 text-muted" @click="(menuOpen = false), palette.show()">
             {{ t('palette.open') }} <span aria-hidden="true">⌕</span>
           </button>
         </li>
