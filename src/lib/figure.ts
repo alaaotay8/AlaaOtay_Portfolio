@@ -8,9 +8,9 @@ export interface Figure {
   decimal: string
 }
 
-const PATTERN = /^(\D*?)(\d[\d.,   ]*\d|\d)(.*)$/s
+const PATTERN = /^(\D*?)(\d[\d.,\u00a0\u202f ]*\d|\d)(.*)$/s
 const DECIMAL_TAIL = /[.,](\d{1,2})$/
-const GROUP_CHAR = /[.,   ]/
+const GROUP_CHAR = /[.,\u00a0\u202f ]/
 
 export function parseFigure(raw: string): Figure | null {
   const m = PATTERN.exec(raw)
