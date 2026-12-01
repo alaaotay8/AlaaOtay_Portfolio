@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
@@ -8,8 +8,6 @@ import { useProfile } from '@/composables/useProfile'
 import type { Project } from '@/content/types'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
 import ProjectVisual from './ProjectVisual.vue'
-import DemoReel from '@/components/ui/DemoReel.vue'
-import { FEATURED_VIDEOS } from '@/content/videos'
 import { frameAspect } from '@/lib/frameAspect'
 
 const { t } = useI18n()
@@ -34,6 +32,11 @@ const rest = computed(() => {
   })
 })
 const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.value].ranking.includes(p.slug)))
+/** More work stays open but short: two rows of three (three items on a phone) until the visitor asks for the rest. */
+const MORE_VISIBLE = 6
+const MORE_VISIBLE_PHONE = 3
+const showAllMore = ref(false)
+const moreShown = computed(() => (showAllMore.value ? more.value : more.value.slice(0, MORE_VISIBLE)))
 
 </script>
 
@@ -115,48 +118,37 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
       </article>
     </div>
 
-    <!-- Product demos -->
-    <div class="mt-20 lg:mt-24" v-reveal>
-      <div class="mb-6 grid gap-3 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-7">
-          <p class="eyebrow">{{ t('demo.label') }}</p>
-          <h3 class="heading mt-2 text-step-2 text-ink">{{ t('demo.reel') }}</h3>
-        </div>
-        <p class="max-w-[52ch] text-[0.9375rem] text-muted lg:col-span-5">{{ t('demo.reelIntro') }}</p>
+    <!-- More work: open, compact, two rows until expanded -->
+    <div v-if="more.length" class="mt-16 lg:mt-20" v-reveal>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 class="heading text-step-1 text-ink">{{ t('work.more') }} <span class="text-muted">({{ more.length }})</span></h3>
+        <p class="text-[0.9375rem] text-muted">{{ t('work.moreIntro') }}</p>
       </div>
-      <DemoReel :videos="FEATURED_VIDEOS" />
-    </div>
-
-    <!-- More work, collapsed -->
-    <details v-if="more.length" class="more group/more mt-16 rounded-xl2 border border-line bg-surface lg:mt-20">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 sm:px-7">
-        <span>
-          <span class="heading block text-step-1 text-ink">{{ t('work.more') }} <span class="text-muted">({{ more.length }})</span></span>
-          <span class="block text-[0.9375rem] text-muted">{{ t('work.moreIntro') }}</span>
-        </span>
-        <span aria-hidden="true" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition-transform duration-200 group-open/more:rotate-45">+</span>
-      </summary>
-      <ul class="divide-y divide-line border-t border-line">
-        <li v-for="p in more" :key="p.slug" class="grid gap-2 px-5 py-5 sm:px-7 md:grid-cols-12 md:gap-6">
-          <div class="md:col-span-4">
-            <p class="font-semibold text-ink">{{ p.title }}</p>
-            <p class="data text-muted">{{ p.client }} · <span class="whitespace-nowrap">{{ p.period }}</span></p>
-          </div>
-          <p class="text-[0.9375rem] text-muted md:col-span-6">{{ p.outcome }}</p>
-          <div class="md:col-span-2 md:text-right">
-            <RouterLink v-if="p.caseStudy" :to="`/work/${p.slug}`" class="text-[0.9375rem] font-semibold text-brand link-underline">{{ t('work.readCase') }}</RouterLink>
-            <a v-else-if="p.links?.[0]" :href="p.links[0].href" target="_blank" rel="noopener noreferrer" class="text-[0.9375rem] font-semibold text-brand link-underline"
-              >{{ p.links[0].label }} <span aria-hidden="true">↗</span><span class="sr-only">({{ t('a11y.external') }})</span></a
+      <ul id="more-work" class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="(p, i) in moreShown" :key="p.slug" class="group relative border-t border-line pt-4" :class="!showAllMore && i >= MORE_VISIBLE_PHONE && 'max-sm:hidden'">
+          <p class="data text-faint">{{ p.client }} · <span class="whitespace-nowrap">{{ p.period }}</span></p>
+          <h4 class="mt-1.5 font-semibold leading-snug text-ink transition-colors duration-200 group-hover:text-brand">
+            <RouterLink v-if="p.caseStudy" :to="`/work/${p.slug}`" class="after:absolute after:inset-0 after:content-['']"
+              >{{ p.title }} <span aria-hidden="true">→</span></RouterLink
             >
-          </div>
+            <a v-else-if="p.links?.[0]" :href="p.links[0].href" target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0 after:content-['']"
+              >{{ p.title }} <span aria-hidden="true">↗</span><span class="sr-only">({{ t('a11y.external') }})</span></a
+            >
+            <template v-else>{{ p.title }}</template>
+          </h4>
+          <p class="mt-1 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">{{ p.outcome }}</p>
         </li>
       </ul>
-    </details>
+      <button
+        v-if="more.length > MORE_VISIBLE"
+        type="button"
+        class="mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-brand link-underline"
+        aria-controls="more-work"
+        :aria-expanded="showAllMore"
+        @click="showAllMore = !showAllMore"
+      >
+        {{ showAllMore ? t('work.showLess') : t('work.showAll', { n: more.length }) }}
+      </button>
+    </div>
   </section>
 </template>
-
-<style scoped>
-.more summary::-webkit-details-marker {
-  display: none;
-}
-</style>

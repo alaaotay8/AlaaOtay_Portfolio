@@ -48,7 +48,6 @@ const en = {
     show: 'Show:'
   },
   demo: {
-    label: 'Demos',
     live: 'Product demo',
     play: 'Play demo',
     pause: 'Pause demo',
@@ -73,6 +72,8 @@ const en = {
     built: 'Built with',
     more: 'More work',
     moreIntro: 'Smaller builds, earlier work and prototypes.',
+    showAll: 'Show all {n}',
+    showLess: 'Show fewer',
     role: 'Role',
     stack: 'Stack',
     period: 'When'

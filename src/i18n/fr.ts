@@ -50,7 +50,6 @@ const fr: Messages = {
     show: 'Afficher\u00A0:'
   },
   demo: {
-    label: 'Démos',
     live: 'Démo produit',
     play: 'Lire la démo',
     pause: 'Mettre la démo en pause',
@@ -75,6 +74,8 @@ const fr: Messages = {
     built: 'Construit avec',
     more: 'Autres projets',
     moreIntro: 'Projets plus courts, travaux antérieurs et prototypes.',
+    showAll: 'Tout afficher ({n})',
+    showLess: 'Afficher moins',
     role: 'Rôle',
     stack: 'Stack',
     period: 'Quand'
