@@ -7,6 +7,7 @@ import { useProfile } from '@/composables/useProfile'
 import { useTheme } from '@/composables/useTheme'
 import { useLocaleSwitch } from '@/composables/useSite'
 import { profilePath } from '@/content/profiles'
+import { LINKS } from '@/content/links'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -27,6 +28,8 @@ const links = computed(() =>
     .map((key) => ({ key, label: t(`nav.${key}`), to: { path: profilePath(id.value), hash: `#${key}` } }))
 )
 const contactTo = computed(() => ({ path: profilePath(id.value), hash: '#contact' }))
+/** The PDF CV in the page's language, opened in a new tab: visitors skim it there and save it from the viewer. */
+const cvHref = computed(() => (locale.value === 'fr' ? LINKS.cv.fr : LINKS.cv.en))
 
 function onScroll(): void {
   scrolled.value = window.scrollY > 8
@@ -89,6 +92,17 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
         </svg>
       </button>
 
+      <a
+        :href="cvHref"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-[0.875rem] font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-surface-2"
+        :aria-label="t('nav.cvOpen')"
+        :title="t('nav.cvOpen')"
+      >
+        <svg viewBox="0 0 20 20" class="h-[18px] w-[18px]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.75H5.5a1 1 0 0 0-1 1v12.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V6.75l-4-4z" /><path d="M11.5 2.75v4h4M7.5 10.5h5M7.5 13.5h5" /></svg>{{ t('nav.cv') }}
+      </a>
+
       <RouterLink
         :to="contactTo"
         class="hidden h-10 items-center rounded-full bg-brand px-4 text-[0.9375rem] font-semibold text-on-brand transition-colors hover:bg-brand-deep sm:inline-flex"
@@ -116,6 +130,11 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
           <RouterLink :to="l.to" class="heading flex min-h-12 items-center justify-between text-2xl text-ink" @click="menuOpen = false">
             {{ l.label }}<span aria-hidden="true" class="text-faint">→</span>
           </RouterLink>
+        </li>
+        <li>
+          <a :href="cvHref" target="_blank" rel="noopener" class="heading flex min-h-12 items-center justify-between text-2xl text-ink" :aria-label="t('nav.cvOpen')" @click="menuOpen = false">
+            {{ t('nav.cv') }} (PDF)<span aria-hidden="true" class="text-faint">↗</span>
+          </a>
         </li>
         <li>
           <RouterLink :to="contactTo" class="heading flex min-h-12 items-center justify-between text-2xl text-brand" @click="menuOpen = false">

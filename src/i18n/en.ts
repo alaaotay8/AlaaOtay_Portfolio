@@ -12,6 +12,7 @@ const en = {
     experience: 'Experience',
     contact: 'Contact',
     cv: 'CV',
+    cvOpen: 'Open CV (PDF, new tab)',
     home: 'Home',
     about: 'About',
     tagline: 'Full-stack & AI engineer'

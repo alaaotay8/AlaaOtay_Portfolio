@@ -14,6 +14,7 @@ const fr: Messages = {
     experience: 'Parcours',
     contact: 'Contact',
     cv: 'CV',
+    cvOpen: 'Ouvrir le CV (PDF, nouvel onglet)',
     home: 'Accueil',
     about: 'À propos',
     tagline: 'Ingénieur full-stack & IA'
