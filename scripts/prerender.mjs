@@ -2,7 +2,7 @@
  * Post-build: gives every public URL its own HTML so crawlers that don't run JavaScript
  * (most AI answer engines, link previews) see real content, not an empty <div id="app">.
  *
- * For each route it writes dist/<route>/index.html with the page's own title, description,
+ * For each route it writes dist/<route>.html with the page's own title, description,
  * canonical, hreflang and JSON-LD, plus a text version of the page inside #app. Vue clears
  * #app when it mounts, so visitors only ever see the app; the text is screen-reader-only
  * until then. Also writes sitemap.xml (with French alternates), llms.txt and _redirects.
@@ -170,7 +170,9 @@ for (const page of pages) {
   const alternates = [`<link rel="alternate" hreflang="en" href="${url}" />`, `<link rel="alternate" hreflang="fr" href="${url}?lang=fr" />`, `<link rel="alternate" hreflang="x-default" href="${url}" />`].join('\n    ')
   html = html.replace('</head>', `    ${alternates}\n  </head>`)
   html = setTag(html, /<div id="app"><\/div>/, `<div id="app"><div class="sr-only" data-prerender>${page.body}</div></div>`)
-  const out = page.path === '/' ? join(DIST, 'index.html') : join(DIST, page.path.slice(1), 'index.html')
+  // <route>.html, not <route>/index.html: Netlify serves /freelance from freelance.html without a
+  // trailing-slash redirect, so the URL stays equal to the canonical.
+  const out = page.path === '/' ? join(DIST, 'index.html') : join(DIST, `${page.path.slice(1)}.html`)
   mkdirSync(dirname(out), { recursive: true })
   writeFileSync(out, html)
 }
@@ -186,7 +188,7 @@ const urls = pages
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
 
 const off = PROFILE_IDS.filter((id) => !isProfileEnabled(id)).map((id) => `${PROFILES[id].path}  /  301`)
-const rewrites = pages.filter((p) => p.path !== '/').map((p) => `${p.path}  ${p.path}/index.html  200`)
+const rewrites = pages.filter((p) => p.path !== '/').map((p) => `${p.path}  ${p.path}.html  200`)
 writeFileSync(join(DIST, '_redirects'), [...off, ...rewrites, '/*  /index.html  200', ''].join('\n'))
 
 const freelance = isProfileEnabled('freelance') ? 'freelance' : 'default'
