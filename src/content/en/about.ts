@@ -6,6 +6,7 @@ export const about: About = {
   location: 'Monastir, Tunisia',
   timezone: 'UTC+1',
   availability: 'Open to freelance projects and full-time roles',
+  availabilityWithoutRoles: 'Open to freelance and startup projects',
   bio: [
     'I build software the way an owner would: decide what to build, design it, write it, ship it, watch it in production and fix it at 2 am if I have to.',
     'In 2026 that meant leading engineering at Mitus AI, tech-leading a medical wearable platform, and running 140 automations for a health-tech company, while finishing a software engineering degree with a thesis measured in production.'

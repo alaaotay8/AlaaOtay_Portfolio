@@ -1,7 +1,14 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
-import { resolveProfile } from '@/content/profiles'
+import { PROFILES, PROFILE_IDS, SELECTABLE_PROFILES, isProfileEnabled, resolveProfile } from '@/content/profiles'
 import { setActiveProfile } from '@/composables/useProfile'
+
+/** Only switched-on audience pages get a URL; switched-off ones send visitors home. */
+const profileParam = SELECTABLE_PROFILES.length ? `/:profile(${SELECTABLE_PROFILES.join('|')})?` : '/'
+const disabledRedirects = PROFILE_IDS.filter((id) => !isProfileEnabled(id)).map((id) => ({
+  path: PROFILES[id].path,
+  redirect: '/'
+}))
 
 function isHome(route: RouteLocationNormalized): boolean {
   return route.name === 'home'
@@ -11,7 +18,8 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     // One record for all profiles so the home view is reused (no remount) when switching.
-    { path: '/:profile(freelance|startups|hire)?', name: 'home', component: HomeView },
+    { path: profileParam, name: 'home', component: HomeView },
+    ...disabledRedirects,
     { path: '/work/:slug', name: 'case', component: () => import('@/views/CaseStudyView.vue') },
     { path: '/cv', name: 'cv', component: () => import('@/views/CvView.vue') },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') }

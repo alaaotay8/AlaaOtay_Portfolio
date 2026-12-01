@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
@@ -16,6 +16,9 @@ import ButtonLink from '@/components/ui/ButtonLink.vue'
 import ResultGrid from '@/components/ui/ResultGrid.vue'
 
 const SHOWCASE_SIZE = 3
+/** Grid cell and glow radius, matching .grid-texture and the glow element size (480px). */
+const GRID_CELL = 56
+const GLOW_RADIUS = 240
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -44,11 +47,47 @@ const showcase = computed<Project[]>(() =>
     .filter((p): p is Project => !!p?.cover && !!p.metric && (p.visual ?? 'browser') === 'browser')
     .slice(0, SHOWCASE_SIZE)
 )
+
+/* Cursor glow: a brand grid follows a mouse pointer; off for touch and reduced motion. */
+const glowArea = ref<HTMLElement | null>(null)
+const glow = ref<HTMLElement | null>(null)
+const glowOn = ref(false)
+const glowAllowed = ref(false)
+let frame = 0
+
+function moveGlow(e: PointerEvent): void {
+  if (!glowAllowed.value || e.pointerType !== 'mouse' || !glowArea.value) return
+  const box = glowArea.value.getBoundingClientRect()
+  const x = e.clientX - box.left - GLOW_RADIUS
+  const y = e.clientY - box.top - GLOW_RADIUS
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(() => {
+    const el = glow.value
+    if (!el) return
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`
+    el.style.backgroundPosition = `${-(x % GRID_CELL) - 1}px ${-(y % GRID_CELL) - 1}px`
+    glowOn.value = true
+  })
+}
+
+function hideGlow(): void {
+  glowOn.value = false
+}
+
+onMounted(() => {
+  glowAllowed.value =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+})
+onBeforeUnmount(() => cancelAnimationFrame(frame))
 </script>
 
 <template>
-  <section class="relative" aria-labelledby="hero-title">
+  <section class="relative" aria-labelledby="hero-title" @pointermove="moveGlow" @pointerleave="hideGlow">
     <div class="grid-texture pointer-events-none absolute inset-x-0 -top-16 h-[46rem]" aria-hidden="true"></div>
+    <div ref="glowArea" class="pointer-events-none absolute inset-x-0 -top-16 h-[46rem] overflow-hidden" aria-hidden="true">
+      <div v-if="glowAllowed" ref="glow" class="grid-glow absolute left-0 top-0 h-[480px] w-[480px]" :class="glowOn && 'opacity-100'"></div>
+    </div>
 
     <div class="container-x relative pt-5 sm:pt-6">
       <ProfileSwitcher v-if="id !== 'default'" class="mb-6 sm:mb-8" />
@@ -57,14 +96,14 @@ const showcase = computed<Project[]>(() =>
         <!-- Copy -->
         <div class="lg:col-span-6">
           <ul class="flex flex-wrap gap-2">
-            <li class="chip text-[0.875rem] font-medium !text-ink"><span class="status-dot" aria-hidden="true"></span>{{ content.about.availability }}</li>
+            <li class="chip text-[0.8125rem] font-medium !text-ink"><span class="status-dot" aria-hidden="true"></span>{{ content.about.availability }}</li>
             <li class="chip data hidden sm:inline-flex">
-              <span>{{ content.about.location.split(',')[0] }}</span><span aria-hidden="true" class="text-faint">/</span><span class="tabular-nums text-ink">{{ time }}</span><span>{{ t('status.local') }}</span>
+              <span>{{ content.about.location.split(',')[0] }}</span><span aria-hidden="true" class="text-faint">/</span><span class="tabular-nums text-ink">{{ time }}</span><span class="sr-only">{{ t('status.local') }}</span>
             </li>
           </ul>
 
           <h1 id="hero-title" :key="`${id}-${locale}`" class="hero-title display mt-5 text-step-4 text-ink">
-            {{ headline.before }}<span v-if="headline.accent" class="mark">{{ headline.accent }}</span>{{ headline.after }}
+            {{ headline.before }}<span v-if="headline.accent" class="mark mark-draw">{{ headline.accent }}</span>{{ headline.after }}
           </h1>
 
           <p :key="`lede-${id}-${locale}`" class="hero-lede mt-5 max-w-[52ch] text-step-1 leading-[1.6] text-muted">{{ copy.lede }}</p>
@@ -82,7 +121,7 @@ const showcase = computed<Project[]>(() =>
         </div>
 
         <!-- Visual -->
-        <div class="lg:col-span-6 lg:pl-6">
+        <div class="lg:col-span-6 lg:pl-2">
           <HeroShowcase :projects="showcase" />
         </div>
       </div>

@@ -4,15 +4,26 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
 import type { Project } from '@/content/types'
+import { image } from '@/content/media'
 import MediaImage from '@/components/ui/MediaImage.vue'
+import PoseOverlay from './PoseOverlay.vue'
 
 /**
- * Portrait on cobalt, a browser window that cycles through live products,
- * and a production board whose active row follows the window.
+ * Portrait on cobalt with a pose-tracking overlay, then a browser window that cycles
+ * through live products and a production board, layered over the lower edge of the photo.
  */
 const props = defineProps<{ projects: Project[] }>()
 
 const ROTATE_MS = 4200
+/** Window viewport ratio. Wider shots are letterboxed so their sides never get cut; taller ones crop from the bottom. */
+const FRAME_RATIO = 2
+const FIT_TOLERANCE = 0.05
+
+function fitClass(p: Project): string {
+  if (!p.cover) return ''
+  const { width, height } = image(p.cover.key)
+  return width / height > FRAME_RATIO + FIT_TOLERANCE ? 'object-contain object-center' : 'object-cover object-top'
+}
 
 const { t } = useI18n()
 const content = useContent()
@@ -76,14 +87,15 @@ watch(
     @focusin="paused = true"
     @focusout="paused = false"
   >
-    <figure class="relative overflow-hidden rounded-[1.75rem] bg-brand">
+    <figure class="portrait group/portrait relative overflow-hidden rounded-[1.75rem] bg-brand">
       <MediaImage
         image-key="portrait-cobalt"
         :alt="content.about.portraitAlt"
         eager
-        sizes="(min-width: 1024px) 600px, 100vw"
-        img-class="aspect-[4/3] w-full object-cover object-[50%_18%] lg:aspect-[2/1]"
+        sizes="(min-width: 1024px) 700px, 100vw"
+        img-class="block aspect-[4/3] w-full object-cover object-[50%_18%]"
       />
+      <PoseOverlay />
       <figcaption class="shadow-soft absolute left-4 top-4 rounded-xl bg-surface/95 px-3.5 py-2">
         <span class="block text-[0.9375rem] font-bold leading-tight text-ink">{{
           content.about.name
@@ -94,14 +106,14 @@ watch(
       </figcaption>
     </figure>
 
-    <!-- Product window and board sit under the portrait, never over the face -->
+    <!-- Window and board ride over the lower edge of the photo, below the face -->
     <div
-      class="relative z-10 mt-3 grid items-stretch gap-3 sm:mt-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-4"
+      class="relative z-10 -mt-14 grid items-start gap-3 px-3 sm:-mt-20 sm:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] sm:gap-4 sm:px-5"
     >
       <RouterLink
         v-if="current"
         :to="`/work/${current.slug}`"
-        class="float-frame shadow-lift group relative hidden overflow-hidden rounded-xl2 border border-line bg-surface sm:block"
+        class="float-frame shadow-lift group relative hidden flex-col overflow-hidden rounded-xl2 border border-line bg-surface sm:flex"
         :aria-label="`${current.title}: ${t('work.readCase')}`"
       >
         <div
@@ -137,35 +149,41 @@ watch(
             aria-hidden="true"
           ></span>
         </div>
-        <div class="relative aspect-[16/10] bg-night">
+        <div class="relative aspect-[2/1] overflow-hidden bg-night">
           <template v-for="(p, i) in projects" :key="p.slug">
             <MediaImage
               v-if="p.cover"
               :image-key="p.cover.key"
               :alt="i === active ? p.cover.alt : ''"
               :eager="i === 0"
-              sizes="(min-width: 1024px) 420px, 80vw"
-              img-class="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 ease-out"
-              :class="i === active ? 'opacity-100' : 'opacity-0'"
+              sizes="(min-width: 1024px) 460px, 80vw"
+              :img-class="`absolute inset-0 h-full w-full ${fitClass(p)} transition-opacity duration-700 ease-out ${i === active ? 'opacity-100' : 'opacity-0'}`"
             />
           </template>
+          <!-- A capture sweep each time the window changes product -->
+          <span
+            v-if="!reduced"
+            :key="`s-${active}`"
+            class="capture pointer-events-none absolute inset-0"
+            aria-hidden="true"
+          ></span>
         </div>
       </RouterLink>
 
       <!-- Production board -->
       <div
-        class="board on-night-surface shadow-lift relative flex flex-col justify-between rounded-2xl bg-night p-4 text-night-ink"
+        class="board on-night-surface shadow-lift relative flex flex-col rounded-2xl bg-night p-4 text-night-ink sm:mt-8"
       >
         <div class="mb-3 flex items-center justify-between gap-2">
           <p
-            class="data flex min-w-0 items-center gap-2 truncate uppercase tracking-[0.04em] text-night-ink/70"
+            class="data flex min-w-0 items-center gap-2 truncate uppercase text-night-ink/70"
           >
             <span class="status-dot" aria-hidden="true"></span>{{ t('hero.board') }}
           </p>
           <button
             v-if="!reduced && projects.length > 1"
             type="button"
-            class="grid h-7 w-7 place-items-center rounded-full text-night-ink/70 transition-colors hover:bg-white/10 hover:text-night-ink"
+            class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-night-ink/70 transition-colors hover:bg-white/10 hover:text-night-ink"
             :aria-label="stopped ? t('hero.resume') : t('hero.pause')"
             :aria-pressed="stopped"
             @click="toggleRotation"
@@ -195,19 +213,18 @@ watch(
           <li v-for="(p, i) in projects" :key="p.slug">
             <button
               type="button"
-              class="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-300"
+              class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors duration-300"
               :class="i === active ? 'bg-white/10' : 'hover:bg-white/5'"
               :aria-pressed="i === active"
               :aria-label="`${t('hero.show')}: ${p.title}`"
               @click="select(i)"
             >
+              <span class="live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
               <span
                 class="data min-w-0 truncate"
                 :class="i === active ? 'text-night-ink' : 'text-night-ink/65'"
+                :title="p.frameLabel ?? p.title"
                 >{{ p.frameLabel ?? p.title }}</span
-              >
-              <span class="data flex shrink-0 items-center gap-1.5 text-night-ink/60"
-                ><span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>live</span
               >
             </button>
           </li>
@@ -216,7 +233,7 @@ watch(
           <p
             v-if="current?.metric"
             :key="current.slug"
-            class="mt-2 flex items-baseline gap-2.5 border-t border-white/10 px-2.5 pt-3"
+            class="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-t border-white/10 px-2.5 pt-3"
           >
             <span class="display shrink-0 text-[1.75rem] leading-none text-lemon">{{
               current.metric.value
@@ -246,6 +263,25 @@ watch(
   animation-name: grow-x;
   animation-timing-function: linear;
   animation-fill-mode: both;
+}
+
+/* A thin band of light crosses the screenshot, like a frame being captured. */
+.capture {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    oklch(var(--c-brand) / 0) 70%,
+    oklch(var(--c-brand) / 0.28) 96%,
+    oklch(var(--c-lemon) / 0.9) 100%
+  );
+  transform: translate3d(0, -100%, 0);
+  animation: capture 900ms var(--ease-out) both;
+}
+
+@keyframes capture {
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
 }
 
 .label-enter-active,

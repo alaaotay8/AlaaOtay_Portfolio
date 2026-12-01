@@ -18,7 +18,7 @@ function onChange(e: Event): void {
 </script>
 
 <template>
-  <fieldset class="flex flex-wrap items-center gap-x-3 gap-y-2">
+  <fieldset v-if="SELECTABLE_PROFILES.length" class="flex flex-wrap items-center gap-x-3 gap-y-2">
     <legend class="label float-left mr-1">{{ t('switcher.label') }}</legend>
     <div class="flex rounded-full border border-line bg-surface p-1">
       <label

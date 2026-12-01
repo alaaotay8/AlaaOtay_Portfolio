@@ -41,7 +41,7 @@ const en = {
   hero: {
     pause: 'Pause the rotation',
     resume: 'Resume the rotation',
-    board: 'Running in production',
+    board: 'In production',
     clients: 'Who I have built for',
     show: 'Show'
   },

@@ -35,6 +35,17 @@ export const services: Service[] = [
     proof: 'Conductores Unidos : 36 PR, 241 tests, démo en ligne'
   },
   {
+    id: 'phased',
+    name: 'Produit construit par phases',
+    forWho: 'Les produits qui demandent plus de six semaines',
+    outcome: 'Un projet plus large découpé en phases de 4 à 6 semaines. Chaque phase a son prix fixe, sa démo et sa livraison : vous pouvez arrêter ou continuer après chacune.',
+    includes: ['Roadmap découpée en phases', 'Prix fixe et démo pour chaque phase', 'Arrêt ou suite après chaque phase', 'Support mensuel après le lancement, si vous le souhaitez'],
+    timeline: '6 semaines et plus, par phases',
+    price: '',
+    image: 'esteps-roster',
+    proof: 'Plateforme de soins eSteps : construite et enrichie phase par phase depuis juin 2026'
+  },
+  {
     id: 'rescue',
     name: 'Sauvetage de production',
     forWho: 'Applications ou pipelines qui plantent, fuient ou s’arrêtent sans prévenir',

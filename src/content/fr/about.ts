@@ -5,7 +5,8 @@ export const about: About = {
   role: 'Ingénieur full-stack & IA · CTO, Mitus AI',
   location: 'Monastir, Tunisie',
   timezone: 'UTC+1',
-  availability: 'Ouvert aux missions freelance et aux postes à temps plein',
+  availability: 'Ouvert au freelance et aux postes à temps plein',
+  availabilityWithoutRoles: 'Ouvert aux missions freelance et aux projets de startups',
   bio: [
     'Je construis un logiciel comme s’il était le mien : décider quoi construire, le concevoir, l’écrire, le livrer, le surveiller en production et le réparer à 2 h du matin s’il le faut.',
     'En 2026, cela voulait dire diriger l’ingénierie chez Mitus AI, être tech lead d’une plateforme médicale connectée et faire tourner 140 automatisations pour une entreprise de health-tech, tout en terminant un diplôme d’ingénieur en génie logiciel avec un projet de fin d’études mesuré en production.'

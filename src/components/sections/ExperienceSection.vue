@@ -61,7 +61,7 @@ function projectsOf(job: Job): Project[] {
         <!-- Projects from this role -->
         <div v-if="projectsOf(job).length" class="lg:col-span-3">
           <p class="data text-faint">{{ t('experience.projects') }}</p>
-          <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+          <ul class="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2 lg:grid-cols-1">
             <li v-for="p in projectsOf(job)" :key="p.slug">
               <component
                 :is="p.caseStudy ? RouterLink : 'a'"

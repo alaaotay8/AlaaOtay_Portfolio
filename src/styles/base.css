@@ -215,13 +215,34 @@
 
   /* Highlighter mark for key phrases. */
   .mark {
-    background: linear-gradient(transparent 58%, oklch(var(--c-lemon)) 58%, oklch(var(--c-lemon)) 92%, transparent 92%);
+    background-image: linear-gradient(transparent 58%, oklch(var(--c-lemon)) 58%, oklch(var(--c-lemon)) 92%, transparent 92%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     padding-inline: 0.06em;
   }
 
   /* Dark: a crisp lemon underline instead of a muddy wash. */
   :root[data-theme='dark'] .mark {
-    background: linear-gradient(transparent 86%, oklch(var(--c-lemon)) 86%, oklch(var(--c-lemon)) 93%, transparent 93%);
+    background-image: linear-gradient(transparent 86%, oklch(var(--c-lemon)) 86%, oklch(var(--c-lemon)) 93%, transparent 93%);
+  }
+
+  /* The highlighter runs across the phrase once the headline has landed. */
+  .mark-draw {
+    animation: mark-draw 760ms var(--ease-out) 560ms backwards;
+  }
+
+  /* Brand-coloured grid revealed under the cursor; moved with transform, see HeroSection. */
+  .grid-glow {
+    background-image:
+      linear-gradient(oklch(var(--c-brand) / 0.38) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(var(--c-brand) / 0.38) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle closest-side, #000 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+    will-change: transform;
   }
 
   .status-dot {
@@ -265,6 +286,12 @@
 .reveal-ready [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
+}
+
+@keyframes mark-draw {
+  from {
+    background-size: 0% 100%;
+  }
 }
 
 @keyframes rise {

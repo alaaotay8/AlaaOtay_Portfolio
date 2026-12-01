@@ -10,11 +10,13 @@ const { t } = useI18n()
 const router = useRouter()
 const content = useContent()
 const { switchTo } = useProfile(router)
+/** Static class names so Tailwind keeps them. */
+const COLS: Record<number, string> = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' }
 </script>
 
 <template>
-  <nav :aria-label="t('switcher.label')" class="grid gap-3 sm:grid-cols-3">
-    <p class="label sm:col-span-3">{{ t('switcher.label') }}</p>
+  <nav v-if="SELECTABLE_PROFILES.length" :aria-label="t('switcher.label')" class="grid gap-3" :class="COLS[SELECTABLE_PROFILES.length]">
+    <p class="label sm:col-span-full">{{ t('switcher.label') }}</p>
     <RouterLink v-for="(p, i) in SELECTABLE_PROFILES" :key="p" v-slot="{ href }" :to="profilePath(p)" custom>
       <a
       :href="href"

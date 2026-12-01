@@ -61,6 +61,8 @@ export interface ProfileCopy {
   contactIntro: string
   seoTitle: string
   seoDescription: string
+  /** Replacements used when the hiring page is off, so the page never mentions full-time roles. */
+  withoutRoles?: Partial<Omit<ProfileCopy, 'withoutRoles' | 'name' | 'hint'>>
 }
 
 export interface ProfileConfig {
@@ -281,6 +283,8 @@ export interface About {
   location: string
   timezone: string
   availability: string
+  /** Availability line used when the hiring page is off. */
+  availabilityWithoutRoles: string
   bio: string[]
   portraitAlt: string
   intro: string

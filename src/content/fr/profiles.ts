@@ -23,7 +23,11 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     contactIntro: 'Quelques lignes suffisent. Je réponds sous un jour ouvré.',
     seoTitle: 'Alaa Otay · Ingénieur full-stack & IA, CTO chez Mitus AI',
     seoDescription:
-      'Ingénieur full-stack et IA qui mène les produits de l’architecture à la production : frontend, backend, agents IA, vision par ordinateur, automatisation n8n, sécurité et DevOps. CTO chez Mitus AI.'
+      'Ingénieur full-stack et IA qui mène les produits de l’architecture à la production : frontend, backend, agents IA, vision par ordinateur, automatisation n8n, sécurité et DevOps. CTO chez Mitus AI.',
+    withoutRoles: {
+      note: 'Projets freelance · Partenariats avec des startups · Réponse sous un jour ouvré',
+      servicesIntro: 'Missions freelance, produit construit par phases, ou CTO à temps partagé.'
+    }
   },
   freelance: {
     name: 'Client',
@@ -31,12 +35,12 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Freelance · de l’architecture au déploiement',
     headline: 'Vous apportez le problème. Je livre tout le système.',
     accent: 'tout le système.',
-    lede: 'Un seul ingénieur pour tout le projet : cadrage, conception, frontend, backend, agents IA, automatisations n8n, sécurité et déploiement. Périmètre fixe, une démo chaque semaine, et à la livraison, chaque compte, chaque workflow et chaque ligne de code vous appartiennent.',
+    lede: 'Un seul ingénieur pour tout le projet : cadrage, conception, frontend, backend, agents IA, automatisations n8n, sécurité et déploiement. Périmètre fixe, une démo chaque semaine, et à la livraison, comptes, workflows et code vous appartiennent.',
     ctas: [
       { label: 'Commencer par un appel gratuit', href: bookingHref(), kind: 'primary' },
       { label: 'Voir les offres', href: '#services', kind: 'ghost' }
     ],
-    note: 'Prix fixe convenu à l’avance · 1 à 6 semaines · Tout vous appartient à la livraison',
+    note: 'Prix fixe convenu à l’avance · D’une semaine à plusieurs mois · Tout vous appartient à la livraison',
     workTitle: 'Des systèmes construits pour des équipes comme la vôtre',
     workIntro:
       'Automatisation, IA et full-stack, avec des résultats mesurés. Les noms des clients restent confidentiels ; les chiffres sont réels.',
@@ -54,9 +58,9 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     name: 'Startup',
     hint: 'Il vous faut un responsable technique',
     eyebrow: 'Ingénieur fondateur · CTO à temps partagé',
-    headline: 'Je prends en charge le produit, du commit à la production.',
+    headline: 'Je porte le produit du commit à la production.',
     accent: 'du commit à la production.',
-    lede: 'Chez Mitus AI, je dirige l’ingénierie et je valide chaque mise en production : 1 745 commits et 387 pull requests en douze mois, un moteur de vision par ordinateur sur GPU, un assistant vocal basé sur Claude et un pipeline de rééducation livré aux cliniques. Je peux faire la même chose pour votre produit, et construire l’automatisation go-to-market autour.',
+    lede: 'Chez Mitus AI, je dirige l’ingénierie et je valide chaque mise en production : 1 745 commits et 387 pull requests en douze mois, un moteur de vision par ordinateur sur GPU et un assistant vocal basé sur Claude livrés aux cliniques. Je peux faire la même chose pour votre produit.',
     ctas: [
       { label: 'Parler d’un poste', href: mailto('Poste fondateur / CTO'), kind: 'primary' },
       { label: 'Voir ce que j’ai livré', href: '#work', kind: 'ghost' }
@@ -70,7 +74,19 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     contactIntro: 'Envoyez le deck ou quelques lignes sur le produit. Je réponds à chaque message de fondateur.',
     seoTitle: 'Alaa Otay · Ingénieur fondateur et CTO à temps partagé',
     seoDescription:
-      'CTO chez Mitus AI : 1 745 commits et 387 PR en un an, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme ingénieur fondateur ou CTO à temps partagé.'
+      'CTO chez Mitus AI : 1 745 commits et 387 PR en un an, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme ingénieur fondateur ou CTO à temps partagé.',
+    withoutRoles: {
+      eyebrow: 'CTO à temps partagé · ingénierie produit',
+      ctas: [
+        { label: 'Réserver un appel', href: bookingHref(), kind: 'primary' },
+        { label: 'Voir ce que j’ai livré', href: '#work', kind: 'ghost' }
+      ],
+      note: 'CTO à temps partagé, produit construit par phases ou sprint MVP au forfait · À distance, UTC+1',
+      servicesIntro: 'CTO à temps partagé, sprint MVP, produit construit par phases ou GTM engineering.',
+      seoTitle: 'Alaa Otay · CTO à temps partagé et ingénieur produit',
+      seoDescription:
+        'CTO chez Mitus AI : 1 745 commits et 387 PR en un an, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme CTO à temps partagé ou pour des projets au forfait.'
+    }
   },
   hire: {
     name: 'Recrutement',

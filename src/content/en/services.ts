@@ -35,6 +35,17 @@ export const services: Service[] = [
     proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo'
   },
   {
+    id: 'phased',
+    name: 'Product build in phases',
+    forWho: 'Products that need more than six weeks',
+    outcome: 'A larger build cut into 4 to 6 week phases. Each phase has its own fixed price, demo and handover, so you can stop or continue after any of them.',
+    includes: ['Roadmap cut into phases', 'Fixed price and demo for each phase', 'Stop or continue after any phase', 'Monthly support after launch, if you want it'],
+    timeline: '6 weeks and more, in phases',
+    price: '',
+    image: 'esteps-roster',
+    proof: 'eSteps care platform: built and extended phase by phase since June 2026'
+  },
+  {
     id: 'rescue',
     name: 'Production rescue',
     forWho: 'Apps or pipelines that break, leak or silently stop',

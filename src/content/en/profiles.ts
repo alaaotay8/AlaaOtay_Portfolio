@@ -23,7 +23,11 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     contactIntro: 'A few lines are enough. I reply within one working day.',
     seoTitle: 'Alaa Otay · Full-stack & AI engineer, CTO at Mitus AI',
     seoDescription:
-      'Full-stack and AI engineer who takes products from architecture to production: frontend, backend, AI agents, computer vision, n8n automation, security and DevOps. CTO at Mitus AI.'
+      'Full-stack and AI engineer who takes products from architecture to production: frontend, backend, AI agents, computer vision, n8n automation, security and DevOps. CTO at Mitus AI.',
+    withoutRoles: {
+      note: 'Freelance projects · Startup partnerships · Reply within one working day',
+      servicesIntro: 'Freelance builds, a product built in phases, or a fractional CTO.'
+    }
   },
   freelance: {
     name: 'Client',
@@ -36,7 +40,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Start with a free call', href: bookingHref(), kind: 'primary' },
       { label: 'See packages', href: '#services', kind: 'ghost' }
     ],
-    note: 'Fixed price agreed upfront · 1 to 6 weeks · You own everything at handover',
+    note: 'Fixed price agreed upfront · 1 week to several months · You own everything at handover',
     workTitle: 'Systems I have built for teams like yours',
     workIntro:
       'Automation, AI and full-stack builds with measured results. Client names stay private; the numbers are real.',
@@ -56,7 +60,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Founding engineer · fractional CTO',
     headline: 'I own the product from commit to production.',
     accent: 'commit to production.',
-    lede: 'At Mitus AI I lead engineering and sign off every production release: 1,745 commits and 387 pull requests in twelve months, a GPU computer-vision engine, a Claude voice assistant and a rehab pipeline shipped to clinics. I can do the same for your product, and build the go-to-market automation around it.',
+    lede: 'At Mitus AI I lead engineering and sign off every production release: 1,745 commits and 387 pull requests in twelve months, a GPU computer-vision engine and a Claude voice assistant shipped to clinics. I can do the same for your product.',
     ctas: [
       { label: 'Talk about a role', href: mailto('Founding / CTO role'), kind: 'primary' },
       { label: 'See what I shipped', href: '#work', kind: 'ghost' }
@@ -70,7 +74,19 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     contactIntro: 'Send the deck or a few lines on the product. I answer every founder message.',
     seoTitle: 'Alaa Otay · Founding engineer & fractional CTO',
     seoDescription:
-      'CTO at Mitus AI: 1,745 commits and 387 PRs in a year, GPU computer vision, Claude assistant, release ownership. Available as founding engineer or fractional CTO.'
+      'CTO at Mitus AI: 1,745 commits and 387 PRs in a year, GPU computer vision, Claude assistant, release ownership. Available as founding engineer or fractional CTO.',
+    withoutRoles: {
+      eyebrow: 'Fractional CTO · product engineering',
+      ctas: [
+        { label: 'Book a call', href: bookingHref(), kind: 'primary' },
+        { label: 'See what I shipped', href: '#work', kind: 'ghost' }
+      ],
+      note: 'Fractional CTO, a phased product build or a fixed MVP sprint · Remote, UTC+1',
+      servicesIntro: 'Fractional CTO, an MVP sprint, a product built in phases, or GTM engineering.',
+      seoTitle: 'Alaa Otay · Fractional CTO & product engineer',
+      seoDescription:
+        'CTO at Mitus AI: 1,745 commits and 387 PRs in a year, GPU computer vision, Claude assistant, release ownership. Available as fractional CTO or for fixed-scope builds.'
+    }
   },
   hire: {
     name: 'Hiring',

@@ -1,12 +1,12 @@
 import { computed, nextTick, ref, type ComputedRef } from 'vue'
 import type { Router } from 'vue-router'
-import { PROFILES, DEFAULT_PROFILE, PROFILE_IDS, profilePath } from '@/content/profiles'
+import { PROFILES, DEFAULT_PROFILE, PROFILE_IDS, isProfileEnabled, profilePath } from '@/content/profiles'
 import type { ProfileConfig, ProfileId } from '@/content/types'
 
 const STORAGE_KEY = 'ao.profile'
 
 function isProfileId(v: unknown): v is ProfileId {
-  return typeof v === 'string' && (PROFILE_IDS as readonly string[]).includes(v)
+  return typeof v === 'string' && (PROFILE_IDS as readonly string[]).includes(v) && isProfileEnabled(v as ProfileId)
 }
 
 function readStored(): ProfileId {

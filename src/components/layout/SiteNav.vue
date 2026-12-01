@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import avatarUrl from '@/assets/brand/avatar.webp'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -46,7 +47,10 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
   >
     <nav class="container-x flex h-16 items-center gap-4" :aria-label="t('nav.home')">
       <RouterLink :to="profilePath(id)" class="group mr-auto flex items-center gap-3" :aria-label="`Alaa Otay, ${t('nav.home')}`">
-        <span class="display grid h-9 w-9 place-items-center rounded-xl bg-brand text-[0.95rem] leading-none text-on-brand transition-transform duration-200 group-hover:-rotate-6">AO</span>
+        <span class="relative shrink-0">
+          <img :src="avatarUrl" alt="" width="40" height="40" class="h-10 w-10 rounded-full bg-brand object-cover ring-2 ring-brand/25 transition-[box-shadow,transform] duration-300 ease-out group-hover:scale-105 group-hover:ring-brand/60" />
+          <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-bg bg-ok" aria-hidden="true"></span>
+        </span>
         <span class="hidden leading-tight sm:block">
           <span class="block text-[0.9375rem] font-bold text-ink">Alaa Otay</span>
           <span class="block text-[0.75rem] text-muted">{{ t('nav.tagline') }}</span>

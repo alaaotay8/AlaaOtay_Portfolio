@@ -54,8 +54,8 @@
   --step-0: 1rem;
   --step-1: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  --step-3: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem);
-  --step-4: clamp(2.125rem, 1.4rem + 2.3vw, 3.375rem);
+  --step-3: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
+  --step-4: clamp(2.125rem, 1.4rem + 2.35vw, 3.5rem);
 
   --space-section: clamp(4rem, 2.75rem + 4vw, 7rem);
   --gutter: clamp(1.125rem, 0.6rem + 2.2vw, 3rem);

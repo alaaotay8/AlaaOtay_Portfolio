@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ProfileId } from '@/content/types'
+import { isOpenToRoles } from '@/content/audiences'
 
 const props = defineProps<{ profile: ProfileId }>()
 
@@ -17,7 +18,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'invalid'
 const { t } = useI18n()
 const name = ref('')
 const email = ref('')
-const topic = ref<'project' | 'role' | 'other'>(props.profile === 'hire' || props.profile === 'startups' ? 'role' : 'project')
+/** Without the hiring page the form never offers a job topic. */
+const TOPICS = isOpenToRoles() ? (['project', 'role', 'other'] as const) : (['project', 'other'] as const)
+const topic = ref<'project' | 'role' | 'other'>(
+  isOpenToRoles() && (props.profile === 'hire' || props.profile === 'startups') ? 'role' : 'project'
+)
 const message = ref('')
 const botcheck = ref(false)
 const status = ref<Status>('idle')
@@ -111,7 +116,7 @@ onBeforeUnmount(() => clearInterval(timer))
     <fieldset class="grid gap-2">
       <legend class="label mb-2">{{ t('contact.about') }}</legend>
       <div class="flex flex-wrap gap-2">
-        <label v-for="opt in (['project', 'role', 'other'] as const)" :key="opt" class="cursor-pointer">
+        <label v-for="opt in TOPICS" :key="opt" class="cursor-pointer">
           <input v-model="topic" type="radio" name="topic" :value="opt" class="peer sr-only" />
           <span class="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand">{{
             t(`contact.topics.${opt}`)

@@ -1,13 +1,24 @@
 import type { ProfileConfig, ProfileId } from './types'
+import {
+  ROLE_ONLY_FAQ,
+  ROLE_ONLY_SERVICES,
+  enabledAudiences,
+  isOpenToRoles,
+  type AudienceFlags
+} from './audiences'
 
 export const DEFAULT_PROFILE: ProfileId = 'default'
 
 export const PROFILE_IDS: readonly ProfileId[] = ['default', 'freelance', 'startups', 'hire']
 
-/** Profiles a visitor can pick (the default view is the neutral landing). */
-export const SELECTABLE_PROFILES: readonly ProfileId[] = ['freelance', 'startups', 'hire']
+/** Profiles a visitor can pick (the default view is the neutral landing); only those switched on. */
+export const SELECTABLE_PROFILES: readonly ProfileId[] = enabledAudiences()
 
-export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
+export function isProfileEnabled(id: ProfileId): boolean {
+  return id === DEFAULT_PROFILE || SELECTABLE_PROFILES.includes(id)
+}
+
+const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
   default: {
     id: 'default',
     path: '/',
@@ -21,7 +32,7 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp'
     ],
     metrics: ['scan', 'tests', 'leadTime', 'workflows'],
-    services: ['automation', 'agents', 'mvp', 'fractional', 'rescue'],
+    services: ['automation', 'agents', 'mvp', 'phased', 'fractional', 'rescue'],
     faq: ['freelanceAvailability', 'scope', 'stack', 'ownership', 'timezone', 'nda'],
     trust: ['ownership', 'releases', 'hardening', 'price', 'demo', 'reply']
   },
@@ -38,7 +49,7 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
       'esteps-care-platform'
     ],
     metrics: ['leadTime', 'hoursSaved', 'bounces', 'aiCost'],
-    services: ['automation', 'agents', 'mvp', 'rescue', 'gtm'],
+    services: ['automation', 'agents', 'mvp', 'phased', 'rescue', 'gtm'],
     faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda'],
     trust: ['price', 'demo', 'ownership', 'hardening', 'handover', 'reply']
   },
@@ -55,7 +66,7 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp'
     ],
     metrics: ['scan', 'commits', 'releases', 'workflows'],
-    services: ['fractional', 'founding', 'mvp', 'gtm'],
+    services: ['fractional', 'founding', 'mvp', 'phased', 'gtm'],
     faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
     trust: ['releases', 'reviews', 'security', 'ownership', 'demo', 'handbook']
   },
@@ -78,6 +89,28 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
   }
 }
 
+/** Drops full-time packages and FAQs when the hiring page is off. */
+export function withAudiences(
+  configs: Readonly<Record<ProfileId, ProfileConfig>>,
+  flags?: AudienceFlags
+): Record<ProfileId, ProfileConfig> {
+  const roles = isOpenToRoles(flags)
+  return Object.fromEntries(
+    Object.entries(configs).map(([id, c]) => [
+      id,
+      roles
+        ? c
+        : {
+            ...c,
+            services: c.services.filter((s) => !ROLE_ONLY_SERVICES.includes(s)),
+            faq: c.faq.filter((f) => !ROLE_ONLY_FAQ.includes(f))
+          }
+    ])
+  ) as Record<ProfileId, ProfileConfig>
+}
+
+export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = withAudiences(CONFIGS)
+
 function normalise(path: string): string {
   const trimmed = path.toLowerCase().replace(/\/+$/, '')
   return trimmed === '' ? '/' : trimmed
@@ -85,7 +118,7 @@ function normalise(path: string): string {
 
 export function resolveProfile(path: string): ProfileId {
   const clean = normalise(path)
-  const match = PROFILE_IDS.find((id) => PROFILES[id].path === clean)
+  const match = PROFILE_IDS.find((id) => PROFILES[id].path === clean && isProfileEnabled(id))
   return match ?? DEFAULT_PROFILE
 }
 
