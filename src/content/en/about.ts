@@ -61,7 +61,7 @@ export const experience: Job[] = [
     highlights: [
       'Shipped Rehab “Record once”, the Ask MITUS voice assistant on Claude and a GPU computer-vision engine',
       'Player scans 115× faster (61.6 min → 32 s); first-load JavaScript −36%',
-      '1,745 commits, 387 pull requests and 81 release notes in twelve months; no release without my sign-off',
+      '1,750 commits and 374 merged pull requests since May 2026; no release without my sign-off',
       'Closed an RLS bypass and a CSRF hole; rehearsed rollbacks and rotated credentials',
       'Supervised an intern and ran the intern hiring pipeline'
     ],

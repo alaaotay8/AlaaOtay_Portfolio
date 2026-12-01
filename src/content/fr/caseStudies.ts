@@ -5,11 +5,11 @@ const mitus: CaseStudy = {
   kicker: 'Mitus AI · CTO',
   headline: 'D’une vidéo filmée au téléphone à un rapport de risque de blessure en quelques minutes',
   context:
-    'Mitus AI transforme une seule vidéo d’entraînement ou de rééducation en données biomécaniques, signaux de risque de blessure et plans de retour au jeu pour les clubs sportifs et les cabinets de kinésithérapie. Un scan complet d’un joueur prenait plus d’une heure et les mises en production n’avaient pas de responsable unique. J’ai ramené le scan à quelques secondes, puis j’ai pris la responsabilité des mises en production : rien n’arrive en production sans ma validation.',
+    'Mitus AI transforme une seule vidéo d’entraînement ou de rééducation en données biomécaniques, signaux de risque de blessure et plans de retour au jeu pour les clubs sportifs et les cabinets de kinésithérapiesithérapie. Un scan complet d’un joueur prenait plus d’une heure et les mises en production n’avaient pas de responsable unique. J’ai ramené le scan à quelques secondes, puis j’ai pris la responsabilité des mises en production : rien n’arrive en production sans ma validation.',
   role: [
     'CTO : architecture, roadmap, revue de code sur toute la plateforme',
     'Responsable des mises en production : 81 notes de version, exercices de retour arrière, renouvellement des identifiants',
-    'Sur le code : 1 745 commits et 387 pull requests en douze mois'
+    'Sur le code : 1 750 commits et 374 pull requests fusionnées depuis mai 2026'
   ],
   constraints: [
     'Vidéos tournées sur des téléphones grand public : toute lumière, tout angle, toute distance',
@@ -47,7 +47,7 @@ const mitus: CaseStudy = {
   build: [
     {
       title: 'Rehab « Record once »',
-      body: 'Un kiné filme une séance. La plateforme vérifie l’enregistrement, le découpe en exercices, compte les répétitions et les maintiens, mesure l’amplitude articulaire et la symétrie, et rédige les étapes du protocole en anglais et en arabe pour validation par le kiné. Mis en production le 26 novembre 2026.'
+      body: 'Un kinésithérapeute filme une séance. La plateforme vérifie l’enregistrement, le découpe en exercices, compte les répétitions et les maintiens, mesure l’amplitude articulaire et la symétrie, et rédige les étapes du protocole en anglais et en arabe pour validation par le kinésithérapeute. Mis en production le 26 novembre 2026.'
     },
     {
       title: 'Assistant Ask MITUS',
@@ -92,7 +92,7 @@ const mitus: CaseStudy = {
     { value: '−36 %', label: 'de JavaScript au premier chargement', tone: 'signal' },
     { value: '1–3 min', label: 'du clip au rapport', note: '84 analyses en production' },
     { value: '81', label: 'notes de version sur main' },
-    { value: '1 745', label: 'commits en 12 mois', note: '387 pull requests' },
+    { value: '1 750', label: 'commits depuis mai 2026', note: '374 pull requests fusionnées' },
     { value: '2', label: 'failles de sécurité corrigées', note: 'contournement RLS, CSRF' }
   ],
   media: [
@@ -109,7 +109,7 @@ const mitus: CaseStudy = {
     { kind: 'image', key: 'mitus-report', alt: 'Résultat d’analyse affichant un score de risque moyen et les principaux constats', caption: 'Rapport : score de risque, constats et éléments qui les justifient.' },
     { kind: 'image', key: 'mitus-joint', alt: 'Rendu d’un genou avec les zones de contrainte articulaire mises en évidence', caption: 'Visuel de contrainte articulaire issu du site produit.' }
   ],
-  next: 'Estimation de pose sur l’appareil pour réduire le temps d’upload, et une évaluation qui compare chaque protocole rédigé avec celui que le kiné valide au final.'
+  next: 'Estimation de pose sur l’appareil pour réduire le temps d’upload, et une évaluation qui compare chaque protocole rédigé avec celui que le kinésithérapeute valide au final.'
 }
 
 const ops: CaseStudy = {
@@ -419,7 +419,7 @@ const gtm: CaseStudy = {
   kicker: 'GTM engineering',
   headline: 'Une machine de prospection qui refuse d’envoyer un mauvais e-mail',
   context:
-    'De juillet à octobre 2026, j’ai reconstruit la prospection de Mitus AI et d’eSteps Health en quatre moteurs sur n8n auto-hébergé et Supabase : des clubs de football par LinkedIn et e-mail, des cabinets de kinésithérapie américains repérés dans les données publiques CMS, des fondateurs health-tech financés, et des cliniciens italiens par téléphone, SMS et WhatsApp. J’ai ensuite construit GTM OS, un tableau de bord local qui lit les moteurs et nomme chaque jour la contrainte qui bloque le pipeline.',
+    'De juillet à octobre 2026, j’ai reconstruit la prospection de Mitus AI et d’eSteps Health en quatre moteurs sur n8n auto-hébergé et Supabase : des clubs de football par LinkedIn et e-mail, des cabinets de kinésithérapiesithérapie américains repérés dans les données publiques CMS, des fondateurs health-tech financés, et des cliniciens italiens par téléphone, SMS et WhatsApp. J’ai ensuite construit GTM OS, un tableau de bord local qui lit les moteurs et nomme chaque jour la contrainte qui bloque le pipeline.',
   role: [
     'Conception du pipeline : signaux, enrichissement, vérification, scoring, séquences, gestion des réponses',
     'Développement et tests de chaque workflow, validateur et linter de texte (51 commits sur 51 pour le moteur Studio)',

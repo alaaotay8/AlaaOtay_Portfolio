@@ -60,7 +60,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Founding engineer · fractional CTO',
     headline: 'I own the product from commit to production.',
     accent: 'commit to production.',
-    lede: 'At Mitus AI I lead engineering and sign off every production release: 1,745 commits and 387 pull requests in twelve months, a GPU computer-vision engine and a Claude voice assistant shipped to clinics. I can do the same for your product.',
+    lede: 'At Mitus AI I lead engineering and sign off every production release: 1,750 commits and 374 merged pull requests since May 2026, a GPU computer-vision engine and a Claude voice assistant shipped to clinics. I can do the same for your product.',
     ctas: [
       { label: 'Talk about a role', href: mailto('Founding / CTO role'), kind: 'primary' },
       { label: 'See what I shipped', href: '#work', kind: 'ghost' }
@@ -74,7 +74,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     contactIntro: 'Send the deck or a few lines on the product. I answer every founder message.',
     seoTitle: 'Alaa Otay · Founding engineer & fractional CTO',
     seoDescription:
-      'CTO at Mitus AI: 1,745 commits and 387 PRs in a year, GPU computer vision, Claude assistant, release ownership. Available as founding engineer or fractional CTO.',
+      'CTO at Mitus AI: 1,750 commits and 374 merged PRs since May 2026, GPU computer vision, Claude assistant, release ownership. Available as founding engineer or fractional CTO.',
     withoutRoles: {
       eyebrow: 'Fractional CTO · product engineering',
       ctas: [
@@ -85,7 +85,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       servicesIntro: 'Fractional CTO, an MVP sprint, a product built in phases, or GTM engineering.',
       seoTitle: 'Alaa Otay · Fractional CTO & product engineer',
       seoDescription:
-        'CTO at Mitus AI: 1,745 commits and 387 PRs in a year, GPU computer vision, Claude assistant, release ownership. Available as fractional CTO or for fixed-scope builds.'
+        'CTO at Mitus AI: 1,750 commits and 374 merged PRs since May 2026, GPU computer vision, Claude assistant, release ownership. Available as fractional CTO or for fixed-scope builds.'
     }
   },
   hire: {

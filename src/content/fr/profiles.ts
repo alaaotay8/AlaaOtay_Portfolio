@@ -60,7 +60,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Ingénieur fondateur · CTO à temps partagé',
     headline: 'Je porte le produit du commit à la production.',
     accent: 'du commit à la production.',
-    lede: 'Chez Mitus AI, je dirige l’ingénierie et je valide chaque mise en production : 1 745 commits et 387 pull requests en douze mois, un moteur de vision par ordinateur sur GPU et un assistant vocal basé sur Claude livrés aux cliniques. Je peux faire la même chose pour votre produit.',
+    lede: 'Chez Mitus AI, je dirige l’ingénierie et je valide chaque mise en production : 1 750 commits et 374 pull requests fusionnées depuis mai 2026, un moteur de vision par ordinateur sur GPU et un assistant vocal basé sur Claude livrés aux cliniques. Je peux faire la même chose pour votre produit.',
     ctas: [
       { label: 'Parler d’un poste', href: mailto('Poste fondateur / CTO'), kind: 'primary' },
       { label: 'Voir ce que j’ai livré', href: '#work', kind: 'ghost' }
@@ -74,7 +74,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     contactIntro: 'Envoyez le deck ou quelques lignes sur le produit. Je réponds à chaque message de fondateur.',
     seoTitle: 'Alaa Otay · Ingénieur fondateur et CTO à temps partagé',
     seoDescription:
-      'CTO chez Mitus AI : 1 745 commits et 387 PR en un an, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme ingénieur fondateur ou CTO à temps partagé.',
+      'CTO chez Mitus AI : 1 750 commits et 374 PR fusionnées depuis mai 2026, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme ingénieur fondateur ou CTO à temps partagé.',
     withoutRoles: {
       eyebrow: 'CTO à temps partagé · ingénierie produit',
       ctas: [
@@ -85,13 +85,13 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       servicesIntro: 'CTO à temps partagé, sprint MVP, produit construit par phases ou GTM engineering.',
       seoTitle: 'Alaa Otay · CTO à temps partagé et ingénieur produit',
       seoDescription:
-        'CTO chez Mitus AI : 1 745 commits et 387 PR en un an, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme CTO à temps partagé ou pour des projets au forfait.'
+        'CTO chez Mitus AI : 1 750 commits et 374 PR fusionnées depuis mai 2026, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme CTO à temps partagé ou pour des projets au forfait.'
     }
   },
   hire: {
     name: 'Recrutement',
     hint: 'Vous recrutez',
-    eyebrow: 'Ingénieur full-stack & IA · Tunisie, UTC+1 · à distance ou relocalisation',
+    eyebrow: 'Ingénieur full-stack & IA · Tunisie, UTC+1 · à distance ou mobilité internationale',
     headline: 'Des systèmes en production, des résultats vérifiables.',
     accent: 'des résultats vérifiables.',
     lede: 'Diplôme d’ingénieur en génie logiciel (ISIMM, 2026). CTO chez Mitus AI et tech lead de la plateforme de semelles connectées eSteps. Je suis responsable de l’architecture, de la livraison, des revues de sécurité et des mises en production de produits utilisés par des cliniques et des clubs sportifs.',
@@ -99,12 +99,12 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Télécharger le CV', href: LINKS.cv.fr, kind: 'primary', download: true },
       { label: 'Lire les études de cas', href: '#work', kind: 'ghost' }
     ],
-    note: 'Diplôme d’ingénieur en génie logiciel, 2026 · À distance (horaires UE ou Golfe) ou relocalisation',
+    note: 'Diplôme d’ingénieur en génie logiciel, 2026 · À distance (horaires UE ou Golfe) ou mobilité internationale',
     workTitle: 'Études de cas',
     workIntro:
       'Chacune détaille mon rôle, les contraintes, l’architecture, les compromis et les résultats mesurés face à une référence.',
     servicesTitle: 'Les postes qui me correspondent',
-    servicesIntro: 'À distance, aux horaires européens ou du Golfe, ou avec relocalisation.',
+    servicesIntro: 'À distance, aux horaires européens ou du Golfe, ou avec mobilité internationale.',
     contactTitle: 'Vous recrutez pour un poste ?',
     contactIntro:
       'L’e-mail reste le plus simple. CV en PDF ou en page sur ce site ; présentation du code de mes propres dépôts sur demande.',

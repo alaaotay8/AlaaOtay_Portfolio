@@ -61,11 +61,11 @@ export const services: Service[] = [
     image: 'mitus-report',
     name: 'Ingénieur fondateur',
     forWho: 'Équipes de l’amorçage à la série A',
-    outcome: 'Temps plein, à distance ou avec relocalisation. Je prends en charge un périmètre produit de bout en bout, de l’appel client à l’astreinte.',
+    outcome: 'Temps plein, à distance ou avec mobilité internationale. Je prends en charge un périmètre produit de bout en bout, de l’appel client à l’astreinte.',
     includes: ['Découverte produit avec les utilisateurs', 'Livraison full-stack et IA', 'Responsabilité de la production et astreinte', 'Automatisation GTM autour du produit'],
     timeline: 'Temps plein',
     price: '',
-    proof: '1 745 commits et 387 PR en 12 mois chez Mitus AI'
+    proof: '1 750 commits et 374 PR fusionnées chez Mitus AI depuis mai 2026'
   },
   {
     id: 'roles',

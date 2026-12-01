@@ -65,7 +65,7 @@ export const services: Service[] = [
     includes: ['Product discovery with users', 'Full-stack and AI delivery', 'Production ownership and on-call', 'GTM automation around the product'],
     timeline: 'Full-time',
     price: '',
-    proof: '1,745 commits and 387 PRs in 12 months at Mitus AI'
+    proof: '1,750 commits and 374 merged PRs at Mitus AI since May 2026'
   },
   {
     id: 'roles',

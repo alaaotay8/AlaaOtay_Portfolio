@@ -57,12 +57,12 @@ export const experience: Job[] = [
     role: 'CTO',
     start: '2026-05',
     end: null,
-    summary: 'Responsable de l’ingénierie et des mises en production d’une plateforme de vision par ordinateur pour le sport et la rééducation, utilisée par des clubs et des cabinets de kiné.',
+    summary: 'Responsable de l’ingénierie et des mises en production d’une plateforme de vision par ordinateur pour le sport et la rééducation, utilisée par des clubs et des cabinets de kinésithérapie.',
     highlights: [
       'Mise en production de Rehab « Record once », de l’assistant vocal Ask MITUS basé sur Claude et d’un moteur de vision par ordinateur sur GPU',
       'Scans joueurs 115× plus rapides (61,6 min → 32 s) ; JavaScript au premier chargement −36 %',
-      '1 745 commits, 387 pull requests et 81 notes de version en douze mois ; aucune mise en production sans ma validation',
-      'Failles RLS et CSRF corrigées ; retours arrière répétés et secrets renouvelés',
+      '1 750 commits et 374 pull requests fusionnées depuis mai 2026 ; aucune mise en production sans ma validation',
+      'Failles RLS et CSRF corrigées ; rollbacks testés et secrets renouvelés',
       'Encadrement d’un stagiaire et pilotage du recrutement des stagiaires'
     ],
     stack: ['TypeScript', 'React 19', 'Node', 'Postgres', 'FastAPI', 'PyTorch', 'YOLOv11', 'Azure', 'Claude API'],
@@ -216,11 +216,11 @@ export const faq: Faq[] = [
   {
     id: 'startupRole',
     q: 'Rejoindriez-vous une startup à temps plein ?',
-    a: 'Oui, comme ingénieur fondateur ou parmi les premiers ingénieurs, si le problème est réel et que l’équipe livre. À distance ou avec relocalisation.'
+    a: 'Oui, comme ingénieur fondateur ou parmi les premiers ingénieurs, si le problème est réel et que l’équipe livre. À distance ou avec mobilité internationale.'
   },
   {
     id: 'relocation',
-    q: 'Êtes-vous ouvert aux postes à temps plein et à la relocalisation ?',
-    a: 'Oui. À distance aux horaires européens ou du Golfe, ou avec relocalisation. Mon CV est sur ce site en PDF et en page imprimable.'
+    q: 'Êtes-vous ouvert aux postes à temps plein et à la mobilité internationale ?',
+    a: 'Oui. À distance aux horaires européens ou du Golfe, ou avec mobilité internationale. Mon CV est sur ce site en PDF et en page imprimable.'
   }
 ]

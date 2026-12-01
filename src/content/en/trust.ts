@@ -15,7 +15,7 @@ export const trust: TrustContent = {
     { id: 'alerts', icon: 'bell', title: 'Silence counts as a failure', body: 'Pipelines alert when data stops arriving, not only when something throws. Learned from a five-month silent outage I fixed.' },
     { id: 'security', icon: 'security', title: 'Security reviews as routine', body: 'RLS bypass and CSRF holes closed at Mitus AI; 3 holes closed and 4 credentials rotated at eSteps.' },
     { id: 'handbook', icon: 'doc', title: 'Written down, not in my head', body: 'I wrote the eSteps engineering handbook and keep architecture decisions next to the code.' },
-    { id: 'reviews', icon: 'review', title: 'Reviewed code, small pull requests', body: '451 of 467 pull requests merged across the eSteps repositories; 387 pull requests at Mitus AI in a year.' },
+    { id: 'reviews', icon: 'review', title: 'Reviewed code, small pull requests', body: '451 of 467 pull requests merged across the eSteps repositories; 374 merged pull requests at Mitus AI since May 2026.' },
     { id: 'tests', icon: 'check', title: 'Green tests before every deploy', body: '1,325 of 1,325 tests passing at deploy on the eSteps care platform; 241 tests on Conductores Unidos.' },
     { id: 'mentoring', icon: 'people', title: 'I grow the people around me', body: 'Supervised an intern, ran the intern hiring pipeline and built a toolkit of 49 skills for the whole team.' }
   ],

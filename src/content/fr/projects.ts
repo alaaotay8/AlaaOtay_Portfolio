@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     slug: 'mitus-ai',
     title: 'Mitus AI',
-    outcome: 'Transforme une vidéo filmée au téléphone en rapport de risque de blessure et de récupération en quelques minutes, pour clubs et cabinets de kiné.',
+    outcome: 'Transforme une vidéo filmée au téléphone en rapport de risque de blessure et de récupération en quelques minutes, pour clubs et cabinets de kinésithérapie.',
     challenge: 'Un scan complet d’un joueur prenait plus d’une heure, et les mises en production n’avaient pas de responsable.',
     visual: 'browser',
     frameLabel: 'mitus.ai',

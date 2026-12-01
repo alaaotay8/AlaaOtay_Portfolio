@@ -11,11 +11,11 @@ export const trust: TrustContent = {
     { id: 'hardening', icon: 'security', title: 'Testé et sécurisé avant le lancement', body: 'Tests des cas d’échec, revue de sécurité, supervision et alertes avant l’arrivée des vrais utilisateurs.' },
     { id: 'handover', icon: 'doc', title: 'Une passation que votre équipe peut reprendre', body: 'Runbooks, documentation et vidéo de présentation, pour que rien ne dépende de ma présence.' },
     { id: 'reply', icon: 'clock', title: 'Une réponse sous un jour ouvré', body: 'Monastir, UTC+1 : plein recouvrement avec l’Europe, l’essentiel de la journée avec le Golfe.' },
-    { id: 'releases', icon: 'devops', title: 'Des mises en production avec un responsable', body: 'Chez Mitus AI, rien n’arrive en production sans ma validation : 81 notes de version et des retours arrière répétés.' },
+    { id: 'releases', icon: 'devops', title: 'Des mises en production avec un responsable', body: 'Chez Mitus AI, rien n’arrive en production sans ma validation : 81 notes de version et des rollbacks testés.' },
     { id: 'alerts', icon: 'bell', title: 'Le silence est une panne', body: 'Les pipelines alertent quand les données n’arrivent plus, pas seulement en cas d’erreur. Leçon d’une panne silencieuse de cinq mois que j’ai réparée.' },
     { id: 'security', icon: 'security', title: 'La sécurité, une routine', body: 'Failles RLS et CSRF corrigées chez Mitus AI ; 3 failles corrigées et 4 secrets renouvelés chez eSteps.' },
     { id: 'handbook', icon: 'doc', title: 'Écrit, pas dans ma tête', body: 'J’ai rédigé le guide d’ingénierie d’eSteps et je garde les décisions d’architecture à côté du code.' },
-    { id: 'reviews', icon: 'review', title: 'Code relu, petites pull requests', body: '451 pull requests fusionnées sur 467 dans les dépôts eSteps ; 387 pull requests chez Mitus AI en un an.' },
+    { id: 'reviews', icon: 'review', title: 'Code relu, petites pull requests', body: '451 pull requests fusionnées sur 467 dans les dépôts eSteps ; 374 pull requests fusionnées chez Mitus AI depuis mai 2026.' },
     { id: 'tests', icon: 'check', title: 'Tests au vert avant chaque déploiement', body: '1 325 tests sur 1 325 au vert au déploiement de la plateforme eSteps ; 241 tests sur Conductores Unidos.' },
     { id: 'mentoring', icon: 'people', title: 'Je fais grandir l’équipe', body: 'Encadrement d’un stagiaire, recrutement des stagiaires et une boîte à outils de 49 skills pour toute l’équipe.' }
   ],

@@ -9,7 +9,7 @@ const mitus: CaseStudy = {
   role: [
     'CTO: architecture, roadmap, code review for the whole platform',
     'Release owner: 81 release notes, rollback drills, credential rotation',
-    'Hands-on: 1,745 commits and 387 pull requests in twelve months'
+    'Hands-on: 1,750 commits and 374 merged pull requests since May 2026'
   ],
   constraints: [
     'Video from consumer phones: any light, any angle, any distance',
@@ -92,7 +92,7 @@ const mitus: CaseStudy = {
     { value: '−36%', label: 'first-load JavaScript', tone: 'signal' },
     { value: '1–3 min', label: 'from clip to report', note: '84 production analyses' },
     { value: '81', label: 'release notes on main' },
-    { value: '1,745', label: 'commits in 12 months', note: '387 pull requests' },
+    { value: '1,750', label: 'commits since May 2026', note: '374 merged pull requests' },
     { value: '2', label: 'security holes closed', note: 'RLS bypass, CSRF' }
   ],
   media: [
