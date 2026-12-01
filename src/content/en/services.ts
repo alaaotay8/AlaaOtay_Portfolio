@@ -8,7 +8,7 @@ export const services: Service[] = [
     outcome: 'A RAG assistant or agent over your docs and tools, on web, WhatsApp or voice, with a human review queue and a cost ledger.',
     includes: ['Ingestion from Drive, Notion or PDFs', 'An eval set and a quality score', 'Guardrails and escalation to a human', 'Usage and cost dashboard'],
     timeline: '2–4 weeks',
-    price: '€800 – €2,500',
+    price: '€400 – €1,200',
     image: 'mitus-agent',
     proof: '91% answer quality; 1,042 AI calls for $0.24'
   },
@@ -19,7 +19,7 @@ export const services: Service[] = [
     outcome: 'A scoped product built and deployed: auth, database, admin, real-time features, AI where it helps, tests and CI. A first version in 5 to 8 weeks; bigger products continue in phases, each with its own fixed price, demo and handover.',
     includes: ['Scope, architecture and data model', 'Vue or React frontend on FastAPI or Node with Postgres', 'Tests, CI, monitoring and a security pass', 'Weekly demos, docs and full handover'],
     timeline: '5–8 weeks, then phases',
-    price: '€2,500 – €6,000',
+    price: '€1,200 – €3,000',
     image: 'cu-clean',
     proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo; Mitus AI shipped to clubs and clinics'
   },
@@ -30,7 +30,7 @@ export const services: Service[] = [
     outcome: 'An audit, fixes for the critical issues, then tests, monitoring and runbooks so it stays fixed.',
     includes: ['Code and infra audit, ranked', 'Fixes for critical and high issues', 'Tests and alerts on failure paths', 'Runbook for your team'],
     timeline: '1–3 weeks',
-    price: '€400 – €1,500',
+    price: '€200 – €750',
     image: 'esteps-overview',
     proof: 'A 5-month silent outage recovered with 0 data lost'
   },
@@ -41,7 +41,7 @@ export const services: Service[] = [
     outcome: 'Signal-led outbound with verified emails, a 0–10 score and consent-checked sequences on email, LinkedIn and SMS, plus the n8n automations around it: reply handling, CRM sync, alerts and reports.',
     includes: ['ICP, signals and a scoring rubric', 'Enrichment with email verification', 'Sequences with a copy linter, consent gates and caps', 'n8n automations for replies, CRM, alerts and reports'],
     timeline: '3–5 weeks',
-    price: '€1,200 – €3,000',
+    price: '€600 – €1,500',
     image: 'n8n-outreach',
     proof: '140 n8n workflows built; 7,368 leads across 3 products; 4.4% reply rate on hand-researched outreach'
   },
@@ -53,7 +53,7 @@ export const services: Service[] = [
     outcome: 'Architecture, release process, security and hiring for a young product: async reviews during the week and one evening call (UTC+1).',
     includes: ['Architecture and roadmap reviews', 'Release process, CI and monitoring', 'Security review and secret hygiene', 'Hiring loops and mentoring'],
     timeline: 'Monthly, 6–8 h a week',
-    price: '€800 – €1,500 a month',
+    price: '€400 – €750 a month',
     proof: 'Release owner at Mitus AI; ran an intern hiring pipeline'
   },
   {

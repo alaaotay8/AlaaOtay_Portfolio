@@ -186,7 +186,7 @@ export const faq: Faq[] = [
   {
     id: 'pricing',
     q: 'How do you price?',
-    a: 'Typical budgets: an automation or AI agent €800 – €2,500, a GTM engine €1,200 – €3,000, an MVP first version €2,500 – €6,000, a production rescue €400 – €1,500, fractional CTO €800 – €1,500 a month. After a free 30-minute call you get one fixed price, paid in milestones. Small changes after handover: €35 an hour.'
+    a: 'Typical budgets: an automation or AI agent €400 – €1,200, a GTM engine €600 – €1,500, an MVP first version €1,200 – €3,000, a production rescue €200 – €750, fractional CTO €400 – €750 a month. After a free 30-minute call you get one fixed price, paid in milestones. Small changes after handover: €20 an hour.'
   },
   {
     id: 'scope',

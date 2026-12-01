@@ -186,7 +186,7 @@ export const faq: Faq[] = [
   {
     id: 'pricing',
     q: 'Comment fixez-vous vos tarifs ?',
-    a: 'Budgets habituels : automatisation ou agent IA 800 – 2 500 €, moteur GTM 1 200 – 3 000 €, première version d’un MVP 2 500 – 6 000 €, sauvetage de production 400 – 1 500 €, CTO à temps partagé 800 – 1 500 € par mois. Après un appel gratuit de 30 minutes, vous recevez un prix fixe, payé par jalons. Petites modifications après la livraison : 35 € de l’heure.'
+    a: 'Budgets habituels : automatisation ou agent IA 400 – 1 200 €, moteur GTM 600 – 1 500 €, première version d’un MVP 1 200 – 3 000 €, sauvetage de production 200 – 750 €, CTO à temps partagé 400 – 750 € par mois. Après un appel gratuit de 30 minutes, vous recevez un prix fixe, payé par jalons. Petites modifications après la livraison : 20 € de l’heure.'
   },
   {
     id: 'scope',
