@@ -4,7 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useProfile } from '@/composables/useProfile'
 import { useTheme } from '@/composables/useTheme'
-import { useLocaleSwitch, usePalette } from '@/composables/useSite'
+import { useLocaleSwitch } from '@/composables/useSite'
 import { profilePath } from '@/content/profiles'
 
 const { t } = useI18n()
@@ -13,11 +13,9 @@ const route = useRoute()
 const { id, config } = useProfile(router)
 const { theme, toggle: toggleTheme } = useTheme()
 const { locale, toggle: toggleLocale } = useLocaleSwitch()
-const palette = usePalette()
 
 const scrolled = ref(false)
 const menuOpen = ref(false)
-const isMac = ref(false)
 
 const NAV_KEYS = ['work', 'services', 'cycle', 'experience', 'about'] as const
 
@@ -34,7 +32,6 @@ function onScroll(): void {
 }
 
 onMounted(() => {
-  isMac.value = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
 })
@@ -62,15 +59,6 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
         </li>
       </ul>
 
-      <button
-        type="button"
-        class="hidden h-10 items-center gap-2 rounded-full border border-line pl-3 pr-1.5 text-[0.8125rem] text-muted transition-colors hover:border-ink/40 hover:text-ink lg:flex"
-        @click="palette.show()"
-      >
-        <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" stroke-linecap="round" /></svg>
-        <span class="sr-only">{{ t('palette.open') }}</span>
-        <kbd class="rounded-full bg-surface-2 px-2 py-0.5 text-[0.75rem] font-semibold">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
-      </button>
 
       <button
         type="button"
@@ -128,11 +116,6 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
           <RouterLink :to="contactTo" class="heading flex min-h-12 items-center justify-between text-2xl text-brand" @click="menuOpen = false">
             {{ t('nav.contact') }}<span aria-hidden="true">→</span>
           </RouterLink>
-        </li>
-        <li>
-          <button type="button" class="mt-3 flex min-h-12 w-full items-center justify-between rounded-full border border-line px-5 text-muted" @click="(menuOpen = false), palette.show()">
-            {{ t('palette.open') }} <span aria-hidden="true">⌕</span>
-          </button>
         </li>
       </ul>
     </div>

@@ -51,21 +51,57 @@ export const story: Story = {
 
 export const experience: Job[] = [
   {
-    company: 'Mitus AI · eSteps Health',
+    company: 'Mitus AI',
     place: 'À distance',
-    role: 'CTO, Mitus AI · auparavant tech lead, plateforme de soins eSteps',
+    role: 'CTO',
     start: '2026-05',
     end: null,
-    summary: 'Responsable de l’ingénierie et des mises en production d’une plateforme de vision par ordinateur pour le sport et la rééducation ; tech lead d’une plateforme médicale de semelles connectées.',
+    summary: 'Responsable de l’ingénierie et des mises en production d’une plateforme de vision par ordinateur pour le sport et la rééducation, utilisée par des clubs et des cabinets de kiné.',
     highlights: [
       'Mise en production de Rehab « Record once », de l’assistant vocal Ask MITUS basé sur Claude et d’un moteur de vision par ordinateur sur GPU',
       'Scans joueurs 115× plus rapides (61,6 min → 32 s) ; JavaScript au premier chargement −36 %',
-      '1 745 commits, 387 pull requests et 81 notes de version en douze mois',
-      'Plateforme eSteps : 1 325 tests sur 1 325 au vert au déploiement ; versions mobiles 1.0.47 → 1.0.61',
-      '140 workflows n8n sur 17 systèmes et une boîte à outils Claude Code de 49 skills pour l’équipe',
+      '1 745 commits, 387 pull requests et 81 notes de version en douze mois ; aucune mise en production sans ma validation',
+      'Failles RLS et CSRF corrigées ; retours arrière répétés et secrets renouvelés',
       'Encadrement d’un stagiaire et pilotage du recrutement des stagiaires'
     ],
-    stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'Postgres', 'PyTorch', 'Azure', 'n8n', 'Claude API']
+    stack: ['TypeScript', 'React 19', 'Node', 'Postgres', 'FastAPI', 'PyTorch', 'YOLOv11', 'Azure', 'Claude API'],
+    projects: ['mitus-ai']
+  },
+  {
+    company: 'eSteps Health',
+    place: 'À distance',
+    role: 'Tech lead, plateforme de soins eSteps',
+    start: '2026-06',
+    end: null,
+    summary: 'Tech lead d’une plateforme d’analyse de la marche par semelles connectées pour les cliniciens (backend, tableau de bord médecin, versions mobiles, pipeline de données), ainsi que de l’automatisation et des outils IA de l’entreprise.',
+    highlights: [
+      '1 325 tests sur 1 325 au vert au déploiement ; versions mobiles 1.0.47 → 1.0.61 ; rédaction du guide d’ingénierie',
+      'Remise en route d’un pipeline de données capteurs silencieux depuis cinq mois : 11 pull requests dans 6 dépôts, 156 comptes rattrapés, 0 donnée perdue',
+      '140 workflows n8n sur 17 systèmes : prospection avec classement IA des réponses, chatbot RAG sur le web et WhatsApp, recrutement et alertes ops',
+      'Une boîte à outils Claude Code de 49 skills avec garde-fou de dépenses, et des serveurs MCP pour Discord et le gestionnaire de tâches',
+      'Refonte d’esteps.studio en 5 langues et migration du site produit vers un thème Shopify',
+      '451 pull requests fusionnées sur 467 dans les dépôts eSteps ; 3 failles corrigées, 4 secrets renouvelés'
+    ],
+    stack: ['Parse Server', 'Vue 3', 'React Native', 'Python', 'MQTT', 'InfluxDB', 'AWS', 'n8n', 'Claude Code'],
+    projects: ['esteps-care-platform', 'automation-gtm-engines', 'agent-tooling-mcp', 'esteps-websites']
+  },
+  {
+    company: 'Freelance et projets clients',
+    place: 'À distance',
+    role: 'Ingénieur full-stack et automatisation',
+    start: '2025-09',
+    end: null,
+    summary: 'Automatisations, IA et applications full-stack pour des clients aux États-Unis, en Italie et au Qatar, plus mon propre produit de VTC.',
+    highlights: [
+      'Agent commercial e-mail et SMS pour un installateur solaire américain : 6 workflows n8n, 71 nœuds, règles CAN-SPAM et TCPA intégrées',
+      'Système de prospection pour une agence marketing : 5 workflows, 124 nœuds, gestion des réponses, WhatsApp via Twilio et RAG',
+      'Agent de partenariats de marque pour une créatrice de contenu : 5 workflows, 83 nœuds, 181 marques chargées',
+      'Tableau de bord opérateur pour une medtech italienne : Vue 3, mises à jour en direct, italien et anglais, rapports PDF, Django REST, 61 tests',
+      'Tabaq, prototype de suivi nutritionnel par photo pour un laboratoire hospitalier au Qatar : 8 156 aliments, arabe de droite à gauche',
+      'Conductores Unidos, ma propre plateforme de VTC : 36 pull requests, 241 tests, démo en ligne'
+    ],
+    stack: ['n8n', 'Supabase', 'Twilio', 'Vue 3', 'Django REST', 'FastAPI', 'Next.js', 'Vision LLM'],
+    projects: ['conductores-unidos', 'solar-outbound', 'tabaq', 'la-visione']
   },
   {
     company: 'eSteps Health',
@@ -79,7 +115,8 @@ export const experience: Job[] = [
       '14 h de temps ops gagné par semaine ; 1 042 appels IA pour 0,24 $',
       '847 callbacks en production, 0 doublon ; 9 des 10 risques OWASP API testés'
     ],
-    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'n8n', 'Gemini', 'Vue 3', 'Docker']
+    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'n8n', 'Gemini', 'Vue 3', 'Docker'],
+    projects: ['ai-ops-control-plane']
   },
   {
     company: 'Novalize (Nexilan Agency)',

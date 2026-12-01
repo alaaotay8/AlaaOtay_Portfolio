@@ -240,6 +240,8 @@ export interface Job {
   summary: string
   highlights: string[]
   stack: string[]
+  /** Project slugs shipped in this role, shown as links. */
+  projects?: string[]
 }
 
 export interface Education {

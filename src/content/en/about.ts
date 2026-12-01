@@ -51,21 +51,57 @@ export const story: Story = {
 
 export const experience: Job[] = [
   {
-    company: 'Mitus AI · eSteps Health',
+    company: 'Mitus AI',
     place: 'Remote',
-    role: 'CTO, Mitus AI · previously tech lead, eSteps care platform',
+    role: 'CTO',
     start: '2026-05',
     end: null,
-    summary: 'Engineering lead and release owner for a sports and rehab computer-vision platform; tech lead on a smart-insole medical platform.',
+    summary: 'Engineering lead and release owner for a sports and rehab computer-vision platform used by clubs and physio clinics.',
     highlights: [
       'Shipped Rehab “Record once”, the Ask MITUS voice assistant on Claude and a GPU computer-vision engine',
       'Player scans 115× faster (61.6 min → 32 s); first-load JavaScript −36%',
-      '1,745 commits, 387 pull requests and 81 release notes in twelve months',
-      'eSteps platform: 1,325 of 1,325 tests green at deploy; mobile releases 1.0.47 → 1.0.61',
-      'Built 140 n8n workflows across 17 systems and a Claude Code toolkit of 49 skills for the team',
+      '1,745 commits, 387 pull requests and 81 release notes in twelve months; no release without my sign-off',
+      'Closed an RLS bypass and a CSRF hole; rehearsed rollbacks and rotated credentials',
       'Supervised an intern and ran the intern hiring pipeline'
     ],
-    stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'Postgres', 'PyTorch', 'Azure', 'n8n', 'Claude API']
+    stack: ['TypeScript', 'React 19', 'Node', 'Postgres', 'FastAPI', 'PyTorch', 'YOLOv11', 'Azure', 'Claude API'],
+    projects: ['mitus-ai']
+  },
+  {
+    company: 'eSteps Health',
+    place: 'Remote',
+    role: 'Tech lead, eSteps care platform',
+    start: '2026-06',
+    end: null,
+    summary: 'Tech lead on a smart-insole gait platform for clinicians (backend, doctor dashboard, mobile releases, data pipeline), plus the company’s automation and AI tooling.',
+    highlights: [
+      '1,325 of 1,325 tests green at deploy; mobile releases 1.0.47 → 1.0.61; wrote the engineering handbook',
+      'Revived a sensor-data pipeline that had been silent for five months: 11 pull requests in 6 repositories, 156 accounts backfilled, 0 data lost',
+      '140 n8n workflows across 17 systems: outbound with an AI reply classifier, a RAG chatbot on web and WhatsApp, hiring pipelines and ops alerts',
+      'A Claude Code toolkit of 49 skills with a spending guard, and MCP servers for Discord and the task manager',
+      'Redesigned esteps.studio in 5 languages and moved the product site to a Shopify theme',
+      '451 of 467 pull requests merged across the eSteps repositories; 3 security holes closed, 4 credentials rotated'
+    ],
+    stack: ['Parse Server', 'Vue 3', 'React Native', 'Python', 'MQTT', 'InfluxDB', 'AWS', 'n8n', 'Claude Code'],
+    projects: ['esteps-care-platform', 'automation-gtm-engines', 'agent-tooling-mcp', 'esteps-websites']
+  },
+  {
+    company: 'Freelance and client projects',
+    place: 'Remote',
+    role: 'Full-stack and automation engineer',
+    start: '2025-09',
+    end: null,
+    summary: 'Automation, AI and full-stack builds for clients in the United States, Italy and Qatar, plus my own ride-hailing product.',
+    highlights: [
+      'Email and SMS sales agent for a US solar installer: 6 n8n workflows, 71 nodes, CAN-SPAM and TCPA rules built in',
+      'Outreach system for a marketing agency: 5 workflows, 124 nodes, reply handling, a WhatsApp handler on Twilio and RAG',
+      'Brand-partnership agent for a content creator: 5 workflows, 83 nodes, 181 brands loaded',
+      'Operator dashboard for an Italian MedTech company: Vue 3, live updates, Italian and English, PDF reports, Django REST, 61 tests',
+      'Tabaq, a meal-photo nutrition prototype for a hospital research lab in Qatar: 8,156 foods, Arabic right-to-left',
+      'Conductores Unidos, my own ride-hailing platform: 36 pull requests, 241 tests, live demo'
+    ],
+    stack: ['n8n', 'Supabase', 'Twilio', 'Vue 3', 'Django REST', 'FastAPI', 'Next.js', 'Vision LLM'],
+    projects: ['conductores-unidos', 'solar-outbound', 'tabaq', 'la-visione']
   },
   {
     company: 'eSteps Health',
@@ -79,7 +115,8 @@ export const experience: Job[] = [
       '14 h of ops time saved per week; 1,042 AI calls for $0.24',
       '847 production callbacks with 0 duplicates; 9 of 10 OWASP API risks tested'
     ],
-    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'n8n', 'Gemini', 'Vue 3', 'Docker']
+    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'n8n', 'Gemini', 'Vue 3', 'Docker'],
+    projects: ['ai-ops-control-plane']
   },
   {
     company: 'Novalize (Nexilan Agency)',

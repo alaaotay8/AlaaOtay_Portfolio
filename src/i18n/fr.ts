@@ -105,6 +105,7 @@ const fr: Messages = {
   },
   experience: {
     title: 'Parcours',
+    projects: 'Projets',
     education: 'Formation',
     languages: 'Langues',
     certifications: 'Certifications',

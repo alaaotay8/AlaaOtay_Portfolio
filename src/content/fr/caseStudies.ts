@@ -218,7 +218,7 @@ const esteps: CaseStudy = {
   kicker: 'eSteps Health · tech lead',
   headline: 'Les données de marche, de la semelle au médecin, en sécurité',
   context:
-    'eSteps fabrique une semelle connectée qui mesure la marche pour les cliniciens. Les données passent de la semelle au téléphone en Bluetooth, puis par MQTT vers le cloud, jusqu’au tableau de bord du médecin. De juin à septembre 2026, j’ai été tech lead sur le backend, le tableau de bord et les versions mobiles.',
+    'eSteps fabrique une semelle connectée qui mesure la marche pour les cliniciens. Les données passent de la semelle au téléphone en Bluetooth, puis par MQTT vers le cloud, jusqu’au tableau de bord du médecin. Depuis juin 2026, je suis tech lead sur le backend, le tableau de bord et les versions mobiles.',
   role: [
     'Tech lead sur 5 dépôts : backend, dashboard, mobile, collecteur, documentation',
     'Release manager de l’app mobile, 1.0.47 → 1.0.61',

@@ -103,6 +103,7 @@ const en = {
   },
   experience: {
     title: 'Experience',
+    projects: 'Projects',
     education: 'Education',
     languages: 'Languages',
     certifications: 'Certifications',

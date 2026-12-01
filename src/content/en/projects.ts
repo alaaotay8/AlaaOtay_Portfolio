@@ -70,7 +70,7 @@ export const projects: Project[] = [
     frameLabel: 'eSteps',
     client: 'eSteps Health',
     role: 'Tech lead',
-    period: 'Jun → Sep 2026',
+    period: 'Jun 2026 → now',
     summary:
       'Smart-insole gait analysis in production: insole to phone over Bluetooth, MQTT to the cloud, and a doctor dashboard. I led backend, dashboard and mobile releases and wrote the engineering handbook.',
     kinds: ['fullstack', 'mobile', 'data', 'devops'],

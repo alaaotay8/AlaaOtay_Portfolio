@@ -78,7 +78,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Ingénieur full-stack & IA · Tunisie, UTC+1 · à distance ou relocalisation',
     headline: 'Des systèmes en production, des résultats vérifiables.',
     accent: 'des résultats vérifiables.',
-    lede: 'Diplôme d’ingénieur en génie logiciel (ISIMM, 2026). CTO chez Mitus AI, auparavant tech lead de la plateforme de semelles connectées eSteps. Je suis responsable de l’architecture, de la livraison, des revues de sécurité et des mises en production de produits utilisés par des cliniques et des clubs sportifs.',
+    lede: 'Diplôme d’ingénieur en génie logiciel (ISIMM, 2026). CTO chez Mitus AI et tech lead de la plateforme de semelles connectées eSteps. Je suis responsable de l’architecture, de la livraison, des revues de sécurité et des mises en production de produits utilisés par des cliniques et des clubs sportifs.',
     ctas: [
       { label: 'Télécharger le CV', href: LINKS.cv.fr, kind: 'primary', download: true },
       { label: 'Lire les études de cas', href: '#work', kind: 'ghost' }

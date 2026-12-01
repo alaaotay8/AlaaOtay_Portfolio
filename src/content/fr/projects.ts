@@ -70,7 +70,7 @@ export const projects: Project[] = [
     frameLabel: 'eSteps',
     client: 'eSteps Health',
     role: 'Tech lead',
-    period: 'juin → sept. 2026',
+    period: 'juin 2026 → auj.',
     summary:
       'Analyse de la marche par semelles connectées, en production : de la semelle au téléphone en Bluetooth, MQTT vers le cloud, puis un tableau de bord pour les médecins. J’ai mené les mises en production du backend, du tableau de bord et de l’app mobile, et rédigé le manuel d’ingénierie.',
     kinds: ['fullstack', 'mobile', 'data', 'devops'],

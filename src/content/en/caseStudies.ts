@@ -218,7 +218,7 @@ const esteps: CaseStudy = {
   kicker: 'eSteps Health · tech lead',
   headline: 'Gait data from insole to doctor, safely',
   context:
-    'eSteps makes a smart insole that measures gait for clinicians. Data flows from the insole to a phone over Bluetooth, through MQTT into the cloud, and onto a doctor dashboard. From June to September 2026 I was tech lead across the backend, the dashboard and the mobile releases.',
+    'eSteps makes a smart insole that measures gait for clinicians. Data flows from the insole to a phone over Bluetooth, through MQTT into the cloud, and onto a doctor dashboard. Since June 2026 I have been tech lead across the backend, the dashboard and the mobile releases.',
   role: [
     'Tech lead across 5 repositories: backend, dashboard, mobile, collector, docs',
     'Release manager for the mobile app, 1.0.47 → 1.0.61',
