@@ -28,6 +28,8 @@ const router = createRouter({
     if (saved) return saved
     if (to.hash) return { el: to.hash, top: 72 }
     if (isHome(to) && isHome(from) && to.path !== from.path) return false
+    // First load already starts at the top; scrolling there anyway forces a layout before first paint.
+    if (!from.matched.length) return false
     return { top: 0 }
   }
 })

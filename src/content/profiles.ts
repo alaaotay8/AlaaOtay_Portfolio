@@ -42,15 +42,15 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
     path: '/freelance',
     sections: ['work', 'services', 'trust', 'process', 'cycle', 'story', 'about', 'faq', 'contact'],
     ranking: [
-      'gtm-engines',
-      'automation-gtm-engines',
       'ai-ops-control-plane',
       'conductores-unidos',
+      'gtm-engines',
+      'automation-gtm-engines',
       'mitus-ai',
       'agent-tooling-mcp',
       'esteps-care-platform'
     ],
-    metrics: ['leadTime', 'hoursSaved', 'guarded', 'aiCost'],
+    metrics: ['hoursSaved', 'leadTime', 'workflows', 'aiCost'],
     services: ['mvp', 'gtm', 'agents', 'rescue'],
     faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda'],
     trust: ['price', 'demo', 'ownership', 'hardening', 'handover', 'reply']
@@ -58,7 +58,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
   startups: {
     id: 'startups',
     path: '/startups',
-    sections: ['work', 'cycle', 'story', 'trust', 'services', 'about', 'faq', 'contact'],
+    sections: ['work', 'services', 'cycle', 'story', 'trust', 'about', 'faq', 'contact'],
     ranking: [
       'mitus-ai',
       'gtm-engines',
@@ -68,9 +68,9 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'ai-ops-control-plane',
       'agent-tooling-mcp'
     ],
-    metrics: ['scan', 'commits', 'releases', 'workflows'],
+    metrics: ['scan', 'dataLoss', 'releases', 'commits'],
     services: ['mvp', 'fractional', 'gtm', 'founding'],
-    faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
+    faq: ['freelanceAvailability', 'startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
     trust: ['releases', 'reviews', 'security', 'ownership', 'demo', 'handbook']
   },
   hire: {

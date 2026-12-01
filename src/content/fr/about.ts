@@ -8,7 +8,7 @@ export const about: About = {
   availability: 'Ouvert au freelance et aux postes à temps plein',
   availabilityWithoutRoles: 'Ouvert aux missions freelance et aux projets de startups',
   bio: [
-    'Je construis un logiciel comme s’il était le mien : décider quoi construire, le concevoir, l’écrire, le livrer, le surveiller en production et le réparer à 2 h du matin s’il le faut.',
+    'Je construis un logiciel comme s’il était le mien : décider quoi construire, le concevoir, l’écrire, le livrer, le surveiller en production et le réparer quand il casse.',
     'En 2026, cela voulait dire diriger l’ingénierie chez Mitus AI, être tech lead d’une plateforme médicale connectée et faire tourner 140 automatisations pour une entreprise de health-tech, tout en terminant un diplôme d’ingénieur en génie logiciel avec un projet de fin d’études mesuré en production.'
   ],
   portraitAlt: 'Portrait d’Alaa Otay',
@@ -47,7 +47,7 @@ export const story: Story = {
     { value: '156', label: 'comptes rattrapés' },
     { value: '0', label: 'perte de données', tone: 'signal' }
   ],
-  lesson: 'Le silence est un mode de défaillance. Chaque pipeline que je construis aujourd’hui alerte quand les données cessent d’arriver, pas seulement quand quelque chose plante.'
+  lesson: 'Depuis, chaque pipeline que je construis alerte quand les données cessent d’arriver, pas seulement quand quelque chose plante.'
 }
 
 export const experience: Job[] = [
@@ -160,7 +160,7 @@ export const experience: Job[] = [
 
 export const education: Education[] = [
   {
-    degree: 'Diplôme d’ingénieur en génie logiciel',
+    degree: 'Diplôme d’ingénieur en génie logiciel (Bac+5, niveau master)',
     school: 'ISIMM, Université de Monastir',
     place: 'Monastir, Tunisie',
     start: '2021-09',
@@ -173,7 +173,7 @@ export const education: Education[] = [
     place: 'Médenine, Tunisie',
     start: '2017-09',
     end: '2021-07',
-    detail: 'Avec mention, 16,65 / 20.'
+    detail: 'Mention très bien, 16,65 / 20.'
   }
 ]
 

@@ -7,6 +7,7 @@ import { PROFILES, profilePath } from '@/content/profiles'
 import { useProfile } from '@/composables/useProfile'
 import { setPageMeta, setRobots } from '@/composables/meta'
 import { useProfileCtas } from '@/composables/useCtas'
+import { bookingHref } from '@/content/links'
 import ArchDiagram from '@/components/ui/ArchDiagram.vue'
 import ResultGrid from '@/components/ui/ResultGrid.vue'
 import ProjectVisual from '@/components/sections/ProjectVisual.vue'
@@ -248,6 +249,20 @@ watchEffect(() => {
         <p class="heading mt-3 text-step-2 text-ink transition-colors group-hover:text-brand">{{ nextProject.title }}</p>
         <p class="mt-2 text-[0.9375rem] text-muted">{{ nextProject.outcome }}</p>
       </RouterLink>
+    </section>
+
+    <!-- Every case study ends on a way to start one: booking first, a message second. -->
+    <section class="container-x mt-16" aria-labelledby="case-cta-title">
+      <div class="on-brand-surface flex flex-col gap-6 rounded-xl2 bg-brand p-7 text-on-brand sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-[46ch]">
+          <h2 id="case-cta-title" class="heading text-step-2">{{ t('caseStudy.ctaTitle') }}</h2>
+          <p class="mt-3 text-on-brand/85">{{ t('caseStudy.ctaBody') }}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <ButtonLink :href="bookingHref()" kind="light">{{ t('caseStudy.ctaBook') }}</ButtonLink>
+          <ButtonLink :href="`${home}#contact`" kind="ghost" class="!border-on-brand/40 !bg-transparent !text-on-brand hover:!bg-on-brand/10">{{ t('caseStudy.ctaWrite') }}</ButtonLink>
+        </div>
+      </div>
     </section>
   </article>
 

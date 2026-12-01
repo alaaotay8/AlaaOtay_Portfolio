@@ -27,7 +27,8 @@ function onScroll(): void {
 }
 
 onMounted(() => {
-  onScroll()
+  // Next frame, not during mount: reading scrollY here forced a layout on first render.
+  requestAnimationFrame(onScroll)
   window.addEventListener('scroll', onScroll, { passive: true })
   const contact = document.getElementById('contact')
   if (contact) {

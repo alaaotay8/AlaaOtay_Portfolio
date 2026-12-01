@@ -60,7 +60,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Ingénieur fondateur · CTO à temps partagé',
     headline: 'Je porte le produit du commit à la production.',
     accent: 'du commit à la production.',
-    lede: 'Chez Mitus AI, je dirige l’ingénierie et je valide chaque mise en production : 1 750 commits et 374 pull requests fusionnées depuis mai 2026, un moteur de vision par ordinateur sur GPU et un assistant vocal basé sur Claude livrés aux cliniques. Je peux faire la même chose pour votre produit.',
+    lede: 'Chez Mitus AI, je dirige l’ingénierie et je valide chaque mise en production. J’ai fait passer l’analyse complète d’un joueur de 61,6 minutes à 32 secondes sur GPU et livré aux cliniques un assistant vocal basé sur Claude. Je peux faire la même chose pour votre produit.',
     ctas: [
       { label: 'Parler d’un poste', href: mailto('Poste fondateur / CTO'), kind: 'primary' },
       { label: 'Voir ce que j’ai livré', href: '#work', kind: 'ghost' }

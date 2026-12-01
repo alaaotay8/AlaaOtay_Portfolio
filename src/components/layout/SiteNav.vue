@@ -33,7 +33,8 @@ function onScroll(): void {
 }
 
 onMounted(() => {
-  onScroll()
+  // Read scroll position on the next frame, not during mount, to avoid a forced layout.
+  requestAnimationFrame(onScroll)
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
@@ -67,7 +68,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
       <button
         type="button"
         class="grid h-10 min-w-10 place-items-center rounded-full border border-line px-2 text-[0.8125rem] font-bold text-muted transition-colors hover:border-ink/40 hover:text-ink"
-        :aria-label="t('lang.switch')"
+        :aria-label="`${locale === 'fr' ? 'EN' : 'FR'}, ${t('lang.switch')}`"
         @click="toggleLocale"
       >
         {{ locale === 'fr' ? 'EN' : 'FR' }}

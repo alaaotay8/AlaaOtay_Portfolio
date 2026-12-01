@@ -35,7 +35,7 @@ const SIZES: Readonly<Record<string, readonly [number, number]>> = {
   'gtm-runs': [1400, 940],
   'gtm-exposure': [1200, 1120],
   'gtm-sequence': [1200, 1020],
-  'ops-briefing': [1200, 452],
+  'ops-briefing': [1116, 452],
   'ops-insights': [1600, 728],
   'ops-systems': [1600, 761],
   portrait: [900, 1088],
@@ -47,10 +47,28 @@ const SIZES: Readonly<Record<string, readonly [number, number]>> = {
   'yt-lL5zrB8PZpA': [1280, 720]
 }
 
+/** Smaller copies (`small/<key>-<width>.webp`) so phones don't download desktop-sized images. */
+const smallUrls = import.meta.glob<string>('../assets/media/small/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url'
+})
+const SMALL_WIDTHS = [480, 640, 960] as const
+
 export interface ResolvedImage {
   src: string
   width: number
   height: number
+  /** Present when smaller copies exist; pair it with a `sizes` hint. */
+  srcset?: string
+}
+
+function srcsetFor(key: string, src: string, width: number): string | undefined {
+  const small = SMALL_WIDTHS.filter((w) => w < width)
+    .map((w) => ({ w, url: smallUrls[`../assets/media/small/${key}-${w}.webp`] }))
+    .filter((s): s is { w: (typeof SMALL_WIDTHS)[number]; url: string } => Boolean(s.url))
+  if (!small.length) return undefined
+  return [...small.map((s) => `${s.url} ${s.w}w`), `${src} ${width}w`].join(', ')
 }
 
 export function hasImage(key: string): boolean {
@@ -61,5 +79,5 @@ export function image(key: string): ResolvedImage {
   const size = SIZES[key]
   const src = urls[`../assets/media/${key}.webp`]
   if (!size || !src) throw new Error(`Unknown image key: ${key}`)
-  return { src, width: size[0], height: size[1] }
+  return { src, width: size[0], height: size[1], srcset: srcsetFor(key, src, size[0]) }
 }

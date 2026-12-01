@@ -25,7 +25,7 @@ const fr: Messages = {
     proof: 'Preuves, mesurées par rapport à l’existant'
   },
   switcher: {
-    label: 'Je viens en tant que',
+    label: 'Vous êtes',
     reset: 'Tout afficher'
   },
   section: {
@@ -82,7 +82,7 @@ const fr: Messages = {
     title: 'De l’architecture à la production, un seul responsable',
     intro:
       'La plupart des projets bloquent aux passages de relais entre design, frontend, backend, données, IA et ops. Je couvre chaque étape moi-même, et chacune renvoie à une preuve.',
-    proof: 'Preuve',
+    proof: 'Preuve\u00A0:',
     usual: 'D’habitude : six spécialistes, cinq passations',
     mine: 'Avec moi : un seul responsable, du début à la fin'
   },
@@ -91,7 +91,7 @@ const fr: Messages = {
     timeline: 'Délai',
     price: 'Prix',
     priceFallback: 'Prix fixe après un appel de cadrage gratuit',
-    proof: 'Preuve',
+    proof: 'Preuve\u00A0:',
     cta: 'Commencer par un appel gratuit',
     also: 'Aussi disponible',
     note: 'Chaque formule a un prix fixe, convenu après un appel gratuit de 30 minutes. Vous hésitez ? Décrivez le problème, je vous propose un périmètre.'
@@ -118,6 +118,7 @@ const fr: Messages = {
     title: 'Questions fréquentes'
   },
   contact: {
+    book: 'Réserver un appel gratuit de 30 min',
     email: 'E-mail',
     copy: 'Copier',
     copied: 'Copié',
@@ -144,6 +145,10 @@ const fr: Messages = {
     invalid: 'Ajoutez votre nom, un e-mail valide et un message.'
   },
   caseStudy: {
+    ctaTitle: 'Besoin d’un système comme celui-ci\u00A0?',
+    ctaBody: 'Un appel gratuit de 30 minutes suffit pour savoir si je suis la bonne personne.',
+    ctaBook: 'Réserver un appel de 30 min',
+    ctaWrite: 'Envoyer un message',
     client: 'Client',
     back: 'Tous les projets',
     context: 'Contexte',

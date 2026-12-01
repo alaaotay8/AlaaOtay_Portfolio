@@ -61,7 +61,7 @@ export const capabilities: CapabilityStage[] = [
     id: 'security',
     index: '08',
     title: 'Sécurité',
-    body: 'Moindre privilège, frontières signées et secrets sans surprise, renouvelés régulièrement.',
+    body: 'Moindre privilège, webhooks signés et secrets renouvelés à date fixe.',
     tools: ['RLS', 'CSRF', 'Webhooks HMAC', 'JWT / OAuth2', 'RBAC', 'OWASP API Top 10', 'Conservation RGPD'],
     proof: { label: 'Plan de contrôle', href: '/work/ai-ops-control-plane' }
   },

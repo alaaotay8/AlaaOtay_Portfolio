@@ -15,7 +15,19 @@ function readStored(): Locale | null {
   }
 }
 
+/** `?lang=fr` or `?lang=en` in a shared link wins over the stored preference. */
+function readQuery(): Locale | null {
+  if (typeof location === 'undefined') return null
+  const v = new URLSearchParams(location.search).get('lang')
+  return v === 'en' || v === 'fr' ? v : null
+}
+
 export function initialLocale(): Locale {
+  const fromLink = readQuery()
+  if (fromLink) {
+    persistLocale(fromLink)
+    return fromLink
+  }
   const stored = readStored()
   if (stored) return stored
   const nav = typeof navigator !== 'undefined' ? navigator.language.toLowerCase() : 'en'

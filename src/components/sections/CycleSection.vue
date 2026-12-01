@@ -35,10 +35,10 @@ const content = useContent()
           </div>
           <p class="hidden text-[0.9375rem] leading-relaxed text-muted sm:block">{{ s.body }}</p>
           <RouterLink v-if="s.proof.href.startsWith('/')" :to="s.proof.href" class="mt-auto inline-flex items-center gap-1.5 pt-1 text-[0.875rem] font-semibold text-brand link-underline">
-            {{ t('cycle.proof') }}: {{ s.proof.label }}
+            {{ t('cycle.proof') }} {{ s.proof.label }}
           </RouterLink>
           <a v-else :href="s.proof.href" class="mt-auto inline-flex items-center gap-1.5 pt-1 text-[0.875rem] font-semibold text-brand link-underline">
-            {{ t('cycle.proof') }}: {{ s.proof.label }}
+            {{ t('cycle.proof') }} {{ s.proof.label }}
           </a>
         </li>
       </ol>

@@ -80,7 +80,7 @@ const en = {
     title: 'Architecture to production, one owner',
     intro:
       'Most projects stall at the hand-offs between designer, frontend, backend, data, AI and ops. I cover every stage myself, and each one links to proof.',
-    proof: 'Proof',
+    proof: 'Proof:',
     usual: 'The usual way: six specialists, five hand-offs',
     mine: 'With me: one owner, start to finish'
   },
@@ -89,7 +89,7 @@ const en = {
     timeline: 'Timeline',
     price: 'Price',
     priceFallback: 'Fixed quote after a free scoping call',
-    proof: 'Proof',
+    proof: 'Proof:',
     cta: 'Start with a free call',
     also: 'Also available',
     note: 'Every package is a fixed price, agreed after a free 30-minute call. Not sure which fits? Describe the problem and I will suggest a scope.'
@@ -116,6 +116,7 @@ const en = {
     title: 'Questions people ask'
   },
   contact: {
+    book: 'Book a free 30-min call',
     email: 'Email',
     copy: 'Copy',
     copied: 'Copied',
@@ -142,6 +143,10 @@ const en = {
     invalid: 'Please add your name, a valid email and a message.'
   },
   caseStudy: {
+    ctaTitle: 'Need something like this built?',
+    ctaBody: 'A free 30-minute call is enough to tell whether I am the right person for it.',
+    ctaBook: 'Book a 30-min call',
+    ctaWrite: 'Send a message',
     client: 'Client',
     back: 'All work',
     context: 'Context',

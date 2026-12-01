@@ -61,7 +61,7 @@ export const capabilities: CapabilityStage[] = [
     id: 'security',
     index: '08',
     title: 'Security',
-    body: 'Least privilege, signed boundaries and boring, rotated secrets.',
+    body: 'Least privilege, signed webhooks and secrets rotated on a schedule.',
     tools: ['RLS', 'CSRF', 'HMAC webhooks', 'JWT / OAuth2', 'RBAC', 'OWASP API Top 10', 'GDPR retention'],
     proof: { label: 'Control plane', href: '/work/ai-ops-control-plane' }
   },

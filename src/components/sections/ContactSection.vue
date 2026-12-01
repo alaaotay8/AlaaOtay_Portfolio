@@ -8,6 +8,7 @@ import { useProfile } from '@/composables/useProfile'
 import { copyText } from '@/composables/useSite'
 import ContactForm from './ContactForm.vue'
 import MediaImage from '@/components/ui/MediaImage.vue'
+import ButtonLink from '@/components/ui/ButtonLink.vue'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -44,6 +45,9 @@ async function copyEmail(): Promise<void> {
             </div>
             <h2 id="contact-title" class="display mt-8 text-step-3" v-reveal>{{ copy.contactTitle }}</h2>
             <p class="mt-5 max-w-[46ch] text-step-1 leading-snug text-on-brand/85" v-reveal="80">{{ copy.contactIntro }}</p>
+            <div v-if="LINKS.booking" class="mt-8" v-reveal="110">
+              <ButtonLink :href="LINKS.booking" kind="light" size="lg">{{ t('contact.book') }}</ButtonLink>
+            </div>
 
             <div class="mt-10" v-reveal="140">
               <p class="text-[0.875rem] font-semibold text-on-brand">{{ t('contact.email') }}</p>

@@ -42,8 +42,8 @@ export const services: Service[] = [
     includes: ['ICP, signals and a scoring rubric', 'Enrichment with email verification', 'Sequences with a copy linter, consent gates and caps', 'n8n automations for replies, CRM, alerts and reports'],
     timeline: '2–4 weeks',
     price: '',
-    image: 'gtm-runs',
-    proof: '140 n8n workflows built; 510 touches to 382 people; 72 bad sends stopped by the guards'
+    image: 'n8n-outreach',
+    proof: '140 n8n workflows built; 7,368 leads across 3 products; 4.4% reply rate on hand-researched outreach'
   },
   {
     id: 'fractional',

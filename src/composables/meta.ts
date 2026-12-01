@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n'
+
 const SITE = 'https://alaaotay.netlify.app'
 
 function setMeta(selector: string, attr: 'content' | 'href', value: string): void {
@@ -26,8 +28,25 @@ export function setPageMeta(title: string, description: string, path: string): v
   setMeta('meta[name="description"]', 'content', description)
   setMeta('meta[property="og:title"]', 'content', title)
   setMeta('meta[property="og:description"]', 'content', description)
-  setMeta('meta[property="og:url"]', 'content', `${SITE}${path}`)
-  setMeta('link[rel="canonical"]', 'href', `${SITE}${path}`)
+  const fr = i18n.global.locale.value === 'fr'
+  const url = (lang: 'en' | 'fr'): string => `${SITE}${path}${lang === 'fr' ? '?lang=fr' : ''}`
+  setMeta('meta[property="og:url"]', 'content', url(fr ? 'fr' : 'en'))
+  setMeta('link[rel="canonical"]', 'href', url(fr ? 'fr' : 'en'))
+  setAlternate('en', url('en'))
+  setAlternate('fr', url('fr'))
+  setAlternate('x-default', url('en'))
+}
+
+/** hreflang links so search engines index the French version as its own page. */
+function setAlternate(lang: string, href: string): void {
+  let link = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${lang}"]`)
+  if (!link) {
+    link = document.createElement('link')
+    link.rel = 'alternate'
+    link.hreflang = lang
+    document.head.appendChild(link)
+  }
+  link.href = href
 }
 
 export function formatMonth(ym: string, locale: string): string {

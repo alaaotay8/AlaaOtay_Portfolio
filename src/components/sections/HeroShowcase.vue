@@ -216,10 +216,10 @@ watch(
               class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors duration-300"
               :class="i === active ? 'bg-white/10' : 'hover:bg-white/5'"
               :aria-pressed="i === active"
-              :aria-label="`${t('hero.show')}: ${p.title}`"
               @click="select(i)"
             >
               <span class="live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
+              <span class="sr-only">{{ t('hero.show') }}: </span>
               <span
                 class="data min-w-0 truncate"
                 :class="i === active ? 'text-night-ink' : 'text-night-ink/65'"

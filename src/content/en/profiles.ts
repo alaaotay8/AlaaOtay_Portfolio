@@ -60,7 +60,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     eyebrow: 'Founding engineer · fractional CTO',
     headline: 'I own the product from commit to production.',
     accent: 'commit to production.',
-    lede: 'At Mitus AI I lead engineering and sign off every production release: 1,750 commits and 374 merged pull requests since May 2026, a GPU computer-vision engine and a Claude voice assistant shipped to clinics. I can do the same for your product.',
+    lede: 'At Mitus AI I lead engineering and sign off every production release. I took a full player scan from 61.6 minutes to 32 seconds on GPU and shipped a Claude voice assistant to clinics. I can do the same for your product.',
     ctas: [
       { label: 'Talk about a role', href: mailto('Founding / CTO role'), kind: 'primary' },
       { label: 'See what I shipped', href: '#work', kind: 'ghost' }

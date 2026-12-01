@@ -8,7 +8,7 @@ export const about: About = {
   availability: 'Open to freelance projects and full-time roles',
   availabilityWithoutRoles: 'Open to freelance and startup projects',
   bio: [
-    'I build software the way an owner would: decide what to build, design it, write it, ship it, watch it in production and fix it at 2 am if I have to.',
+    'I build software the way an owner would: decide what to build, design it, write it, ship it, watch it in production and fix it when it breaks.',
     'In 2026 that meant leading engineering at Mitus AI, tech-leading a medical wearable platform, and running 140 automations for a health-tech company, while finishing a software engineering degree with a thesis measured in production.'
   ],
   portraitAlt: 'Portrait of Alaa Otay',
@@ -47,7 +47,7 @@ export const story: Story = {
     { value: '156', label: 'accounts backfilled' },
     { value: '0', label: 'data lost', tone: 'signal' }
   ],
-  lesson: 'Silence is a failure mode. Every pipeline I build now alerts when data stops arriving, not only when something throws.'
+  lesson: 'Since then, every pipeline I build alerts when data stops arriving, not only when something throws.'
 }
 
 export const experience: Job[] = [
@@ -160,7 +160,7 @@ export const experience: Job[] = [
 
 export const education: Education[] = [
   {
-    degree: 'Engineering degree in Software Engineering',
+    degree: 'Engineering degree in Software Engineering (5-year, Master’s level)',
     school: 'ISIMM, University of Monastir',
     place: 'Monastir, Tunisia',
     start: '2021-09',
@@ -173,7 +173,7 @@ export const education: Education[] = [
     place: 'Medenine, Tunisia',
     start: '2017-09',
     end: '2021-07',
-    detail: 'With honours, 16.65 / 20.'
+    detail: 'Highest honours (mention Très bien), 16.65 / 20.'
   }
 ]
 

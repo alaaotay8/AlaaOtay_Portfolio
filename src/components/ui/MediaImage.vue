@@ -19,6 +19,7 @@ const img = computed(() => image(props.imageKey))
 <template>
   <img
     :src="img.src"
+    :srcset="img.srcset"
     :width="img.width"
     :height="img.height"
     :alt="alt"

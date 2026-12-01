@@ -71,9 +71,9 @@ onMounted(() => setPageMeta(`${t('cv.title')} · Alaa Otay`, content.value.profi
         <h2 class="label !text-brand">{{ t('cv.selected') }}</h2>
         <div v-for="p in selected" :key="p.slug" class="cv-block mt-3 text-[0.9rem]">
           <h3 class="font-semibold">
-            {{ p.title }} <span class="font-normal text-muted">· {{ p.client }} · {{ p.period }}</span>
+            {{ p.title }} <span class="font-normal text-muted">· {{ [...p.client.split(' · ').filter((c) => c !== p.title), p.period].join(' · ') }}</span>
           </h3>
-          <p class="text-ink/85">{{ p.summary }}<template v-if="p.metric"> <strong class="font-semibold">{{ p.metric.value }} {{ p.metric.label }}.</strong></template></p>
+          <p class="text-ink/85">{{ p.summary }}<template v-if="p.metric">{{ ' ' }}<strong class="font-semibold">{{ p.metric.value }} {{ p.metric.label }}.</strong></template></p>
         </div>
       </section>
 

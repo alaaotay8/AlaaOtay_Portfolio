@@ -402,7 +402,7 @@ const automation: CaseStudy = {
   ],
   results: [
     { value: '140', label: 'workflows dans 17 systèmes', note: '118 actifs', tone: 'plain' },
-    { value: '72', label: 'envois fautifs bloqués avant le départ', tone: 'signal' },
+    { value: '72', label: 'envois erronés bloqués avant le départ', tone: 'signal' },
     { value: '510', label: 'contacts auprès de 382 personnes' },
     { value: '16 983', label: 'structures analysées', note: 'données publiques CMS' },
     { value: '4 jours', label: 'jusqu’à un appel avec un chercheur d’une université américaine', note: '77 e-mails, 3 premières réponses', tone: 'signal' }
@@ -482,7 +482,7 @@ const gtm: CaseStudy = {
   ],
   decisions: [
     {
-      title: 'La vérification ajoute, elle ne condamne jamais',
+      title: 'Seules les adresses vérifiées partent ; un échec de vérification ne bloque jamais une personne à lui seul',
       body: 'Les adresses devinées échouaient à la vérification dans 81 à 87 % des cas : seules les adresses vérifiées partent. Un vérificateur qui a rejeté une adresse réelle ne peut exclure personne à lui seul.'
     },
     {
@@ -502,7 +502,7 @@ const gtm: CaseStudy = {
   ],
   results: [
     { value: '7 368', label: 'leads sur 3 produits', note: '341 e-mails vérifiés' },
-    { value: '72', label: 'envois fautifs bloqués avant le départ', tone: 'signal' },
+    { value: '72', label: 'envois erronés bloqués avant le départ', tone: 'signal' },
     { value: '510', label: 'contacts auprès de 382 personnes', note: 'au 24 septembre' },
     { value: '358', label: 'signaux d’achat sur 313 organisations', note: '0 $ de coûts d’API' },
     { value: '4 jours', label: 'jusqu’à un appel avec un chercheur d’une université américaine', note: 'piste recherche, 4,4 % de réponses', tone: 'signal' }

@@ -49,7 +49,7 @@ export const projects: Project[] = [
     outcome: 'Four signal-led outbound engines and a control panel that names what blocks pipeline today.',
     challenge: 'Two health-tech products needed pipeline from cold markets without burning the sending domain or breaking consent rules.',
     visual: 'browser',
-    frameLabel: 'GTM OS · what runs',
+    frameLabel: 'GTM OS',
     client: 'Mitus AI · eSteps Health',
     role: 'GTM engineer: design, build, run',
     period: 'Jul → Oct 2026',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       '33 n8n workflows (309 nodes) in five suites: signal harvesting, enrichment and verification, 0–10 scoring, human-approved waves, linted sends on email, LinkedIn, SMS and WhatsApp, reply classification and booking sync, watched by a GTM OS control panel with 525 tests.',
     kinds: ['automation', 'ai', 'data'],
     stack: ['n8n', 'Supabase', 'Node', 'OpenAI', 'Azure AI Foundry', 'Claude', 'Firecrawl', 'Reacher', 'Twilio'],
-    metric: { value: '72', label: 'bad sends stopped before they left', note: '7,368 leads · 510 touches to 382 people', tone: 'signal' },
+    metric: { value: '4.4%', label: 'reply rate on hand-researched outreach', note: '7,368 leads · 72 bad sends stopped before they left', tone: 'signal' },
     cover: { kind: 'image', key: 'gtm-runs', alt: 'Table of the outbound workflows that run unattended, with schedule, node count and state for each' },
     caseStudy: true
   },
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       '140 n8n workflows across 17 systems: multi-channel outbound with an AI reply classifier and consent gates, public-data prospecting, a RAG chatbot on web and WhatsApp, hiring pipelines and ops alerts.',
     kinds: ['automation', 'ai', 'data'],
     stack: ['n8n', 'Supabase', 'pgvector', 'Gemini', 'OpenAI', 'Claude', 'Firecrawl', 'Reacher', 'Twilio'],
-    metric: { value: '140', label: 'n8n workflows in 17 systems', note: '118 live · 72 bad sends stopped by the guards', tone: 'signal' },
+    metric: { value: '140', label: 'n8n workflows in 17 systems', note: '118 live · outbound, RAG chatbot, hiring and ops alerts', tone: 'signal' },
     cover: { kind: 'image', key: 'n8n-outreach', alt: 'n8n canvas of the outreach engine with branching scoring and sequencing nodes' },
     caseStudy: true
   },

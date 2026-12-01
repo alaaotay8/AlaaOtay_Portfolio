@@ -42,8 +42,8 @@ export const services: Service[] = [
     includes: ['ICP, signaux et grille de scoring', 'Enrichissement avec vérification des e-mails', 'Séquences avec linter de texte, consentement et plafonds', 'Automatisations n8n : réponses, CRM, alertes et rapports'],
     timeline: '2–4 semaines',
     price: '',
-    image: 'gtm-runs',
-    proof: '140 workflows n8n construits ; 510 contacts auprès de 382 personnes ; 72 envois fautifs bloqués'
+    image: 'n8n-outreach',
+    proof: '140 workflows n8n construits ; 7 368 leads sur 3 produits ; 4,4 % de réponses sur la prospection recherchée à la main'
   },
   {
     id: 'fractional',

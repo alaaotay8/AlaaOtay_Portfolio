@@ -482,7 +482,7 @@ const gtm: CaseStudy = {
   ],
   decisions: [
     {
-      title: 'Verification adds, it never condemns',
+      title: 'Only verified addresses are sent; a failed check never blocks a person on its own',
       body: 'Pattern-guessed addresses failed verification 81 to 87% of the time, so only verified addresses go out. A verifier that rejected a real address is not allowed to suppress anyone on its own.'
     },
     {
