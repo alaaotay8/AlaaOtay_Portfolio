@@ -32,7 +32,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
   freelance: {
     name: 'Client',
     hint: 'Vous avez un projet à réaliser',
-    eyebrow: 'Freelance · de l’architecture au déploiement',
+    eyebrow: 'MVP · automatisation n8n et IA · moteurs GTM',
     headline: 'Vous apportez le problème. Je livre tout le système.',
     accent: 'tout le système.',
     lede: 'Un seul ingénieur pour tout le projet : cadrage, conception, frontend, backend, agents IA, automatisations n8n, sécurité et déploiement. Périmètre fixe, une démo chaque semaine, et à la livraison, comptes, workflows et code vous appartiennent.',
@@ -81,7 +81,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
         { label: 'Réserver un appel', href: bookingHref(), kind: 'primary' },
         { label: 'Voir ce que j’ai livré', href: '#work', kind: 'ghost' }
       ],
-      note: 'CTO à temps partagé, produit construit par phases ou sprint MVP au forfait · À distance, UTC+1',
+      note: 'CTO à temps partagé, 6 à 8 h par semaine · MVP à prix fixe · Soirs et week-ends, UTC+1',
       servicesIntro: 'CTO à temps partagé, sprint MVP, produit construit par phases ou GTM engineering.',
       seoTitle: 'Alaa Otay · CTO à temps partagé et ingénieur produit',
       seoDescription:

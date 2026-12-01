@@ -46,7 +46,7 @@ const fr: Messages = {
     resume: 'Reprendre la rotation',
     board: 'En production',
     clients: 'Pour qui j’ai construit',
-    show: 'Afficher'
+    show: 'Afficher\u00A0:'
   },
   demo: {
     label: 'Démos',

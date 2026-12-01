@@ -10,7 +10,7 @@ export const trust: TrustContent = {
     { id: 'ownership', icon: 'key', title: 'Tout vous appartient', body: 'Dépôts, cloud, n8n, clés d’API, prompts et documentation vivent sur vos comptes, ou y sont transférés à la livraison.' },
     { id: 'hardening', icon: 'security', title: 'Testé et sécurisé avant le lancement', body: 'Tests des cas d’échec, revue de sécurité, supervision et alertes avant l’arrivée des vrais utilisateurs.' },
     { id: 'handover', icon: 'doc', title: 'Une passation que votre équipe peut reprendre', body: 'Runbooks, documentation et vidéo de présentation, pour que rien ne dépende de ma présence.' },
-    { id: 'reply', icon: 'clock', title: 'Une réponse sous un jour ouvré', body: 'Monastir, UTC+1 : plein recouvrement avec l’Europe, l’essentiel de la journée avec le Golfe.' },
+    { id: 'reply', icon: 'clock', title: 'Une réponse sous un jour ouvré', body: 'Monastir, UTC+1. Appels en soirée et le week-end ; réponse aux messages sous un jour ouvré.' },
     { id: 'releases', icon: 'devops', title: 'Des mises en production avec un responsable', body: 'Chez Mitus AI, rien n’arrive en production sans ma validation : 81 notes de version et des rollbacks testés.' },
     { id: 'alerts', icon: 'bell', title: 'Le silence est une panne', body: 'Les pipelines alertent quand les données n’arrivent plus, pas seulement en cas d’erreur. Leçon d’une panne silencieuse de cinq mois que j’ai réparée.' },
     { id: 'security', icon: 'security', title: 'La sécurité, une routine', body: 'Failles RLS et CSRF corrigées chez Mitus AI ; 3 failles corrigées et 4 secrets renouvelés chez eSteps.' },

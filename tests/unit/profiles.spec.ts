@@ -24,12 +24,13 @@ describe('resolveProfile', () => {
 })
 
 describe('PROFILES', () => {
-  it('every profile lists known sections once, opening with work and ending with contact', () => {
+  // Clients open on the packages (offer and prices first); every other audience opens on the work.
+  it('every profile lists known sections once, opening with its lead section and ending with contact', () => {
     const known = ['work', 'cycle', 'services', 'process', 'story', 'experience', 'faq', 'about', 'trust', 'contact']
     for (const p of Object.values(PROFILES)) {
       expect(new Set(p.sections).size, p.id).toBe(p.sections.length)
       for (const s of p.sections) expect(known, `${p.id}:${s}`).toContain(s)
-      expect(p.sections[0], p.id).toBe('work')
+      expect(p.sections[0], p.id).toBe(p.id === 'freelance' ? 'services' : 'work')
       expect(p.sections[p.sections.length - 1], p.id).toBe('contact')
     }
   })
@@ -39,9 +40,10 @@ describe('PROFILES', () => {
     expect(PROFILES.freelance.sections).toContain('process')
   })
 
-  it('every profile ranks at least 6 projects with no duplicates', () => {
+  // Clients see 4 featured builds so the packages stay near the top; other audiences see 6 or more.
+  it('every profile features enough projects with no duplicates', () => {
     for (const p of Object.values(PROFILES)) {
-      expect(p.ranking.length).toBeGreaterThanOrEqual(6)
+      expect(p.ranking.length).toBeGreaterThanOrEqual(p.id === 'freelance' ? 4 : 6)
       expect(new Set(p.ranking).size).toBe(p.ranking.length)
     }
   })

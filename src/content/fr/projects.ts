@@ -57,7 +57,7 @@ export const projects: Project[] = [
       '33 workflows n8n (309 nœuds) en cinq suites : collecte de signaux, enrichissement et vérification, scoring de 0 à 10, vagues validées par un humain, envois contrôlés par e-mail, LinkedIn, SMS et WhatsApp, classification des réponses et synchronisation des rendez-vous, sous l’œil d’un tableau de bord GTM OS couvert par 525 tests.',
     kinds: ['automation', 'ai', 'data'],
     stack: ['n8n', 'Supabase', 'Node', 'OpenAI', 'Azure AI Foundry', 'Claude', 'Firecrawl', 'Reacher', 'Twilio'],
-    metric: { value: '4,4 %', label: 'de réponses sur la prospection recherchée à la main', note: '7 368 leads · 72 envois erronés bloqués avant le départ', tone: 'signal' },
+    metric: { value: '4,4 %', label: 'de réponses sur la prospection personnalisée', note: '7 368 leads · 72 envois erronés bloqués avant le départ', tone: 'signal' },
     cover: { kind: 'image', key: 'gtm-runs', alt: 'Tableau des workflows de prospection qui tournent sans surveillance, avec horaire, nombre de nœuds et état' },
     caseStudy: true
   },

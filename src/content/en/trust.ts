@@ -10,7 +10,7 @@ export const trust: TrustContent = {
     { id: 'ownership', icon: 'key', title: 'You own everything', body: 'Repositories, cloud, n8n, API keys, prompts and docs live in your accounts, or move there at handover.' },
     { id: 'hardening', icon: 'security', title: 'Tested and secured before launch', body: 'Tests on the failure paths, a security review, monitoring and alerts before real users touch it.' },
     { id: 'handover', icon: 'doc', title: 'A handover your team can run with', body: 'Runbooks, docs and a recorded walkthrough, so nothing depends on me staying.' },
-    { id: 'reply', icon: 'clock', title: 'A reply within one working day', body: 'Monastir, UTC+1: full overlap with Europe, most of the day with the Gulf.' },
+    { id: 'reply', icon: 'clock', title: 'A reply within one working day', body: 'Monastir, UTC+1. Calls on weekday evenings and weekends; messages answered within one working day.' },
     { id: 'releases', icon: 'devops', title: 'Releases with an owner', body: 'At Mitus AI nothing reaches production without my sign-off: 81 release notes and rehearsed rollbacks.' },
     { id: 'alerts', icon: 'bell', title: 'Silence counts as a failure', body: 'Pipelines alert when data stops arriving, not only when something throws. Learned from a five-month silent outage I fixed.' },
     { id: 'security', icon: 'security', title: 'Security reviews as routine', body: 'RLS bypass and CSRF holes closed at Mitus AI; 3 holes closed and 4 credentials rotated at eSteps.' },

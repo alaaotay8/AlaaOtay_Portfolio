@@ -40,16 +40,10 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
   freelance: {
     id: 'freelance',
     path: '/freelance',
-    sections: ['work', 'services', 'trust', 'process', 'cycle', 'story', 'about', 'faq', 'contact'],
-    ranking: [
-      'ai-ops-control-plane',
-      'conductores-unidos',
-      'gtm-engines',
-      'automation-gtm-engines',
-      'mitus-ai',
-      'agent-tooling-mcp',
-      'esteps-care-platform'
-    ],
+    // Clients see the offer and prices first, then the proof.
+    sections: ['services', 'work', 'trust', 'process', 'cycle', 'story', 'about', 'faq', 'contact'],
+    // Four featured builds keep the packages close to the top; the rest stay listed below them.
+    ranking: ['ai-ops-control-plane', 'conductores-unidos', 'gtm-engines', 'mitus-ai'],
     metrics: ['hoursSaved', 'leadTime', 'workflows', 'aiCost'],
     services: ['mvp', 'gtm', 'agents', 'rescue'],
     faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda'],

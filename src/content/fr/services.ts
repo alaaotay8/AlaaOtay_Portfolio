@@ -43,7 +43,7 @@ export const services: Service[] = [
     timeline: '3 à 5 semaines',
     price: '1 200 – 3 000 €',
     image: 'n8n-outreach',
-    proof: '140 workflows n8n construits ; 7 368 leads sur 3 produits ; 4,4 % de réponses sur la prospection recherchée à la main'
+    proof: '140 workflows n8n construits ; 7 368 leads sur 3 produits ; 4,4 % de réponses sur la prospection personnalisée'
   },
   {
     id: 'fractional',

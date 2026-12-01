@@ -32,7 +32,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
   freelance: {
     name: 'Client',
     hint: 'You need something built',
-    eyebrow: 'Freelance · architecture to deploy',
+    eyebrow: 'MVPs · n8n and AI automation · GTM engines',
     headline: 'You bring the problem. I ship the whole system.',
     accent: 'the whole system.',
     lede: 'One engineer for the full build: scoping, design, frontend, backend, AI agents, n8n automations, security and deployment. Fixed scope, a demo every week, and you own every account, workflow and line of code at handover.',
@@ -81,7 +81,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
         { label: 'Book a call', href: bookingHref(), kind: 'primary' },
         { label: 'See what I shipped', href: '#work', kind: 'ghost' }
       ],
-      note: 'Fractional CTO, a phased product build or a fixed MVP sprint · Remote, UTC+1',
+      note: 'Fractional CTO, 6–8 h a week · Fixed-price MVP · Evenings and weekends, UTC+1',
       servicesIntro: 'Fractional CTO, an MVP sprint, a product built in phases, or GTM engineering.',
       seoTitle: 'Alaa Otay · Fractional CTO & product engineer',
       seoDescription:

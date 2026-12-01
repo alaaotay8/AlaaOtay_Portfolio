@@ -219,7 +219,7 @@ watch(
               @click="select(i)"
             >
               <span class="live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
-              <span class="sr-only">{{ t('hero.show') }}: </span>
+              <span class="sr-only">{{ t('hero.show') }} </span>
               <span
                 class="data min-w-0 truncate"
                 :class="i === active ? 'text-night-ink' : 'text-night-ink/65'"

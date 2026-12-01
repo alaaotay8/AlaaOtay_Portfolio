@@ -44,7 +44,7 @@ const en = {
     resume: 'Resume the rotation',
     board: 'In production',
     clients: 'Who I have built for',
-    show: 'Show'
+    show: 'Show:'
   },
   demo: {
     label: 'Demos',
