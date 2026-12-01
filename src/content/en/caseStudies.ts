@@ -88,7 +88,7 @@ const mitus: CaseStudy = {
     'Closed a row-level-security bypass and a CSRF hole'
   ],
   results: [
-    { value: '115×', label: 'faster player scans', note: '61.6 min → 32 s', tone: 'signal' },
+    { compare: { before: 61.6, after: 0.53 }, value: '115×', label: 'faster player scans', note: '61.6 min → 32 s', tone: 'signal' },
     { value: '−36%', label: 'first-load JavaScript', tone: 'signal' },
     { value: '1–3 min', label: 'from clip to report', note: '84 production analyses' },
     { value: '81', label: 'release notes on main' },
@@ -197,9 +197,9 @@ const ops: CaseStudy = {
     '23 functional requirements traced to tests'
   ],
   results: [
-    { value: '−52%', label: 'lead processing time', note: '8 → 3.8 min', tone: 'signal' },
-    { value: '−76%', label: 'daily log review', note: '45 → 11 min', tone: 'signal' },
-    { value: '47 min', label: 'critical response', note: 'was 4–8 h', tone: 'signal' },
+    { compare: { before: 8, after: 3.8 }, value: '−52%', label: 'lead processing time', note: '8 → 3.8 min', tone: 'signal' },
+    { compare: { before: 45, after: 11 }, value: '−76%', label: 'daily log review', note: '45 → 11 min', tone: 'signal' },
+    { compare: { before: 360, after: 47 }, value: '47 min', label: 'critical response', note: 'was 4–8 h', tone: 'signal' },
     { value: '14 h', label: 'ops time saved per week' },
     { value: '91%', label: 'chatbot answer quality' },
     { value: '$0.24', label: 'for 1,042 Gemini calls' }
@@ -492,7 +492,7 @@ const conductores: CaseStudy = {
     { value: '36', label: 'merged pull requests' },
     { value: '241', label: 'automated tests' },
     { value: '95%', label: 'of each fare to the driver', tone: 'signal' },
-    { value: '4 → 2', label: 'round-trips per location update', tone: 'signal' },
+    { compare: { before: 4, after: 2 }, value: '4 → 2', label: 'round-trips per location update', tone: 'signal' },
     { value: '~300', label: 'strings per language' }
   ],
   media: [

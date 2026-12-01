@@ -3,8 +3,7 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
-
-defineProps<{ index: string }>()
+import StageIcon from '@/components/ui/StageIcon.vue'
 
 const { t } = useI18n()
 const content = useContent()
@@ -12,71 +11,38 @@ const content = useContent()
 
 <template>
   <section id="cycle" class="container-x pt-section" aria-labelledby="cycle-title">
-    <SectionHeader id="cycle-title" :index="index" :label="t('section.cycle')" :title="t('cycle.title')" :intro="t('cycle.intro')" />
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <SectionHeader id="cycle-title" compact :eyebrow="t('section.cycle')" :title="t('cycle.title')" :intro="t('cycle.intro')" />
+          <!-- Hand-off diagram: many specialists vs one owner -->
+          <div class="mt-8 hidden rounded-xl2 bg-brand-soft p-5 lg:block" aria-hidden="true">
+            <p class="text-[0.8125rem] font-semibold text-muted">{{ t('cycle.usual') }}</p>
+            <div class="mt-2 flex items-center gap-1">
+              <span v-for="n in 6" :key="n" class="h-2 flex-1 rounded-full bg-line"></span>
+            </div>
+            <p class="mt-4 text-[0.8125rem] font-semibold text-brand">{{ t('cycle.mine') }}</p>
+            <span class="mt-2 block h-2 rounded-full bg-brand"></span>
+          </div>
+        </div>
+      </div>
 
-    <ol class="rail relative mt-16 md:ml-[25%]">
-      <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
-      <li
-        v-for="s in content.capabilities"
-        :key="s.id"
-        v-reveal
-        class="relative grid gap-x-8 gap-y-3 border-b rule py-7 pl-10 last:border-b-0 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]"
-      >
-        <span class="node absolute left-0 top-[2.15rem] grid h-[15px] w-[15px] -translate-x-[7px] place-items-center rounded-full border border-line bg-bg" aria-hidden="true">
-          <span class="h-[5px] w-[5px] rounded-full bg-ember"></span>
-        </span>
-        <div>
-          <p class="label">{{ s.index }}</p>
-          <h3 class="mt-1 text-[1.35rem] font-semibold tracking-[-0.01em] text-ink">{{ s.title }}</h3>
-        </div>
-        <div>
-          <p class="max-w-[58ch] text-muted">{{ s.body }}</p>
-          <ul class="mt-4 flex flex-wrap gap-1.5" :aria-label="s.title">
-            <li v-for="tool in s.tools" :key="tool" class="chip">{{ tool }}</li>
-          </ul>
-          <RouterLink :to="s.proof.href" class="mt-4 inline-flex items-center gap-2 text-sm text-ink">
-            <span class="label text-ember">{{ t('cycle.proof') }}</span>
-            <span class="link-underline">{{ s.proof.label }}</span>
+      <ol class="grid gap-px overflow-hidden rounded-xl2 border border-line bg-line md:grid-cols-2 lg:col-span-8">
+        <li v-for="(s, i) in content.capabilities" :key="s.id" v-reveal="(i % 2) * 60" class="flex flex-col gap-3 bg-surface p-6">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><StageIcon :name="s.id" /></span>
+            <h3 class="heading text-[1.1875rem] text-ink">{{ s.title }}</h3>
+          </div>
+          <p class="text-[0.9375rem] leading-relaxed text-muted">{{ s.body }}</p>
+          <p class="text-[0.8125rem] leading-relaxed text-faint">{{ s.tools.join(' · ') }}</p>
+          <RouterLink v-if="s.proof.href.startsWith('/')" :to="s.proof.href" class="mt-auto inline-flex items-center gap-1.5 pt-1 text-[0.875rem] font-semibold text-brand link-underline">
+            {{ t('cycle.proof') }}: {{ s.proof.label }}
           </RouterLink>
-        </div>
-      </li>
-    </ol>
+          <a v-else :href="s.proof.href" class="mt-auto inline-flex items-center gap-1.5 pt-1 text-[0.875rem] font-semibold text-brand link-underline">
+            {{ t('cycle.proof') }}: {{ s.proof.label }}
+          </a>
+        </li>
+      </ol>
+    </div>
   </section>
 </template>
-
-<style scoped>
-.rail-track {
-  position: absolute;
-  left: 0;
-  top: 2.6rem;
-  bottom: 2.6rem;
-  width: 1px;
-  background: oklch(var(--c-line));
-}
-
-.rail-fill {
-  position: absolute;
-  inset: 0;
-  background: oklch(var(--c-ember));
-  transform-origin: top;
-  transform: scaleY(1);
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rail-fill {
-      transform: scaleY(0);
-      animation: fill-rail linear both;
-      animation-timeline: view(block);
-      animation-range: entry 20% cover 70%;
-    }
-  }
-}
-
-/* Without scroll-driven animation support the rail stays a quiet hairline. */
-@supports not (animation-timeline: view()) {
-  .rail-fill {
-    opacity: 0.35;
-  }
-}
-</style>

@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
-import CountUp from '@/components/ui/CountUp.vue'
-
-defineProps<{ index: string }>()
 
 const { t } = useI18n()
 const content = useContent()
@@ -12,60 +9,40 @@ const content = useContent()
 <template>
   <section id="story" class="pt-section" aria-labelledby="story-title">
     <div class="container-x">
-      <!-- Art-directed: a console log, dark in both themes. -->
-      <div class="relative overflow-hidden rounded-3xl bg-console px-6 py-12 text-console-ink sm:px-12 sm:py-16 lg:px-16">
-        <div aria-hidden="true" class="console-grid pointer-events-none absolute inset-0"></div>
-        <div class="relative grid gap-12 lg:grid-cols-12">
-          <div class="lg:col-span-5">
-            <p class="font-mono text-xs uppercase tracking-[0.08em] text-[oklch(0.72_0.012_80)]">
-              <span class="text-[oklch(0.7_0.185_40)]">{{ index }}</span> · {{ content.story.kicker }}
-            </p>
-            <h2 id="story-title" class="mt-5 font-display text-step-3 leading-[1.02]" v-reveal>{{ content.story.title }}</h2>
-            <p class="mt-6 max-w-[48ch] text-[1.05rem] leading-relaxed text-[oklch(0.8_0.012_80)]" v-reveal="80">{{ content.story.lede }}</p>
+      <div class="on-night-surface relative overflow-hidden rounded-[1.75rem] bg-night px-6 py-12 text-night-ink sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div class="grid-texture-night pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="eyebrow !text-lemon" v-reveal>{{ content.story.kicker }}</p>
+            <h2 id="story-title" class="display mt-3 text-step-3" v-reveal="60">{{ content.story.title }}</h2>
           </div>
-
-          <ol class="font-mono text-[0.85rem] lg:col-span-7">
-            <li
-              v-for="(step, i) in content.story.timeline"
-              :key="step.at"
-              v-reveal="i * 120"
-              class="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-white/10 py-4 first:pt-0"
-            >
-              <span class="uppercase tracking-[0.06em]" :class="i === content.story.timeline.length - 1 ? 'text-[oklch(0.89_0.17_125)]' : 'text-[oklch(0.7_0.185_40)]'">
-                [{{ step.at }}]
-              </span>
-              <span class="leading-relaxed text-[oklch(0.86_0.012_80)]">{{ step.text }}</span>
-            </li>
-          </ol>
+          <p class="text-step-1 leading-snug text-night-ink/80 lg:col-span-6 lg:self-end" v-reveal="120">{{ content.story.lede }}</p>
         </div>
 
-        <div class="relative mt-14 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-12">
-          <dl class="grid grid-cols-3 gap-6 md:col-span-7">
-            <div v-for="m in content.story.results" :key="m.label">
-              <dt class="sr-only">{{ m.label }}</dt>
-              <dd class="font-display text-[2.6rem] leading-none sm:text-[3.4rem]" :class="m.tone === 'signal' ? 'text-[oklch(0.89_0.17_125)]' : ''">
-                <CountUp :value="m.value" />
-              </dd>
-              <dd class="mt-2 text-sm text-[oklch(0.72_0.012_80)]" aria-hidden="true">{{ m.label }}</dd>
+        <!-- Recovery pipeline: five stages, left to right -->
+        <ol class="relative mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+          <li v-for="(step, i) in content.story.timeline" :key="step.at" v-reveal="i * 80" class="relative flex flex-col gap-2 bg-night p-5 sm:last:col-span-2 lg:last:col-span-1">
+            <span class="flex items-center gap-2 text-[0.875rem] font-bold">
+              <span class="grid h-6 w-6 place-items-center rounded-full text-[0.75rem]" :class="i === content.story.timeline.length - 1 ? 'bg-lemon text-on-lemon' : 'bg-white/15'">{{ i + 1 }}</span>
+              {{ step.at }}
+            </span>
+            <p class="text-[0.9375rem] leading-relaxed text-night-ink/75">{{ step.text }}</p>
+          </li>
+        </ol>
+
+        <div class="relative mt-10 grid gap-8 border-t border-white/10 pt-10 lg:grid-cols-12">
+          <dl class="grid grid-cols-3 gap-4 lg:col-span-6">
+            <div v-for="r in content.story.results" :key="r.label" class="flex flex-col-reverse gap-2">
+              <dt class="text-[0.875rem] leading-snug text-night-ink/75">{{ r.label }}</dt>
+              <dd class="display text-[2.25rem] leading-none sm:text-[2.75rem]" :class="r.tone === 'signal' ? 'text-lemon' : 'text-night-ink'">{{ r.value }}</dd>
             </div>
           </dl>
-          <blockquote class="md:col-span-5">
-            <p class="font-mono text-xs uppercase tracking-[0.08em] text-[oklch(0.72_0.012_80)]">{{ t('story.lesson') }}</p>
-            <p class="mt-3 font-display text-[1.6rem] leading-[1.2]">“{{ content.story.lesson }}”</p>
-          </blockquote>
+          <figure class="lg:col-span-6">
+            <figcaption class="text-[0.875rem] font-semibold text-night-ink/60">{{ t('story.lesson') }}</figcaption>
+            <blockquote class="heading mt-2 text-step-1 leading-snug">{{ content.story.lesson }}</blockquote>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.console-grid {
-  opacity: 0.06;
-  background-image:
-    linear-gradient(white 1px, transparent 1px),
-    linear-gradient(90deg, white 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 80% 80% at 80% 20%, black, transparent 75%);
-}
-</style>

@@ -88,7 +88,7 @@ const mitus: CaseStudy = {
     'Correction d’un contournement de la row-level security et d’une faille CSRF'
   ],
   results: [
-    { value: '115×', label: 'scans joueurs plus rapides', note: '61,6 min → 32 s', tone: 'signal' },
+    { compare: { before: 61.6, after: 0.53 }, value: '115×', label: 'scans joueurs plus rapides', note: '61,6 min → 32 s', tone: 'signal' },
     { value: '−36 %', label: 'de JavaScript au premier chargement', tone: 'signal' },
     { value: '1–3 min', label: 'du clip au rapport', note: '84 analyses en production' },
     { value: '81', label: 'notes de version sur main' },
@@ -197,9 +197,9 @@ const ops: CaseStudy = {
     '23 exigences fonctionnelles reliées à des tests'
   ],
   results: [
-    { value: '−52 %', label: 'temps de traitement des leads', note: '8 → 3,8 min', tone: 'signal' },
-    { value: '−76 %', label: 'revue quotidienne des logs', note: '45 → 11 min', tone: 'signal' },
-    { value: '47 min', label: 'réponse aux incidents critiques', note: 'auparavant 4–8 h', tone: 'signal' },
+    { compare: { before: 8, after: 3.8 }, value: '−52 %', label: 'temps de traitement des leads', note: '8 → 3,8 min', tone: 'signal' },
+    { compare: { before: 45, after: 11 }, value: '−76 %', label: 'revue quotidienne des logs', note: '45 → 11 min', tone: 'signal' },
+    { compare: { before: 360, after: 47 }, value: '47 min', label: 'réponse aux incidents critiques', note: 'auparavant 4–8 h', tone: 'signal' },
     { value: '14 h', label: 'de temps ops gagné par semaine' },
     { value: '91 %', label: 'de qualité des réponses du chatbot' },
     { value: '0,24 $', label: 'pour 1 042 appels Gemini' }
@@ -492,7 +492,7 @@ const conductores: CaseStudy = {
     { value: '36', label: 'pull requests fusionnées' },
     { value: '241', label: 'tests automatisés' },
     { value: '95 %', label: 'de chaque course pour le chauffeur', tone: 'signal' },
-    { value: '4 → 2', label: 'allers-retours par mise à jour de position', tone: 'signal' },
+    { compare: { before: 4, after: 2 }, value: '4 → 2', label: 'allers-retours par mise à jour de position', tone: 'signal' },
     { value: '~300', label: 'chaînes par langue' }
   ],
   media: [

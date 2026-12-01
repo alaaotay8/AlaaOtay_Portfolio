@@ -14,14 +14,18 @@ export default {
         ink: token('text'),
         muted: token('muted'),
         faint: token('faint'),
-        ember: token('ember'),
-        'on-ember': token('on-ember'),
-        signal: token('signal'),
-        console: token('console'),
-        'console-ink': token('console-text')
+        brand: token('brand'),
+        'brand-deep': token('brand-deep'),
+        'brand-soft': token('brand-soft'),
+        'on-brand': token('on-brand'),
+        lemon: token('lemon'),
+        'on-lemon': token('on-lemon'),
+        ok: token('ok'),
+        danger: token('danger'),
+        night: token('night'),
+        'night-ink': token('night-text')
       },
       fontFamily: {
-        display: ['var(--font-display)'],
         sans: ['var(--font-sans)'],
         mono: ['var(--font-mono)']
       },
@@ -35,6 +39,9 @@ export default {
       },
       spacing: {
         section: 'var(--space-section)'
+      },
+      borderRadius: {
+        xl2: 'var(--radius)'
       },
       transitionTimingFunction: {
         out: 'var(--ease-out)'

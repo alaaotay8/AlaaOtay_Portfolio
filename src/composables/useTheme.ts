@@ -3,11 +3,11 @@ import { readonly, ref, type Ref } from 'vue'
 export type Theme = 'dark' | 'light'
 
 const STORAGE_KEY = 'ao.theme'
-const THEME_COLORS: Readonly<Record<Theme, string>> = { dark: '#100f0d', light: '#f3eee4' }
+const THEME_COLORS: Readonly<Record<Theme, string>> = { dark: '#121726', light: '#f4f5f8' }
 
 function currentFromDom(): Theme {
-  if (typeof document === 'undefined') return 'dark'
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  if (typeof document === 'undefined') return 'light'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 const theme = ref<Theme>(currentFromDom())

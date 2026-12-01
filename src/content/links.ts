@@ -5,14 +5,14 @@ export const LINKS = {
   github: 'https://github.com/alaaotay8',
   whatsapp: 'https://wa.me/21654056747',
   site: 'https://alaaotay.netlify.app',
-  /** Set to a Cal.com / Calendly URL to replace the mailto booking fallback. */
+  /** Cal.com / Calendly URL. Empty → booking buttons scroll to the contact form. */
   booking: '',
   cv: { en: '/cv_en.pdf', fr: '/cv_fr.pdf' }
 } as const
 
-export function bookingHref(subject: string): string {
-  if (LINKS.booking) return LINKS.booking
-  return `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}`
+/** Calendar booking when configured, otherwise the on-page contact form (works on every device). */
+export function bookingHref(): string {
+  return LINKS.booking || '#contact'
 }
 
 export function mailto(subject: string): string {

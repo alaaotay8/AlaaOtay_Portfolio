@@ -7,9 +7,7 @@ import { PROFILES } from '@/content/profiles'
 import { useProfile } from '@/composables/useProfile'
 import type { Project } from '@/content/types'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
-import MediaImage from '@/components/ui/MediaImage.vue'
-
-defineProps<{ index: string }>()
+import ProjectVisual from './ProjectVisual.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -21,97 +19,120 @@ const ranked = computed<Project[]>(() =>
   PROFILES[id.value].ranking.flatMap((slug) => content.value.projects.filter((p) => p.slug === slug))
 )
 const feature = computed(() => ranked.value[0])
-const rest = computed(() => ranked.value.slice(1))
+/** Remaining ranked projects; every third one is laid out wide to break the grid rhythm. */
+const rest = computed(() => ranked.value.slice(1).map((p, i) => ({ p, wide: i % 3 === 2 })))
 const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.value].ranking.includes(p.slug)))
+
 </script>
 
 <template>
   <section id="work" class="container-x pt-section" aria-labelledby="work-title">
-    <SectionHeader id="work-title" :index="index" :label="t('section.work')" :title="copy.workTitle" :intro="copy.workIntro" />
+    <SectionHeader id="work-title" layout="split" :eyebrow="t('section.work')" :title="copy.workTitle" :intro="copy.workIntro" />
 
     <!-- Feature -->
-    <article v-if="feature" :key="`f-${feature.slug}`" class="group relative mt-16 grid gap-8 md:grid-cols-12 md:gap-10" v-reveal>
-      <div class="order-2 flex flex-col md:order-1 md:col-span-5">
-        <p class="label">01 · {{ feature.period }}</p>
-        <h3 class="mt-4 font-display text-step-3 leading-[1.02]">
-          <RouterLink :to="`/work/${feature.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ feature.title }}</RouterLink>
-        </h3>
-        <p class="mt-2 font-mono text-xs text-faint">{{ feature.client }} · {{ feature.role }}</p>
-        <p class="mt-6 max-w-[52ch] text-muted">{{ feature.summary }}</p>
-        <p v-if="feature.metric" class="mt-8 flex items-baseline gap-4 border-t rule pt-5">
-          <span class="font-display text-[2.75rem] leading-none text-signal">{{ feature.metric.value }}</span>
-          <span class="text-sm text-ink/90">{{ feature.metric.label }}<br /><span class="font-mono text-xs text-faint">{{ feature.metric.note }}</span></span>
-        </p>
-        <span class="mt-8 inline-flex items-center gap-2 text-ember">
-          {{ t('work.readCase') }} <span aria-hidden="true" class="transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
-        </span>
+    <article v-if="feature" :key="`f-${feature.slug}`" class="group relative mt-12 grid items-center gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12" v-reveal>
+      <div class="lg:col-span-7">
+        <ProjectVisual :project="feature" sizes="(min-width: 1024px) 720px, 100vw" />
       </div>
-      <div class="order-1 md:order-2 md:col-span-7">
-        <div v-if="feature.cover" class="overflow-hidden rounded-xl border rule bg-surface">
-          <MediaImage
-            :image-key="feature.cover.key"
-            :alt="feature.cover.alt"
-            sizes="(min-width: 768px) 58vw, 100vw"
-            img-class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-          />
+      <div class="lg:col-span-5">
+        <p class="data text-muted">{{ feature.client }} · {{ feature.period }}</p>
+        <h3 class="heading mt-3 text-step-3 text-ink">
+          <RouterLink v-if="feature.caseStudy" :to="`/work/${feature.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ feature.title }}</RouterLink>
+          <template v-else>{{ feature.title }}</template>
+        </h3>
+        <dl class="mt-5 grid gap-4">
+          <div v-if="feature.challenge">
+            <dt class="data text-faint">{{ t('work.problem') }}</dt>
+            <dd class="mt-1 text-muted">{{ feature.challenge }}</dd>
+          </div>
+          <div>
+            <dt class="data text-brand">{{ t('work.result') }}</dt>
+            <dd class="mt-1 text-step-1 leading-snug text-ink">{{ feature.outcome }}</dd>
+          </div>
+        </dl>
+        <div v-if="feature.metric" class="mt-6 flex items-baseline gap-3 border-t border-line pt-5">
+          <span class="display text-[2.25rem] leading-none text-brand">{{ feature.metric.value }}</span>
+          <span class="text-[0.9375rem] font-medium text-muted">{{ feature.metric.label }}<template v-if="feature.metric.note"> · {{ feature.metric.note }}</template></span>
         </div>
-        <ul class="mt-4 flex flex-wrap gap-2" aria-label="Stack">
-          <li v-for="s in feature.stack.slice(0, 7)" :key="s" class="chip">{{ s }}</li>
+        <p class="data mt-5 text-faint">{{ t('work.built') }}</p>
+        <ul class="mt-2 flex flex-wrap gap-1.5" :aria-label="t('work.built')">
+          <li v-for="s in feature.stack.slice(0, 6)" :key="s" class="tag">{{ s }}</li>
         </ul>
+        <p v-if="feature.caseStudy" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand">
+          {{ t('work.readCase') }}<span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        </p>
       </div>
     </article>
 
-    <!-- Index of the other case studies -->
-    <ol class="mt-20 border-t rule">
-      <li v-for="(p, i) in rest" :key="p.slug" v-reveal="i * 50" class="group relative border-b rule">
-        <article class="grid items-center gap-x-8 gap-y-4 py-8 md:grid-cols-12">
-          <p class="label md:col-span-1">{{ String(i + 2).padStart(2, '0') }}</p>
-          <div class="md:col-span-6">
-            <h3 class="font-display text-step-2 leading-tight transition-colors duration-200 group-hover:text-ember">
-              <RouterLink :to="`/work/${p.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ p.title }}</RouterLink>
-            </h3>
-            <p class="mt-1 font-mono text-xs text-faint">{{ p.client }} · {{ p.period }}</p>
-            <p class="mt-3 max-w-[60ch] text-[0.95rem] text-muted">{{ p.summary }}</p>
-          </div>
-          <div class="md:col-span-2">
-            <template v-if="p.metric">
-              <p class="font-display text-[2rem] leading-none" :class="p.metric.tone === 'signal' ? 'text-signal' : 'text-ink'">{{ p.metric.value }}</p>
-              <p class="mt-1 text-xs text-muted">{{ p.metric.label }}</p>
-            </template>
-          </div>
-          <div class="hidden overflow-hidden rounded-lg border rule md:col-span-3 md:block">
-            <MediaImage
-              v-if="p.cover"
-              :image-key="p.cover.key"
-              :alt="p.cover.alt"
-              sizes="22vw"
-              img-class="aspect-[16/10] w-full object-cover opacity-85 transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100"
-            />
-          </div>
-        </article>
-      </li>
-    </ol>
+    <!-- The rest: pairs, with every third project wide -->
+    <div class="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-20">
+      <article
+        v-for="({ p, wide }, i) in rest"
+        :key="p.slug"
+        v-reveal="(i % 2) * 80"
+        class="group relative grid content-start gap-6"
+        :class="wide && 'md:col-span-2 md:grid-cols-12 md:items-center md:gap-10'"
+      >
+        <div :class="wide && 'md:order-2 md:col-span-7'">
+          <ProjectVisual :project="p" :sizes="wide ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 768px) 50vw, 100vw'" />
+        </div>
+        <div :class="wide && 'md:order-1 md:col-span-5'">
+          <p class="data text-muted">{{ p.client }} · {{ p.period }}</p>
+          <h3 class="heading mt-2 text-step-2 text-ink">
+            <RouterLink v-if="p.caseStudy" :to="`/work/${p.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ p.title }}</RouterLink>
+            <template v-else>{{ p.title }}</template>
+          </h3>
+          <dl class="mt-3 grid max-w-[54ch] gap-3 text-[0.9375rem] leading-relaxed">
+            <div v-if="p.challenge" class="grid gap-x-3 sm:grid-cols-[5.5rem_1fr]">
+              <dt class="data pt-0.5 text-faint">{{ t('work.problem') }}</dt>
+              <dd class="text-muted">{{ p.challenge }}</dd>
+            </div>
+            <div class="grid gap-x-3 sm:grid-cols-[5.5rem_1fr]">
+              <dt class="data pt-0.5 text-brand">{{ t('work.result') }}</dt>
+              <dd class="text-ink">{{ p.outcome }}</dd>
+            </div>
+          </dl>
+          <p v-if="p.metric" class="mt-4 flex items-baseline gap-2">
+            <span class="heading text-[1.5rem] leading-none text-brand">{{ p.metric.value }}</span>
+            <span class="text-[0.9375rem] text-muted">{{ p.metric.label }}</span>
+          </p>
+          <p v-if="p.caseStudy" class="mt-4 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-brand">
+            {{ t('work.readCase') }}<span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </p>
+        </div>
+      </article>
+    </div>
 
-    <!-- More work -->
-    <div class="mt-20 grid gap-8 md:grid-cols-12">
-      <div class="md:col-span-3">
-        <h3 class="label text-ink">{{ t('work.more') }}</h3>
-        <p class="mt-2 text-sm text-muted">{{ t('work.moreIntro') }}</p>
-      </div>
-      <ul class="divide-y divide-line/70 border-y rule md:col-span-9">
-        <li v-for="p in more" :key="p.slug" class="grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[1fr_auto]">
-          <div>
-            <h4 class="font-medium text-ink">{{ p.title }}</h4>
-            <p class="font-mono text-xs text-faint">{{ p.client }} · {{ p.period }}</p>
-            <p class="mt-2 max-w-[64ch] text-sm text-muted">{{ p.summary }}</p>
+    <!-- More work, collapsed -->
+    <details v-if="more.length" class="more group/more mt-16 rounded-xl2 border border-line bg-surface lg:mt-20">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 sm:px-7">
+        <span>
+          <span class="heading block text-step-1 text-ink">{{ t('work.more') }} <span class="text-muted">({{ more.length }})</span></span>
+          <span class="block text-[0.9375rem] text-muted">{{ t('work.moreIntro') }}</span>
+        </span>
+        <span aria-hidden="true" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition-transform duration-200 group-open/more:rotate-45">+</span>
+      </summary>
+      <ul class="divide-y divide-line border-t border-line">
+        <li v-for="p in more" :key="p.slug" class="grid gap-2 px-5 py-5 sm:px-7 md:grid-cols-12 md:gap-6">
+          <div class="md:col-span-4">
+            <p class="font-semibold text-ink">{{ p.title }}</p>
+            <p class="data text-muted">{{ p.client }} · {{ p.period }}</p>
           </div>
-          <ul v-if="p.links?.length" class="flex gap-4 font-mono text-xs sm:flex-col sm:items-end sm:gap-1">
-            <li v-for="l in p.links" :key="l.href">
-              <a :href="l.href" target="_blank" rel="noopener noreferrer" class="link-underline text-muted hover:text-ink">{{ l.label }} ↗</a>
-            </li>
-          </ul>
+          <p class="text-[0.9375rem] text-muted md:col-span-6">{{ p.outcome }}</p>
+          <div class="md:col-span-2 md:text-right">
+            <RouterLink v-if="p.caseStudy" :to="`/work/${p.slug}`" class="text-[0.9375rem] font-semibold text-brand link-underline">{{ t('work.readCase') }}</RouterLink>
+            <a v-else-if="p.links?.[0]" :href="p.links[0].href" target="_blank" rel="noopener noreferrer" class="text-[0.9375rem] font-semibold text-brand link-underline"
+              >{{ p.links[0].label }} <span aria-hidden="true">↗</span><span class="sr-only">({{ t('a11y.external') }})</span></a
+            >
+          </div>
         </li>
       </ul>
-    </div>
+    </details>
   </section>
 </template>
+
+<style scoped>
+.more summary::-webkit-details-marker {
+  display: none;
+}
+</style>

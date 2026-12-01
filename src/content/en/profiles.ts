@@ -13,6 +13,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'See the work', href: '#work', kind: 'primary' },
       { label: 'Download CV', href: LINKS.cv.en, kind: 'ghost', download: true }
     ],
+    note: 'Freelance from €1,200 · Full-time roles · Reply within one working day',
     workTitle: 'Selected work',
     workIntro:
       'Six systems I designed, built and ran in production. Numbers come from release notes, test reports and a 4-week production trial.',
@@ -32,9 +33,10 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     accent: 'the whole system.',
     lede: 'One engineer for the full build: scoping, design, frontend, backend, AI agents, n8n automations, security and deployment. Fixed scope, a demo every week, and you own every account, workflow and line of code at handover.',
     ctas: [
-      { label: 'Book a free scoping call', href: bookingHref('Project inquiry'), kind: 'primary' },
+      { label: 'Start with a free call', href: bookingHref(), kind: 'primary' },
       { label: 'See packages', href: '#services', kind: 'ghost' }
     ],
+    note: 'Fixed price from €1,200 · 1 to 6 weeks · You own everything at handover',
     workTitle: 'Systems I have built for teams like yours',
     workIntro:
       'Automation, AI and full-stack builds with measured results. Client names stay private; the numbers are real.',
@@ -59,6 +61,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Talk about a role', href: mailto('Founding / CTO role'), kind: 'primary' },
       { label: 'See what I shipped', href: '#work', kind: 'ghost' }
     ],
+    note: 'Founding engineer, fractional CTO or a fixed MVP sprint · Remote, UTC+1',
     workTitle: 'Shipped and running',
     workIntro: 'Products I took from zero to production, and how I kept them up.',
     servicesTitle: 'Ways to work together',
@@ -80,6 +83,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Download CV', href: LINKS.cv.en, kind: 'primary', download: true },
       { label: 'Read the case studies', href: '#work', kind: 'ghost' }
     ],
+    note: 'Software engineering degree, 2026 · Remote (EU or Gulf hours) or relocation',
     workTitle: 'Case studies',
     workIntro:
       'Each one lists my role, the constraints, the architecture, the trade-offs and results against a baseline.',

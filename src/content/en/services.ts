@@ -8,7 +8,8 @@ export const services: Service[] = [
     outcome: 'One painful process mapped and automated in n8n, with error branches, alerts and an audit log.',
     includes: ['Process map and time-saved estimate', 'n8n workflows with error handling', 'Alerts to Slack, Discord or email', 'Docs and a recorded walkthrough'],
     timeline: '1–2 weeks',
-    price: '',
+    price: 'From €1,200',
+    image: 'n8n-chatbot',
     proof: '14 h of ops time saved per week in a production trial'
   },
   {
@@ -18,7 +19,8 @@ export const services: Service[] = [
     outcome: 'A RAG assistant or agent over your docs and tools, on web, WhatsApp or voice, with a human review queue and a cost ledger.',
     includes: ['Ingestion from Drive, Notion or PDFs', 'An eval set and a quality score', 'Guardrails and escalation to a human', 'Usage and cost dashboard'],
     timeline: '2–3 weeks',
-    price: '',
+    price: 'From €2,500',
+    image: 'mitus-agent',
     proof: '91% answer quality; 1,042 AI calls for $0.24'
   },
   {
@@ -28,7 +30,8 @@ export const services: Service[] = [
     outcome: 'A scoped web app built and deployed: auth, database, admin, real-time features, tests and CI.',
     includes: ['Architecture and data model', 'Vue or React frontend', 'FastAPI or Node on Postgres', 'Deploy, monitoring and handover'],
     timeline: '4–6 weeks',
-    price: '',
+    price: 'From €6,000',
+    image: 'cu-demo',
     proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo'
   },
   {
@@ -38,7 +41,8 @@ export const services: Service[] = [
     outcome: 'An audit, fixes for the critical issues, then tests, monitoring and runbooks so it stays fixed.',
     includes: ['Code and infra audit, ranked', 'Fixes for critical and high issues', 'Tests and alerts on failure paths', 'Runbook for your team'],
     timeline: '1–3 weeks',
-    price: '',
+    price: 'From €1,500',
+    image: 'esteps-dashboard',
     proof: 'A 5-month silent outage recovered with 0 data lost'
   },
   {
@@ -48,11 +52,13 @@ export const services: Service[] = [
     outcome: 'Lead sourcing, scoring, enrichment and multi-channel sequences wired into your CRM, with consent and deliverability guards.',
     includes: ['ICP and a scoring rubric', 'Enrichment and list building', 'Sequences with reply classification', 'CRM sync and funnel dashboard'],
     timeline: '2–4 weeks',
-    price: '',
+    price: 'From €2,000',
+    image: 'n8n-outreach',
     proof: '128 cold emails, 0 bounces; a UCLA call booked in 4 days'
   },
   {
     id: 'fractional',
+    image: 'mitus-rehab-board',
     name: 'Fractional CTO',
     forWho: 'Early teams that need technical leadership part-time',
     outcome: 'Architecture, release process, security and hiring for a young product, a few days a week.',
@@ -63,6 +69,7 @@ export const services: Service[] = [
   },
   {
     id: 'founding',
+    image: 'mitus-report',
     name: 'Founding engineer',
     forWho: 'Seed to Series A teams',
     outcome: 'Full-time, remote or relocating. I own a product surface end to end, from customer call to on-call.',
@@ -73,6 +80,7 @@ export const services: Service[] = [
   },
   {
     id: 'roles',
+    image: 'ops-systems',
     name: 'Roles I am targeting',
     forWho: 'Product companies and enterprise AI teams',
     outcome: 'Full-stack engineer, AI or ML engineer, platform or automation engineer, forward-deployed engineer.',
@@ -86,24 +94,28 @@ export const services: Service[] = [
 export const process: ProcessStep[] = [
   {
     index: '01',
+    when: 'Days 1–2',
     title: 'Scope',
     body: 'A free 30-minute call, then a written scope: the problem, the success metric, what is in and out, the timeline and a fixed price.',
     artifact: 'Scope document'
   },
   {
     index: '02',
+    when: 'Every week',
     title: 'Build',
     body: 'Short cycles with a demo every week on a staging link. You see working software, not status updates.',
     artifact: 'Weekly demo + changelog'
   },
   {
     index: '03',
+    when: 'Final week',
     title: 'Harden',
     body: 'Tests on the failure paths, a security review, monitoring and alerts before anything touches real users.',
     artifact: 'Test report + security checklist'
   },
   {
     index: '04',
+    when: 'Launch day',
     title: 'Hand over',
     body: 'You own every account, repository, workflow and prompt. Docs, runbooks and a recorded walkthrough included.',
     artifact: 'Runbook + walkthrough video'

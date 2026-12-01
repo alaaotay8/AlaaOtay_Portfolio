@@ -7,10 +7,15 @@ import { PROFILES } from '@/content/profiles'
 import { useProfileCtas } from '@/composables/useCtas'
 import { useProfile } from '@/composables/useProfile'
 import { useClock } from '@/composables/useClock'
+import type { Project } from '@/content/types'
 import ProfileSwitcher from './ProfileSwitcher.vue'
+import ProfileDoors from './ProfileDoors.vue'
+import HeroShowcase from './HeroShowcase.vue'
+import ClientStrip from './ClientStrip.vue'
 import ButtonLink from '@/components/ui/ButtonLink.vue'
-import ProofLedger from '@/components/ui/ProofLedger.vue'
-import MediaImage from '@/components/ui/MediaImage.vue'
+import ResultGrid from '@/components/ui/ResultGrid.vue'
+
+const SHOWCASE_SIZE = 3
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -22,97 +27,84 @@ const copy = computed(() => content.value.profiles[id.value])
 const ctas = useProfileCtas(id)
 const metrics = computed(() => PROFILES[id.value].metrics.map((m) => content.value.metrics[m]))
 
-/** Headline split into words; words belonging to the accent phrase are coloured. */
-const words = computed(() => {
-  const { headline, accent } = copy.value
-  const at = accent ? headline.lastIndexOf(accent) : -1
-  const split = (text: string, isAccent: boolean): { w: string; accent: boolean }[] =>
-    text.split(/\s+/).filter(Boolean).map((w) => ({ w, accent: isAccent }))
-  if (at < 0) return split(headline, false)
-  return [
-    ...split(headline.slice(0, at), false),
-    ...split(accent, true),
-    ...split(headline.slice(at + accent.length), false)
-  ]
+/** Headline split around the accent phrase, which gets the highlighter. */
+const headline = computed(() => {
+  const { headline: h, accent } = copy.value
+  const at = accent ? h.lastIndexOf(accent) : -1
+  if (at < 0) return { before: h, accent: '', after: '' }
+  return { before: h.slice(0, at), accent, after: h.slice(at + accent.length) }
 })
+
+const noteItems = computed(() => copy.value.note.split(' · ').filter(Boolean))
+
+/** The audience's top browser-framed projects with a metric, cycled in the hero window. */
+const showcase = computed<Project[]>(() =>
+  PROFILES[id.value].ranking
+    .map((slug) => content.value.projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => !!p?.cover && !!p.metric && (p.visual ?? 'browser') === 'browser')
+    .slice(0, SHOWCASE_SIZE)
+)
 </script>
 
 <template>
-  <section class="container-x relative pt-8 sm:pt-12" aria-labelledby="hero-title">
-    <!-- Status line: console header -->
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b rule pb-4 font-mono text-[0.75rem] text-muted">
-      <span class="flex items-center gap-2 text-ink"><span class="live-dot" aria-hidden="true"></span>{{ content.about.availability }}</span>
-      <span>{{ content.about.location }}</span>
-      <span class="tabular-nums">{{ content.about.timezone }} · {{ time }} {{ t('status.local') }}</span>
-      <span class="hidden items-center gap-2 md:ml-auto md:flex"><span aria-hidden="true" class="text-signal">▲</span>{{ t('status.prod') }}</span>
-    </div>
+  <section class="relative" aria-labelledby="hero-title">
+    <div class="grid-texture pointer-events-none absolute inset-x-0 -top-16 h-[46rem]" aria-hidden="true"></div>
 
-    <div class="mt-8 sm:mt-10">
-      <ProfileSwitcher />
-    </div>
+    <div class="container-x relative pt-6 sm:pt-10">
+      <ProfileSwitcher v-if="id !== 'default'" class="mb-8 sm:mb-12" />
 
-    <div class="mt-12 grid gap-12 md:grid-cols-12 md:gap-10 lg:mt-16">
-      <div class="md:col-span-8 lg:col-span-8">
-        <p class="label mb-6 flex items-center gap-3">
-          <MediaImage image-key="portrait" alt="" img-class="h-10 w-10 rounded-full object-cover object-top md:hidden" sizes="40px" eager />
-          <span>{{ copy.eyebrow }}</span>
-        </p>
-        <h1 id="hero-title" :key="`${id}-${locale}`" class="font-display text-step-4 text-ink">
-          <template v-for="(part, i) in words" :key="i">
-            <span class="word inline-block" :class="part.accent && 'text-ember'" :style="{ animationDelay: `${i * 55}ms` }">{{ part.w }}</span>{{ ' ' }}
-          </template>
-        </h1>
-        <p :key="`lede-${id}-${locale}`" class="lede mt-8 max-w-[56ch] text-step-1 leading-[1.5] text-muted">{{ copy.lede }}</p>
-        <div class="mt-10 flex flex-wrap gap-3">
-          <ButtonLink v-for="c in ctas" :key="c.label" :href="c.href" :kind="c.kind" :download="c.download" size="lg">{{ c.label }}</ButtonLink>
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <!-- Copy -->
+        <div class="lg:col-span-6 lg:pt-4">
+          <ul class="flex flex-wrap gap-2">
+            <li class="chip text-[0.875rem] font-medium !text-ink"><span class="status-dot" aria-hidden="true"></span>{{ content.about.availability }}</li>
+            <li class="chip data hidden sm:inline-flex">
+              <span>{{ content.about.location.split(',')[0] }}</span><span aria-hidden="true" class="text-faint">/</span><span class="tabular-nums text-ink">{{ time }}</span><span>{{ t('status.local') }}</span>
+            </li>
+          </ul>
+
+          <h1 id="hero-title" :key="`${id}-${locale}`" class="hero-title display mt-7 text-step-4 text-ink">
+            {{ headline.before }}<span v-if="headline.accent" class="mark">{{ headline.accent }}</span>{{ headline.after }}
+          </h1>
+
+          <p :key="`lede-${id}-${locale}`" class="hero-lede mt-6 max-w-[48ch] text-step-1 leading-[1.55] text-muted">{{ copy.lede }}</p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <ButtonLink v-for="c in ctas" :key="c.label" :href="c.href" :kind="c.kind" :download="c.download" size="lg">{{ c.label }}</ButtonLink>
+          </div>
+
+          <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] text-muted">
+            <li v-for="n in noteItems" :key="n" class="flex items-center gap-2">
+              <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ok" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+              {{ n }}
+            </li>
+          </ul>
+        </div>
+
+        <!-- Visual -->
+        <div class="lg:col-span-6 lg:pl-6">
+          <HeroShowcase :projects="showcase" />
         </div>
       </div>
 
-      <figure class="relative hidden md:col-span-4 md:block">
-        <div class="portrait relative">
-          <MediaImage
-            image-key="portrait"
-            :alt="content.about.portraitAlt"
-            eager
-            sizes="(min-width: 1280px) 400px, 33vw"
-            img-class="aspect-[5/6] w-full object-cover object-top grayscale-[0.1]"
-          />
-          <span class="tick left-0 top-0" aria-hidden="true"></span>
-          <span class="tick right-0 top-0 rotate-90" aria-hidden="true"></span>
-          <span class="tick bottom-0 right-0 rotate-180" aria-hidden="true"></span>
-          <span class="tick bottom-0 left-0 -rotate-90" aria-hidden="true"></span>
-        </div>
-        <figcaption class="label mt-3 flex justify-between">
-          <span>Fig. 01</span><span>{{ content.about.name }} · {{ content.about.role.split('·')[1]?.trim() }}</span>
-        </figcaption>
-      </figure>
-    </div>
+      <ProfileDoors v-if="id === 'default'" class="mt-14 lg:mt-16" />
 
-    <div class="mt-16 lg:mt-20">
-      <p class="label mb-4 flex items-center gap-3"><span class="text-ember">00</span><span aria-hidden="true" class="h-px w-6 bg-line"></span>{{ t('status.proof') }}</p>
-      <ProofLedger :key="id" :items="metrics" />
+      <ClientStrip :class="id === 'default' ? 'mt-12' : 'mt-16 lg:mt-24'" />
+
+      <div class="mt-10">
+        <h2 class="eyebrow mb-4">{{ t('status.proof') }}</h2>
+        <ResultGrid :key="id" :items="metrics" />
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.word {
-  animation: rise 820ms var(--ease-out) both;
+.hero-title {
+  animation: rise 800ms var(--ease-out) both;
 }
 
-.lede {
-  animation: rise 900ms var(--ease-out) 260ms both;
-}
-
-.portrait {
-  padding: 10px;
-}
-
-.tick {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-top: 1.5px solid oklch(var(--c-ember));
-  border-left: 1.5px solid oklch(var(--c-ember));
+.hero-lede {
+  animation: rise 900ms var(--ease-out) 160ms both;
 }
 </style>

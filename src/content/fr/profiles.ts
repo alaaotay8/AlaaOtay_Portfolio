@@ -13,6 +13,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Voir les projets', href: '#work', kind: 'primary' },
       { label: 'Télécharger le CV', href: LINKS.cv.fr, kind: 'ghost', download: true }
     ],
+    note: 'Freelance à partir de 1 200 € · Postes à temps plein · Réponse sous un jour ouvré',
     workTitle: 'Projets choisis',
     workIntro:
       'Six systèmes que j’ai conçus, développés et exploités en production. Les chiffres viennent des notes de version, des rapports de tests et d’un essai de 4 semaines en production.',
@@ -32,9 +33,10 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
     accent: 'tout le système.',
     lede: 'Un seul ingénieur pour tout le projet : cadrage, conception, frontend, backend, agents IA, automatisations n8n, sécurité et déploiement. Périmètre fixe, une démo chaque semaine, et à la livraison, chaque compte, chaque workflow et chaque ligne de code vous appartiennent.',
     ctas: [
-      { label: 'Réserver un appel de cadrage gratuit', href: bookingHref('Demande de projet'), kind: 'primary' },
+      { label: 'Commencer par un appel gratuit', href: bookingHref(), kind: 'primary' },
       { label: 'Voir les offres', href: '#services', kind: 'ghost' }
     ],
+    note: 'Prix fixe à partir de 1 200 € · 1 à 6 semaines · Tout vous appartient à la livraison',
     workTitle: 'Des systèmes construits pour des équipes comme la vôtre',
     workIntro:
       'Automatisation, IA et full-stack, avec des résultats mesurés. Les noms des clients restent confidentiels ; les chiffres sont réels.',
@@ -59,6 +61,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Parler d’un poste', href: mailto('Poste fondateur / CTO'), kind: 'primary' },
       { label: 'Voir ce que j’ai livré', href: '#work', kind: 'ghost' }
     ],
+    note: 'Ingénieur fondateur, CTO à temps partagé ou sprint MVP au forfait · À distance, UTC+1',
     workTitle: 'Livré et en production',
     workIntro: 'Des produits que j’ai menés de zéro à la production, et comment je les ai gardés en service.',
     servicesTitle: 'Travailler ensemble',
@@ -80,6 +83,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Télécharger le CV', href: LINKS.cv.fr, kind: 'primary', download: true },
       { label: 'Lire les études de cas', href: '#work', kind: 'ghost' }
     ],
+    note: 'Diplôme d’ingénieur en génie logiciel, 2026 · À distance (horaires UE ou Golfe) ou relocalisation',
     workTitle: 'Études de cas',
     workIntro:
       'Chacune détaille mon rôle, les contraintes, l’architecture, les compromis et les résultats mesurés face à une référence.',

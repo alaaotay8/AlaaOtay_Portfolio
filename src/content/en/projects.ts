@@ -4,6 +4,10 @@ export const projects: Project[] = [
   {
     slug: 'mitus-ai',
     title: 'Mitus AI',
+    outcome: 'Turns one phone video into an injury-risk and recovery report in minutes, for sports clubs and physio clinics.',
+    challenge: 'A full player scan took over an hour, and releases had no single owner.',
+    visual: 'browser',
+    frameLabel: 'mitus.ai',
     client: 'Mitus AI · eSteps Health',
     role: 'CTO · tech lead and release owner',
     period: '2026 → now',
@@ -13,6 +17,7 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React 19', 'Node', 'Postgres', 'FastAPI', 'YOLOv11', 'RF-DETR', 'DBOS', 'Azure', 'Claude API'],
     metric: { value: '115×', label: 'faster player scans', note: '61.6 min → 32 s', tone: 'signal' },
     cover: { kind: 'image', key: 'mitus-hero', alt: 'Mitus AI landing visual: a runner rendered as a skeleton with joint-load overlays' },
+    demo: { src: '/media/mitus-rehab-demo.mp4', poster: 'mitus-rehab-reco' },
     caseStudy: true,
     links: [
       { label: 'mitus.ai', href: 'https://mitus.ai' },
@@ -22,6 +27,10 @@ export const projects: Project[] = [
   {
     slug: 'ai-ops-control-plane',
     title: 'AI operations control plane',
+    outcome: 'Put five AI automations under control: leads handled twice as fast, 14 hours of ops work saved every week.',
+    challenge: 'Five AI automations ran with no way to tell what ran, what failed, what it cost, or whether an AI reply was safe to send.',
+    visual: 'browser',
+    frameLabel: 'Mission control',
     client: 'eSteps Health · engineering thesis',
     role: 'Architect and sole engineer',
     period: 'Feb → Jul 2026',
@@ -37,6 +46,10 @@ export const projects: Project[] = [
   {
     slug: 'automation-gtm-engines',
     title: 'Automation & GTM engines',
+    outcome: 'Outreach, replies, support and hiring on autopilot across 140 workflows, with zero bounced emails.',
+    challenge: 'Two health-tech teams needed outreach, replies, support and hiring handled by automations they could trust.',
+    visual: 'browser',
+    frameLabel: 'n8n · Outreach engine',
     client: 'eSteps Health, Mitus AI and agency clients',
     role: 'Automation architect',
     period: 'Feb → Oct 2026',
@@ -51,6 +64,10 @@ export const projects: Project[] = [
   {
     slug: 'esteps-care-platform',
     title: 'eSteps care platform',
+    outcome: 'Keeps a medical wearable’s data flowing safely from the insole to the doctor, with every test green at release.',
+    challenge: 'Gait data from a medical insole has to reach the doctor intact: Bluetooth to phone, MQTT to cloud, then a dashboard.',
+    visual: 'phone',
+    frameLabel: 'eSteps',
     client: 'eSteps Health',
     role: 'Tech lead',
     period: 'Jun → Sep 2026',
@@ -59,13 +76,17 @@ export const projects: Project[] = [
     kinds: ['fullstack', 'mobile', 'data', 'devops'],
     stack: ['Parse Server', 'Vue 3', 'React Native', 'Python', 'MQTT', 'InfluxDB', 'AWS'],
     metric: { value: '1,325', label: 'of 1,325 tests green at deploy', tone: 'signal' },
-    cover: { kind: 'image', key: 'esteps-insole', alt: 'A pair of eSteps smart insoles on a wooden floor' },
+    cover: { kind: 'image', key: 'esteps-app', alt: 'eSteps patient app showing walk-test results' },
     caseStudy: true,
     links: [{ label: 'estepshealth.com', href: 'https://estepshealth.com' }]
   },
   {
     slug: 'conductores-unidos',
     title: 'Conductores Unidos',
+    outcome: 'A complete ride-hailing app (riders, drivers, admin) for a driver cooperative where drivers keep 95% of each fare.',
+    challenge: 'A driver cooperative in Mexico wanted its own ride-hailing app, so drivers keep the fare instead of a platform.',
+    visual: 'browser',
+    frameLabel: 'Rider + driver apps',
     client: 'Own product · demoed to a driver cooperative in Mexico',
     role: 'Founder-engineer',
     period: 'Dec 2025 → Jul 2026',
@@ -75,6 +96,7 @@ export const projects: Project[] = [
     stack: ['FastAPI', 'SQLModel', 'Supabase Realtime', 'Vue 3', 'Pinia', 'Mapbox', 'Railway', 'Vercel'],
     metric: { value: '241', label: 'automated tests', note: '36 merged pull requests', tone: 'plain' },
     cover: { kind: 'image', key: 'cu-demo', alt: 'Rider and driver apps side by side on a dark map during a trip' },
+    demo: { src: '/media/conductores-demo.mp4', poster: 'cu-poster', fit: 'contain' },
     caseStudy: true,
     links: [
       { label: 'Live demo (Taxini)', href: 'https://taxini-app.vercel.app' },
@@ -84,6 +106,18 @@ export const projects: Project[] = [
   {
     slug: 'agent-tooling-mcp',
     title: 'Agent tooling & MCP servers',
+    outcome: 'Gave a whole team AI agents they can use safely, with a hard cap on paid API spend.',
+    challenge: 'Everyone used Claude Code differently, with no shared skills and no limit on paid API spend.',
+    terminal: [
+      { kind: 'cmd', text: './install.sh --team' },
+      { kind: 'ok', text: 'skill router installed' },
+      { kind: 'ok', text: '49 skills synced' },
+      { kind: 'ok', text: 'MCP servers: discord, tasks' },
+      { kind: 'ok', text: 'spend guard: hard cap on paid APIs' },
+      { kind: 'cmd', text: 'claude' }
+    ],
+    visual: 'terminal',
+    frameLabel: 'claude-code',
     client: 'eSteps team · open-source candidates',
     role: 'Builder',
     period: 'May → Oct 2026',
@@ -98,6 +132,7 @@ export const projects: Project[] = [
   {
     slug: 'esteps-websites',
     title: 'eSteps Studio & eSteps Health websites',
+    outcome: 'Redesigned two company websites: a 5-language studio site and a store-ready product site.',
     client: 'eSteps Health',
     role: 'Design and frontend',
     period: 'Jul → Sep 2026',
@@ -111,6 +146,9 @@ export const projects: Project[] = [
   {
     slug: 'comptahub',
     title: 'ComptaHub',
+    outcome: 'Sign-in and live dashboards for an accounting SaaS used by firms and small businesses.',
+    visual: 'browser',
+    frameLabel: 'comptahub',
     client: '5DS (France) · internship',
     role: 'Backend engineer',
     period: 'Jun → Aug 2025',
@@ -124,6 +162,7 @@ export const projects: Project[] = [
   {
     slug: 'tabaq',
     title: 'Tabaq: meal-photo nutrition intake',
+    outcome: 'Snap a meal, get its nutrients: a prototype where dietitians review AI estimates instead of typing them.',
     client: 'Hospital research lab (Qatar) · prototype',
     role: 'Engineer',
     period: 'Aug 2026',
@@ -136,6 +175,7 @@ export const projects: Project[] = [
   {
     slug: 'solar-outbound',
     title: 'Solar outbound agent',
+    outcome: 'An email and SMS sales assistant for a solar installer, built to follow US outreach rules.',
     client: 'US solar installer',
     role: 'Automation engineer',
     period: 'Mar 2026',
@@ -148,6 +188,7 @@ export const projects: Project[] = [
   {
     slug: 'la-visione',
     title: 'La Visione: study-abroad agency site',
+    outcome: 'Spec, brand and website for a study-abroad agency, from requirements to launch-ready pages.',
     client: 'Italian study-abroad agency · freelance',
     role: 'Spec, design and build',
     period: 'Sep 2025',
@@ -160,6 +201,7 @@ export const projects: Project[] = [
   {
     slug: 'career-profile-generator',
     title: 'Career Profile Generator',
+    outcome: 'Upload a CV, get back a clean, structured profile.',
     client: 'ISIMM Coding Night',
     role: 'Solo build',
     period: 'Apr 2025',
@@ -177,6 +219,7 @@ export const projects: Project[] = [
   {
     slug: 'student-performance',
     title: 'Student Performance Predictor',
+    outcome: 'Predicts student results from study habits with ensemble models.',
     client: 'Personal ML project',
     role: 'Solo build',
     period: '2025',
@@ -194,6 +237,7 @@ export const projects: Project[] = [
   {
     slug: 'restaurant-management',
     title: 'Restaurant Management System',
+    outcome: 'Online ordering, bookings and a sales dashboard for a restaurant.',
     client: 'Yes2Dev · internship',
     role: 'Full-stack',
     period: 'Jul → Aug 2024',

@@ -43,15 +43,15 @@ const edges = computed(() =>
 const viewBox = computed(() => `${-PAD} ${-PAD} ${props.diagram.width + PAD * 2} ${props.diagram.height + PAD * 2}`)
 
 function toneStroke(n: DiagramNode): string {
-  if (n.tone === 'ember') return 'stroke-ember'
-  if (n.tone === 'signal') return 'stroke-signal'
+  if (n.tone === 'ember') return 'stroke-brand'
+  if (n.tone === 'signal') return 'stroke-ok'
   return 'stroke-line'
 }
 </script>
 
 <template>
   <figure class="diagram" v-reveal>
-    <div class="overflow-x-auto overscroll-x-contain rounded-xl border rule bg-surface/60 [scrollbar-width:thin]">
+    <div class="overflow-x-auto overscroll-x-contain rounded-xl2 border border-line bg-surface [scrollbar-width:thin]">
       <svg
         :viewBox="viewBox"
         class="min-w-[760px] w-full h-auto"
@@ -77,13 +77,13 @@ function toneStroke(n: DiagramNode): string {
         </g>
 
         <g v-if="!reduced">
-          <circle v-for="e in edges" :key="`p-${e.key}`" r="3.5" class="fill-ember packet">
+          <circle v-for="e in edges" :key="`p-${e.key}`" r="3.5" class="fill-brand packet">
             <animateMotion :path="e.d" dur="2.6s" :begin="`${e.i * 0.35}s`" repeatCount="indefinite" />
           </circle>
         </g>
 
         <g v-for="e in edges.filter((x) => x.label)" :key="`l-${e.key}`">
-          <text :x="e.mid.x" :y="e.mid.y - 8" text-anchor="middle" class="fill-muted font-mono text-[12px]">{{ e.label }}</text>
+          <text :x="e.mid.x" :y="e.mid.y - 8" text-anchor="middle" class="fill-muted text-[12px] font-medium">{{ e.label }}</text>
         </g>
 
         <g v-for="(n, i) in diagram.nodes" :key="n.id" class="arch-node" :style="{ '--i': i }">
@@ -100,7 +100,7 @@ function toneStroke(n: DiagramNode): string {
           <text :x="n.x" :y="n.sub ? n.y - 4 : n.y + 6" text-anchor="middle" class="fill-ink font-sans text-[16px] font-semibold">
             {{ n.label }}
           </text>
-          <text v-if="n.sub" :x="n.x" :y="n.y + 17" text-anchor="middle" class="fill-muted font-mono text-[11.5px]">
+          <text v-if="n.sub" :x="n.x" :y="n.y + 17" text-anchor="middle" class="fill-muted text-[11.5px]">
             {{ n.sub }}
           </text>
         </g>

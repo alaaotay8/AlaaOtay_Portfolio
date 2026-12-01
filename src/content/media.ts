@@ -34,6 +34,7 @@ const SIZES: Readonly<Record<string, readonly [number, number]>> = {
   'ops-overview': [1600, 724],
   'ops-systems': [1600, 761],
   portrait: [900, 1088],
+  'portrait-cobalt': [900, 1088],
   'tooling-cover': [1600, 900]
 }
 

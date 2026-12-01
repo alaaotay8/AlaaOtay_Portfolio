@@ -14,7 +14,9 @@ const fr: Messages = {
     experience: 'Parcours',
     contact: 'Contact',
     cv: 'CV',
-    home: 'Accueil'
+    home: 'Accueil',
+    about: 'À propos',
+    tagline: 'Ingénieur full-stack & IA'
   },
   status: {
     open: 'Disponible',
@@ -34,10 +36,29 @@ const fr: Messages = {
     story: 'Production',
     experience: 'Parcours',
     faq: 'Questions',
+    about: 'À propos',
+    trust: 'Confiance',
     contact: 'Contact'
+  },
+  hero: {
+    board: 'En production',
+    clients: 'Pour qui j’ai construit',
+    show: 'Afficher'
+  },
+  demo: {
+    live: 'Démo produit',
+    play: 'Lire la démo',
+    pause: 'Mettre la démo en pause'
+  },
+  compare: {
+    before: 'Avant',
+    after: 'Après'
   },
   work: {
     readCase: 'Lire l’étude de cas',
+    problem: 'Problème',
+    result: 'Résultat',
+    built: 'Construit avec',
     more: 'Autres projets',
     moreIntro: 'Projets plus courts, travaux antérieurs et prototypes.',
     role: 'Rôle',
@@ -48,7 +69,9 @@ const fr: Messages = {
     title: 'De l’architecture à la production, un seul responsable',
     intro:
       'La plupart des projets bloquent aux passages de relais entre design, frontend, backend, données, IA et ops. Je couvre chaque étape moi-même, et chacune renvoie à une preuve.',
-    proof: 'Preuve'
+    proof: 'Preuve',
+    usual: 'D’habitude : six spécialistes, cinq passations',
+    mine: 'Avec moi : un seul responsable, du début à la fin'
   },
   services: {
     includes: 'Inclus',
@@ -56,7 +79,9 @@ const fr: Messages = {
     price: 'Prix',
     priceFallback: 'Prix fixe après un appel de cadrage gratuit',
     proof: 'Preuve',
-    cta: 'Commencer par un appel de cadrage'
+    cta: 'Commencer par un appel gratuit',
+    also: 'Aussi disponible',
+    note: 'Vous hésitez ? Décrivez le problème, je vous propose un périmètre et un prix fixe.'
   },
   process: {
     title: 'Comment se déroule un projet',
@@ -82,7 +107,8 @@ const fr: Messages = {
     email: 'E-mail',
     copy: 'Copier',
     copied: 'Copié',
-    or: 'ou écrivez ici',
+    cvPdf: 'CV (PDF)',
+    or: 'Envoyer un message',
     reply: 'Réponse sous un jour ouvré',
     name: 'Nom',
     namePh: 'Votre nom',

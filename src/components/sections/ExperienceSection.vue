@@ -8,7 +8,6 @@ import { formatMonth } from '@/composables/meta'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
 import ButtonLink from '@/components/ui/ButtonLink.vue'
 
-defineProps<{ index: string }>()
 
 const { t, locale } = useI18n()
 const content = useContent()
@@ -21,23 +20,23 @@ function range(start: string, end: string | null): string {
 
 <template>
   <section id="experience" class="container-x pt-section" aria-labelledby="experience-title">
-    <SectionHeader id="experience-title" :index="index" :label="t('section.experience')" :title="t('experience.title')" />
+    <SectionHeader id="experience-title" :eyebrow="t('section.experience')" :title="t('experience.title')" />
 
-    <div class="mt-16 grid gap-16 lg:grid-cols-12">
+    <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
       <ol class="lg:col-span-8">
-        <li v-for="(job, i) in content.experience" :key="job.company + job.start" v-reveal="i * 50" class="grid gap-x-8 gap-y-2 border-t rule py-8 sm:grid-cols-[10rem_1fr]">
-          <p class="font-mono text-xs leading-6 text-faint">{{ range(job.start, job.end) }}</p>
+        <li v-for="(job, i) in content.experience" :key="job.company + job.start" v-reveal="i * 50" class="grid gap-x-8 gap-y-2 border-t border-line py-8 sm:grid-cols-[10rem_1fr]">
+          <p class="text-[0.875rem] font-semibold leading-7 text-brand">{{ range(job.start, job.end) }}</p>
           <div>
-            <h3 class="text-[1.3rem] font-semibold leading-snug tracking-[-0.01em]">{{ job.role }}</h3>
+            <h3 class="heading text-step-1 text-ink">{{ job.role }}</h3>
             <p class="mt-1 text-muted">{{ job.company }} · {{ job.place }}</p>
             <p class="mt-4 max-w-[62ch] text-ink/90">{{ job.summary }}</p>
             <ul class="mt-4 space-y-2 text-[0.95rem] text-muted">
               <li v-for="h in job.highlights" :key="h" class="flex gap-3">
-                <span aria-hidden="true" class="mt-[0.6rem] h-px w-3 shrink-0 bg-ember"></span>{{ h }}
+                <span aria-hidden="true" class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>{{ h }}
               </li>
             </ul>
             <ul class="mt-4 flex flex-wrap gap-1.5">
-              <li v-for="s in job.stack" :key="s" class="chip">{{ s }}</li>
+              <li v-for="s in job.stack" :key="s" class="tag">{{ s }}</li>
             </ul>
           </div>
         </li>
@@ -45,7 +44,7 @@ function range(start: string, end: string | null): string {
 
       <aside class="space-y-12 lg:col-span-4 lg:pt-8">
         <div>
-          <h3 class="label text-ink">{{ t('experience.education') }}</h3>
+          <h3 class="heading text-[1.0625rem] text-ink">{{ t('experience.education') }}</h3>
           <ul class="mt-4 space-y-6">
             <li v-for="e in content.education" :key="e.degree">
               <p class="font-medium leading-snug">{{ e.degree }}</p>
@@ -55,15 +54,15 @@ function range(start: string, end: string | null): string {
           </ul>
         </div>
         <div>
-          <h3 class="label text-ink">{{ t('experience.languages') }}</h3>
-          <ul class="mt-4 divide-y divide-line/70 border-y rule text-sm">
+          <h3 class="heading text-[1.0625rem] text-ink">{{ t('experience.languages') }}</h3>
+          <ul class="mt-4 divide-y divide-line border-y border-line text-sm">
             <li v-for="l in content.about.languages" :key="l.name" class="flex justify-between py-2.5">
               <span>{{ l.name }}</span><span class="text-muted">{{ l.level }}</span>
             </li>
           </ul>
         </div>
         <div>
-          <h3 class="label text-ink">{{ t('experience.certifications') }}</h3>
+          <h3 class="heading text-[1.0625rem] text-ink">{{ t('experience.certifications') }}</h3>
           <ul class="mt-4 space-y-3 text-sm">
             <li v-for="c in content.about.certifications" :key="c.title">
               <span class="text-ink">{{ c.title }}</span>

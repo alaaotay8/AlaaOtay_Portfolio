@@ -11,7 +11,7 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
   default: {
     id: 'default',
     path: '/',
-    sections: ['work', 'cycle', 'story', 'services', 'process', 'experience', 'faq', 'contact'],
+    sections: ['work', 'cycle', 'trust', 'services', 'story', 'about', 'experience', 'faq', 'contact'],
     ranking: [
       'mitus-ai',
       'ai-ops-control-plane',
@@ -21,13 +21,14 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp'
     ],
     metrics: ['scan', 'tests', 'leadTime', 'workflows'],
-    services: ['automation', 'agents', 'mvp', 'rescue', 'fractional'],
-    faq: ['freelanceAvailability', 'scope', 'stack', 'ownership', 'timezone', 'nda']
+    services: ['automation', 'agents', 'mvp', 'fractional', 'rescue'],
+    faq: ['freelanceAvailability', 'scope', 'stack', 'ownership', 'timezone', 'nda'],
+    trust: ['ownership', 'releases', 'hardening', 'price', 'alerts', 'reply']
   },
   freelance: {
     id: 'freelance',
     path: '/freelance',
-    sections: ['work', 'services', 'process', 'cycle', 'story', 'faq', 'experience', 'contact'],
+    sections: ['work', 'services', 'trust', 'process', 'cycle', 'story', 'about', 'faq', 'contact'],
     ranking: [
       'automation-gtm-engines',
       'ai-ops-control-plane',
@@ -36,14 +37,15 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp',
       'esteps-care-platform'
     ],
-    metrics: ['hoursSaved', 'leadTime', 'aiCost', 'bounces'],
+    metrics: ['leadTime', 'hoursSaved', 'bounces', 'aiCost'],
     services: ['automation', 'agents', 'mvp', 'rescue', 'gtm'],
-    faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda']
+    faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda'],
+    trust: ['price', 'demo', 'ownership', 'hardening', 'handover', 'reply']
   },
   startups: {
     id: 'startups',
     path: '/startups',
-    sections: ['work', 'cycle', 'story', 'services', 'experience', 'process', 'faq', 'contact'],
+    sections: ['work', 'cycle', 'story', 'trust', 'services', 'about', 'faq', 'contact'],
     ranking: [
       'mitus-ai',
       'esteps-care-platform',
@@ -54,12 +56,13 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
     ],
     metrics: ['scan', 'commits', 'releases', 'workflows'],
     services: ['fractional', 'founding', 'mvp', 'gtm'],
-    faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership']
+    faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
+    trust: ['releases', 'alerts', 'security', 'ownership', 'demo', 'handbook']
   },
   hire: {
     id: 'hire',
     path: '/hire',
-    sections: ['work', 'experience', 'cycle', 'story', 'services', 'process', 'faq', 'contact'],
+    sections: ['work', 'experience', 'cycle', 'trust', 'story', 'services', 'faq', 'contact'],
     ranking: [
       'mitus-ai',
       'esteps-care-platform',
@@ -70,7 +73,8 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
     ],
     metrics: ['tests', 'scan', 'pullRequests', 'leadTime'],
     services: ['roles'],
-    faq: ['relocation', 'timezone', 'stack', 'nda', 'startupRole']
+    faq: ['relocation', 'timezone', 'stack', 'nda', 'startupRole'],
+    trust: ['reviews', 'releases', 'tests', 'security', 'handbook', 'mentoring']
   }
 }
 

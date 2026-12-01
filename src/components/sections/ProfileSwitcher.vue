@@ -6,45 +6,38 @@ import { SELECTABLE_PROFILES } from '@/content/profiles'
 import { useProfile } from '@/composables/useProfile'
 import type { ProfileId } from '@/content/types'
 
+/** Compact segmented control shown on a profile page: switch audience or go back to everything. */
 const { t } = useI18n()
 const router = useRouter()
 const content = useContent()
 const { id, switchTo } = useProfile(router)
 
 function onChange(e: Event): void {
-  const value = (e.target as HTMLInputElement).value as ProfileId
-  switchTo(value)
+  switchTo((e.target as HTMLInputElement).value as ProfileId)
 }
 </script>
 
 <template>
-  <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-3">
+  <fieldset class="flex flex-wrap items-center gap-x-3 gap-y-2">
     <legend class="label float-left mr-1">{{ t('switcher.label') }}</legend>
-    <div class="flex rounded-full border border-line/90 bg-surface/70 p-1">
+    <div class="flex rounded-full border border-line bg-surface p-1">
       <label
         v-for="p in SELECTABLE_PROFILES"
         :key="p"
-        class="relative cursor-pointer rounded-full px-4 py-2 text-[0.9rem] transition-colors duration-200 sm:px-5"
-        :class="id === p ? 'bg-ink text-bg' : 'text-muted hover:text-ink'"
+        class="relative cursor-pointer rounded-full px-3.5 py-1.5 text-[0.875rem] font-semibold transition-colors duration-200 sm:px-4"
+        :class="id === p ? 'bg-brand text-on-brand' : 'text-muted hover:text-ink'"
       >
-        <input
-          type="radio"
-          name="profile"
-          class="peer sr-only"
-          :value="p"
-          :checked="id === p"
-          @change="onChange"
-        />
-        <span class="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember" aria-hidden="true"></span>
-        <span class="font-medium">{{ content.profiles[p].name }}</span>
+        <input type="radio" name="profile" class="peer sr-only" :value="p" :checked="id === p" @change="onChange" />
+        <span
+          class="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
+          aria-hidden="true"
+        ></span>
+        {{ content.profiles[p].name }}
         <span class="sr-only">: {{ content.profiles[p].hint }}</span>
       </label>
     </div>
-    <button v-if="id !== 'default'" type="button" class="label link-underline normal-case tracking-normal" @click="switchTo('default')">
+    <button type="button" class="text-[0.875rem] font-medium text-muted link-underline hover:text-ink" @click="switchTo('default')">
       {{ t('switcher.reset') }}
     </button>
-    <p v-else class="hidden font-mono text-xs text-faint sm:block" aria-hidden="true">
-      {{ content.profiles.freelance.hint }} · {{ content.profiles.startups.hint }} · {{ content.profiles.hire.hint }}
-    </p>
   </fieldset>
 </template>

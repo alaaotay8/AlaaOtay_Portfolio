@@ -8,7 +8,8 @@ import { useProfile } from '@/composables/useProfile'
 import { setPageMeta, setRobots } from '@/composables/meta'
 import { useProfileCtas } from '@/composables/useCtas'
 import ArchDiagram from '@/components/ui/ArchDiagram.vue'
-import ProofLedger from '@/components/ui/ProofLedger.vue'
+import ResultGrid from '@/components/ui/ResultGrid.vue'
+import ProjectVisual from '@/components/sections/ProjectVisual.vue'
 import MediaImage from '@/components/ui/MediaImage.vue'
 import VideoPlayer from '@/components/ui/VideoPlayer.vue'
 import ButtonLink from '@/components/ui/ButtonLink.vue'
@@ -48,10 +49,18 @@ watchEffect(() => {
   <article v-if="study && project" :key="slug" class="pb-section">
     <!-- Header -->
     <header class="container-x pt-10 sm:pt-14">
-      <RouterLink :to="{ path: home, hash: '#work' }" class="label inline-flex items-center gap-2 hover:text-ink">← {{ t('caseStudy.back') }}</RouterLink>
-      <p class="label mt-10 text-ember">{{ study.kicker }}</p>
-      <h1 class="mt-4 max-w-[18ch] font-display text-step-4 leading-[0.98]">{{ study.headline }}</h1>
-      <dl class="mt-10 grid gap-6 border-y rule py-6 text-sm sm:grid-cols-4">
+      <RouterLink :to="{ path: home, hash: '#work' }" class="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-muted hover:text-ink">← {{ t('caseStudy.back') }}</RouterLink>
+      <div class="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <p class="eyebrow">{{ study.kicker }}</p>
+          <h1 class="display mt-4 text-step-4 text-ink">{{ study.headline }}</h1>
+          <p class="mt-6 max-w-[52ch] text-step-1 leading-snug text-muted">{{ project.outcome }}</p>
+        </div>
+        <div class="lg:col-span-6">
+          <ProjectVisual :project="project" sizes="(min-width: 1024px) 600px, 100vw" />
+        </div>
+      </div>
+      <dl class="mt-12 grid gap-6 rounded-xl2 border border-line bg-surface p-6 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <dt class="label">{{ project.title }}</dt>
           <dd class="mt-1 text-ink">{{ project.client }}</dd>
@@ -74,28 +83,28 @@ watchEffect(() => {
     </header>
 
     <!-- Results first: the answer before the story -->
-    <section class="container-x mt-16" :aria-label="t('caseStudy.results')">
-      <h2 class="label mb-4 text-ink">{{ t('caseStudy.results') }}</h2>
-      <ProofLedger :items="study.results" />
+    <section class="container-x mt-14" :aria-label="t('caseStudy.results')">
+      <h2 class="heading mb-5 text-step-2 text-ink">{{ t('caseStudy.results') }}</h2>
+      <ResultGrid :items="study.results" />
     </section>
 
     <!-- Context / role / constraints -->
     <section class="container-x mt-24 grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <h2 class="label text-ink">{{ t('caseStudy.context') }}</h2>
-        <p class="mt-4 text-step-1 leading-[1.55] text-ink/90">{{ study.context }}</p>
+        <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.context') }}</h2>
+        <p class="mt-4 text-step-1 leading-[1.55] text-ink">{{ study.context }}</p>
       </div>
       <div class="space-y-10 lg:col-span-4 lg:col-start-9">
         <div>
-          <h2 class="label text-ink">{{ t('caseStudy.role') }}</h2>
+          <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.role') }}</h2>
           <ul class="mt-4 space-y-2 text-muted">
-            <li v-for="r in study.role" :key="r" class="flex gap-3"><span aria-hidden="true" class="mt-[0.7rem] h-px w-3 shrink-0 bg-ember"></span>{{ r }}</li>
+            <li v-for="r in study.role" :key="r" class="flex gap-3"><span aria-hidden="true" class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>{{ r }}</li>
           </ul>
         </div>
         <div>
-          <h2 class="label text-ink">{{ t('caseStudy.constraints') }}</h2>
+          <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.constraints') }}</h2>
           <ul class="mt-4 space-y-2 text-muted">
-            <li v-for="c in study.constraints" :key="c" class="flex gap-3"><span aria-hidden="true" class="mt-[0.7rem] h-px w-3 shrink-0 bg-line"></span>{{ c }}</li>
+            <li v-for="c in study.constraints" :key="c" class="flex gap-3"><span aria-hidden="true" class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-faint"></span>{{ c }}</li>
           </ul>
         </div>
       </div>
@@ -103,17 +112,17 @@ watchEffect(() => {
 
     <!-- Architecture -->
     <section class="container-x mt-24">
-      <h2 class="label mb-5 text-ink">{{ t('caseStudy.architecture') }}</h2>
+      <h2 class="heading mb-5 text-step-2 text-ink">{{ t('caseStudy.architecture') }}</h2>
       <ArchDiagram :diagram="study.diagram" />
     </section>
 
     <!-- What I built -->
     <section class="container-x mt-24">
-      <h2 class="label text-ink">{{ t('caseStudy.built') }}</h2>
-      <div class="mt-6 grid gap-px overflow-hidden rounded-2xl border rule bg-line/70 md:grid-cols-2">
-        <div v-for="(b, i) in study.build" :key="b.title" v-reveal="i * 60" class="bg-bg p-7">
-          <p class="label">{{ String(i + 1).padStart(2, '0') }}</p>
-          <h3 class="mt-3 text-[1.3rem] font-semibold tracking-[-0.01em]">{{ b.title }}</h3>
+      <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.built') }}</h2>
+      <div class="mt-6 grid gap-px overflow-hidden rounded-xl2 border border-line bg-line md:grid-cols-2">
+        <div v-for="(b, i) in study.build" :key="b.title" v-reveal="i * 60" class="bg-surface p-7">
+          <span class="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-[0.875rem] font-bold text-brand" aria-hidden="true">{{ i + 1 }}</span>
+          <h3 class="heading mt-4 text-step-1 text-ink">{{ b.title }}</h3>
           <p class="mt-3 text-muted">{{ b.body }}</p>
         </div>
       </div>
@@ -122,23 +131,23 @@ watchEffect(() => {
     <!-- Decisions + reliability -->
     <section class="container-x mt-24 grid gap-14 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <h2 class="label text-ink">{{ t('caseStudy.decisions') }}</h2>
-        <ol class="mt-6 border-t rule">
-          <li v-for="(d, i) in study.decisions" :key="d.title" v-reveal="i * 60" class="grid gap-2 border-b rule py-6 sm:grid-cols-[3rem_1fr]">
-            <span class="font-mono text-xs text-ember">D{{ i + 1 }}</span>
+        <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.decisions') }}</h2>
+        <ol class="mt-6 border-t border-line">
+          <li v-for="(d, i) in study.decisions" :key="d.title" v-reveal="i * 60" class="grid gap-2 border-b border-line py-6 sm:grid-cols-[3rem_1fr]">
+            <span class="text-[0.875rem] font-bold text-brand">{{ i + 1 }}</span>
             <div>
-              <h3 class="font-display text-[1.65rem] leading-tight">{{ d.title }}</h3>
+              <h3 class="heading text-step-1 text-ink">{{ d.title }}</h3>
               <p class="mt-2 text-muted">{{ d.body }}</p>
             </div>
           </li>
         </ol>
       </div>
       <aside class="lg:col-span-4 lg:col-start-9">
-        <div class="rounded-2xl border border-signal/40 bg-surface p-7">
-          <h2 class="label text-signal">{{ t('caseStudy.reliability') }}</h2>
+        <div class="rounded-xl2 bg-night p-7 text-night-ink">
+          <h2 class="heading text-step-1 text-lemon">{{ t('caseStudy.reliability') }}</h2>
           <ul class="mt-5 space-y-3 text-[0.95rem]">
             <li v-for="r in study.reliability" :key="r" class="flex gap-3">
-              <span aria-hidden="true" class="font-mono text-signal">✓</span><span class="text-ink/90">{{ r }}</span>
+              <span aria-hidden="true" class="text-ok">✓</span><span class="text-night-ink/85">{{ r }}</span>
             </li>
           </ul>
         </div>
@@ -147,15 +156,15 @@ watchEffect(() => {
 
     <!-- Media -->
     <section class="container-x mt-24">
-      <h2 class="label mb-6 text-ink">{{ t('caseStudy.media') }}</h2>
+      <h2 class="heading mb-6 text-step-2 text-ink">{{ t('caseStudy.media') }}</h2>
       <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
         <template v-for="(m, i) in study.media" :key="i">
           <div v-if="m.kind === 'video'" class="md:col-span-2">
             <VideoPlayer :src="m.src" :poster="m.poster" :caption="m.caption" />
           </div>
           <figure v-else v-reveal :class="i === 0 || (study.media[0]?.kind === 'video' && i === 1) ? 'md:col-span-2' : ''">
-            <div class="overflow-hidden rounded-xl border rule bg-surface">
-              <MediaImage :image-key="m.key" :alt="m.alt" sizes="(min-width: 768px) 60vw, 100vw" img-class="w-full" />
+            <div class="overflow-hidden rounded-xl2 border border-line bg-surface p-1.5 shadow-soft">
+              <MediaImage :image-key="m.key" :alt="m.alt" sizes="(min-width: 768px) 60vw, 100vw" img-class="w-full rounded-[calc(var(--radius)-0.375rem)]" />
             </div>
             <figcaption v-if="m.caption" class="mt-3 text-sm text-muted">{{ m.caption }}</figcaption>
           </figure>
@@ -164,10 +173,10 @@ watchEffect(() => {
     </section>
 
     <!-- Next -->
-    <section class="container-x mt-24 grid gap-10 border-t rule pt-12 lg:grid-cols-12">
+    <section class="container-x mt-24 grid gap-10 border-t border-line pt-12 lg:grid-cols-12">
       <div class="lg:col-span-6">
-        <h2 class="label text-ink">{{ t('caseStudy.next') }}</h2>
-        <p class="mt-4 font-display text-[1.75rem] leading-[1.2]">{{ study.next }}</p>
+        <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.next') }}</h2>
+        <p class="heading mt-4 text-step-2 text-ink">{{ study.next }}</p>
         <div v-if="primaryCta" class="mt-8">
           <ButtonLink :href="primaryCta.href" :kind="primaryCta.kind" :download="primaryCta.download">{{ primaryCta.label }}</ButtonLink>
         </div>
@@ -175,17 +184,17 @@ watchEffect(() => {
       <RouterLink
         v-if="nextProject"
         :to="`/work/${nextProject.slug}`"
-        class="group rounded-2xl border rule p-7 transition-colors hover:border-ember lg:col-span-5 lg:col-start-8"
+        class="group rounded-xl2 border border-line bg-surface p-7 transition-[border-color,box-shadow] hover:border-brand/50 hover:shadow-soft lg:col-span-5 lg:col-start-8"
       >
         <p class="label">{{ t('caseStudy.nextCase') }} →</p>
-        <p class="mt-3 font-display text-step-2 transition-colors group-hover:text-ember">{{ nextProject.title }}</p>
-        <p class="mt-2 text-sm text-muted">{{ nextProject.summary }}</p>
+        <p class="heading mt-3 text-step-2 text-ink transition-colors group-hover:text-brand">{{ nextProject.title }}</p>
+        <p class="mt-2 text-[0.9375rem] text-muted">{{ nextProject.outcome }}</p>
       </RouterLink>
     </section>
   </article>
 
   <section v-else class="container-x py-section">
-    <p class="font-display text-step-3">{{ t('caseStudy.notFound') }}</p>
+    <p class="display text-step-3">{{ t('caseStudy.notFound') }}</p>
     <RouterLink :to="home" class="link-underline mt-6 inline-block">{{ t('notFound.home') }}</RouterLink>
   </section>
 </template>

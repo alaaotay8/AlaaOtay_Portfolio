@@ -157,7 +157,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
   >
     <div class="mx-auto mt-[12vh] w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_40px_120px_-30px_rgb(0_0_0/0.7)]">
       <div class="flex items-center gap-3 border-b rule px-5">
-        <span aria-hidden="true" class="font-mono text-ember">›</span>
+        <span aria-hidden="true" class="text-lg font-bold text-brand">›</span>
         <input
           ref="input"
           v-model="query"
@@ -189,12 +189,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
             @click="select(cmd)"
           >
             <span>{{ cmd.label }}</span>
-            <span v-if="cmd.hint" class="truncate font-mono text-xs text-faint">{{ cmd.hint }}</span>
+            <span v-if="cmd.hint" class="truncate text-[0.8125rem] text-faint">{{ cmd.hint }}</span>
           </li>
         </template>
         <li v-if="!filtered.length" class="px-3 py-6 text-center text-muted">{{ t('palette.empty') }}</li>
       </ul>
-      <p class="flex justify-between border-t rule px-5 py-3 font-mono text-[0.7rem] text-faint" aria-live="polite">
+      <p class="flex justify-between border-t rule px-5 py-3 text-[0.75rem] text-faint" aria-live="polite">
         <span>{{ notice || t('palette.hint') }}</span>
         <span aria-hidden="true">↑ ↓ ↵</span>
       </p>

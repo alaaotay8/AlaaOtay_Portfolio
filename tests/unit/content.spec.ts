@@ -33,6 +33,8 @@ describe('content integrity', () => {
     expect(Object.keys(fr.metrics).sort()).toEqual(Object.keys(en.metrics).sort())
     expect(fr.services.map((s) => s.id)).toEqual(en.services.map((s) => s.id))
     expect(fr.faq.map((f) => f.id)).toEqual(en.faq.map((f) => f.id))
+    expect(fr.trust.items.map((i) => i.id)).toEqual(en.trust.items.map((i) => i.id))
+    expect(fr.clients.length).toBe(en.clients.length)
     expect(fr.capabilities.map((c) => c.id)).toEqual(en.capabilities.map((c) => c.id))
     expect(fr.experience.length).toBe(en.experience.length)
   })
@@ -46,6 +48,7 @@ describe('content integrity', () => {
         for (const s of p.services)
           expect(c.services.find((x) => x.id === s), `${name}:service:${s}`).toBeTruthy()
         for (const f of p.faq) expect(c.faq.find((x) => x.id === f), `${name}:faq:${f}`).toBeTruthy()
+        for (const tr of p.trust) expect(c.trust.items.find((x) => x.id === tr), `${name}:trust:${tr}`).toBeTruthy()
       }
     }
   })
@@ -80,6 +83,24 @@ describe('content integrity', () => {
       for (const e of s.diagram.edges) {
         expect(ids.has(e.from), `${s.slug}:${e.from}`).toBe(true)
         expect(ids.has(e.to), `${s.slug}:${e.to}`).toBe(true)
+      }
+    }
+  })
+
+  it('every project has a plain-language outcome and every freelance package a price', () => {
+    for (const [name, c] of locales) {
+      for (const p of c.projects) expect(p.outcome.length, `${name}:${p.slug}`).toBeGreaterThan(20)
+      for (const id of PROFILES.freelance.services) {
+        expect(c.services.find((s) => s.id === id)?.price, `${name}:${id}`).toBeTruthy()
+      }
+    }
+  })
+
+  it('compare bars only show improvements', () => {
+    for (const [name, c] of locales) {
+      const all = [...Object.values(c.metrics), ...Object.values(c.caseStudies).flatMap((s) => s.results)]
+      for (const m of all.filter((x) => x.compare)) {
+        expect(m.compare!.after, `${name}:${m.label}`).toBeLessThan(m.compare!.before)
       }
     }
   })

@@ -113,7 +113,7 @@ onBeforeUnmount(() => clearInterval(timer))
       <div class="flex flex-wrap gap-2">
         <label v-for="opt in (['project', 'role', 'other'] as const)" :key="opt" class="cursor-pointer">
           <input v-model="topic" type="radio" name="topic" :value="opt" class="peer sr-only" />
-          <span class="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors peer-checked:border-ember peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ember">{{
+          <span class="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand">{{
             t(`contact.topics.${opt}`)
           }}</span>
         </label>
@@ -131,16 +131,16 @@ onBeforeUnmount(() => clearInterval(timer))
     <div class="flex flex-wrap items-center gap-4">
       <button
         type="submit"
-        class="inline-flex min-h-12 items-center gap-3 rounded-full bg-ember px-6 font-medium text-on-ember transition-[opacity,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+        class="inline-flex min-h-12 items-center gap-3 rounded-full bg-brand px-6 font-semibold text-on-brand transition-[background-color,opacity,transform] hover:bg-brand-deep duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="status === 'sending' || remaining > 0"
       >
         <span v-if="status === 'sending'" class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true"></span>
         {{ status === 'sending' ? t('contact.sending') : t('contact.send') }}
       </button>
       <p class="text-sm" role="status" aria-live="polite">
-        <span v-if="status === 'sent'" class="text-signal">{{ t('contact.sent') }}</span>
-        <span v-else-if="status === 'error'" class="text-ember">{{ t('contact.error') }}</span>
-        <span v-else-if="status === 'invalid'" class="text-ember">{{ t('contact.invalid') }}</span>
+        <span v-if="status === 'sent'" class="text-ok">{{ t('contact.sent') }}</span>
+        <span v-else-if="status === 'error'" class="text-danger">{{ t('contact.error') }}</span>
+        <span v-else-if="status === 'invalid'" class="text-danger">{{ t('contact.invalid') }}</span>
         <span v-else-if="remaining > 0" class="text-muted">{{ t('contact.cooldown', { time: cooldownLabel }) }}</span>
       </p>
     </div>
@@ -153,7 +153,7 @@ onBeforeUnmount(() => clearInterval(timer))
   min-height: 3rem;
   border-radius: 0.75rem;
   border: 1px solid oklch(var(--c-line));
-  background: oklch(var(--c-bg));
+  background: oklch(var(--c-surface));
   padding: 0.75rem 1rem;
   color: oklch(var(--c-text));
   transition: border-color var(--dur-fast) var(--ease-out);
@@ -169,7 +169,7 @@ onBeforeUnmount(() => clearInterval(timer))
 
 .field:focus-visible {
   outline: none;
-  border-color: oklch(var(--c-ember));
-  box-shadow: 0 0 0 3px oklch(var(--c-ember) / 0.25);
+  border-color: oklch(var(--c-brand));
+  box-shadow: 0 0 0 3px oklch(var(--c-brand) / 0.25);
 }
 </style>

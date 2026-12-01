@@ -6,6 +6,7 @@ import { caseStudies } from './caseStudies'
 import { capabilities } from './capabilities'
 import { services, process } from './services'
 import { about, story, experience, education, faq } from './about'
+import { trust, clients } from './trust'
 
 export const en: ContentBundle = {
   about,
@@ -19,5 +20,7 @@ export const en: ContentBundle = {
   story,
   experience,
   education,
-  faq
+  faq,
+  trust,
+  clients
 }

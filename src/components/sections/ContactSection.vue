@@ -7,8 +7,7 @@ import { LINKS } from '@/content/links'
 import { useProfile } from '@/composables/useProfile'
 import { copyText } from '@/composables/useSite'
 import ContactForm from './ContactForm.vue'
-
-defineProps<{ index: string }>()
+import MediaImage from '@/components/ui/MediaImage.vue'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -21,7 +20,7 @@ const links = computed(() => [
   { label: 'LinkedIn', href: LINKS.linkedin },
   { label: 'GitHub', href: LINKS.github },
   { label: 'WhatsApp', href: LINKS.whatsapp },
-  { label: 'CV (PDF)', href: locale.value === 'fr' ? LINKS.cv.fr : LINKS.cv.en }
+  { label: t('contact.cvPdf'), href: locale.value === 'fr' ? LINKS.cv.fr : LINKS.cv.en }
 ])
 
 async function copyEmail(): Promise<void> {
@@ -31,39 +30,54 @@ async function copyEmail(): Promise<void> {
 </script>
 
 <template>
-  <section id="contact" class="contact relative mt-section overflow-hidden bg-ember py-section text-on-ember" aria-labelledby="contact-title">
-    <div class="container-x relative grid gap-14 lg:grid-cols-12">
-      <div class="lg:col-span-6">
-        <p class="font-mono text-xs uppercase tracking-[0.08em] opacity-80">{{ index }} · {{ t('section.contact') }}</p>
-        <h2 id="contact-title" class="mt-5 font-display text-step-3 leading-[1.02]" v-reveal>{{ copy.contactTitle }}</h2>
-        <p class="mt-6 max-w-[46ch] text-step-1 leading-snug opacity-90" v-reveal="80">{{ copy.contactIntro }}</p>
+  <section id="contact" class="pt-section" aria-labelledby="contact-title">
+    <div class="container-x">
+      <div class="on-brand-surface overflow-hidden rounded-[1.75rem] bg-brand text-on-brand">
+        <div class="grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+          <div class="lg:col-span-5">
+            <div class="flex items-center gap-3">
+              <MediaImage image-key="portrait-cobalt" alt="" sizes="56px" img-class="h-14 w-14 rounded-full object-cover object-top ring-2 ring-on-brand/30" />
+              <div>
+                <p class="font-bold leading-tight">{{ content.about.name }}</p>
+                <p class="text-[0.875rem] text-on-brand/80">{{ t('contact.reply') }}</p>
+              </div>
+            </div>
+            <h2 id="contact-title" class="display mt-8 text-step-3" v-reveal>{{ copy.contactTitle }}</h2>
+            <p class="mt-5 max-w-[46ch] text-step-1 leading-snug text-on-brand/85" v-reveal="80">{{ copy.contactIntro }}</p>
 
-        <div class="mt-12" v-reveal="140">
-          <p class="font-mono text-xs uppercase tracking-[0.08em] opacity-80">{{ t('contact.email') }}</p>
-          <div class="mt-2 flex flex-wrap items-center gap-3">
-            <a :href="`mailto:${LINKS.email}`" class="break-all font-display text-[clamp(1.6rem,1rem+2.6vw,2.75rem)] leading-tight underline decoration-1 underline-offset-[0.18em]">{{ LINKS.email }}</a>
-            <button
-              type="button"
-              class="min-h-10 rounded-full border border-current px-4 font-mono text-xs uppercase tracking-[0.06em] transition-colors hover:bg-on-ember hover:text-ember"
-              @click="copyEmail"
-            >
-              <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
-            </button>
+            <div class="mt-10" v-reveal="140">
+              <p class="text-[0.875rem] font-semibold text-on-brand/75">{{ t('contact.email') }}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-3">
+                <a :href="`mailto:${LINKS.email}`" class="heading break-all text-[clamp(1.35rem,1rem+1.6vw,2rem)] underline decoration-on-brand/40 decoration-2 underline-offset-[0.2em] hover:decoration-lemon">{{ LINKS.email }}</a>
+                <button
+                  type="button"
+                  class="min-h-10 rounded-full bg-on-brand/15 px-4 text-[0.875rem] font-semibold transition-colors hover:bg-lemon hover:text-on-lemon"
+                  @click="copyEmail"
+                >
+                  <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
+                </button>
+              </div>
+            </div>
+
+            <ul class="mt-10 flex flex-wrap gap-2">
+              <li v-for="l in links" :key="l.label">
+                <a
+                  :href="l.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-on-brand/30 px-4 text-[0.9375rem] font-medium transition-colors hover:border-lemon hover:bg-lemon hover:text-on-lemon"
+                  >{{ l.label }} <span aria-hidden="true">↗</span><span class="sr-only">({{ t('a11y.external') }})</span></a
+                >
+              </li>
+            </ul>
           </div>
-          <p class="mt-3 flex items-center gap-2 font-mono text-xs opacity-80"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>{{ t('contact.reply') }}</p>
-        </div>
 
-        <ul class="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[1.05rem]">
-          <li v-for="l in links" :key="l.label">
-            <a :href="l.href" target="_blank" rel="noopener noreferrer" class="underline decoration-1 underline-offset-4 opacity-90 transition-opacity hover:opacity-100">{{ l.label }} ↗</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="lg:col-span-6">
-        <div class="rounded-3xl bg-bg p-6 text-ink shadow-[0_30px_80px_-30px_oklch(0.2_0.05_40/0.6)] sm:p-9">
-          <p class="label mb-6">{{ t('contact.or') }}</p>
-          <ContactForm :profile="id" />
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-surface p-5 text-ink shadow-lift sm:p-8">
+              <p class="heading mb-6 text-step-1">{{ t('contact.or') }}</p>
+              <ContactForm :profile="id" />
+            </div>
+          </div>
         </div>
       </div>
     </div>

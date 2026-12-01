@@ -11,6 +11,13 @@ export const about: About = {
     'In 2026 that meant leading engineering at Mitus AI, tech-leading a medical wearable platform, and running 140 automations for a health-tech company, while finishing a software engineering degree with a thesis measured in production.'
   ],
   portraitAlt: 'Portrait of Alaa Otay',
+  intro: 'You work with me directly, from the first call to the handover. No account managers, no hand-offs to juniors.',
+  facts: [
+    { value: 'CTO', label: 'at Mitus AI since 2026' },
+    { value: '7', label: 'countries I have shipped work for' },
+    { value: '3', label: 'working languages: Arabic, French, English' },
+    { value: '2026', label: 'software engineering degree, ISIMM' }
+  ],
   languages: [
     { name: 'Arabic', level: 'Native' },
     { name: 'English', level: 'Fluent' },

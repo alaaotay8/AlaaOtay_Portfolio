@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,7 +9,7 @@
       content="Full-stack and AI engineer who takes products from architecture to production: frontend, backend, AI agents, computer vision, n8n automation, security and DevOps. CTO at Mitus AI."
     />
     <meta name="author" content="Alaa Otay" />
-    <meta name="theme-color" content="#100f0d" />
+    <meta name="theme-color" content="#f4f5f8" />
     <link rel="canonical" href="https://alaaotay.netlify.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -27,13 +27,13 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <script>
-      // Set theme before first paint: stored choice, else system preference.
+      // Set theme before first paint: stored choice, else light (daytime reading is the common case).
       ;(function () {
         var t = null
         try { t = localStorage.getItem('ao.theme') } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        if (t !== 'dark') t = 'light'
         document.documentElement.dataset.theme = t
-        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3eee4')
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#121726')
       })()
     </script>
 

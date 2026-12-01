@@ -11,6 +11,13 @@ export const about: About = {
     'En 2026, cela voulait dire diriger l’ingénierie chez Mitus AI, être tech lead d’une plateforme médicale connectée et faire tourner 140 automatisations pour une entreprise de health-tech, tout en terminant un diplôme d’ingénieur en génie logiciel avec un projet de fin d’études mesuré en production.'
   ],
   portraitAlt: 'Portrait d’Alaa Otay',
+  intro: 'Vous travaillez directement avec moi, du premier appel à la livraison. Pas de chef de projet intermédiaire, pas de sous-traitance à des juniors.',
+  facts: [
+    { value: 'CTO', label: 'chez Mitus AI depuis 2026' },
+    { value: '7', label: 'pays pour lesquels j’ai livré' },
+    { value: '3', label: 'langues de travail : arabe, français, anglais' },
+    { value: '2026', label: 'diplôme d’ingénieur en génie logiciel, ISIMM' }
+  ],
   languages: [
     { name: 'Arabe', level: 'Langue maternelle' },
     { name: 'Anglais', level: 'Courant' },

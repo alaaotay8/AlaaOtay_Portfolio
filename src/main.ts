@@ -1,6 +1,5 @@
-import '@fontsource/gloock/400.css'
-import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
+import '@fontsource-variable/archivo/standard.css'
+import '@fontsource-variable/martian-mono/standard.css'
 import './styles/tokens.css'
 import './styles/base.css'
 

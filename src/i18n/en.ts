@@ -12,7 +12,9 @@ const en = {
     experience: 'Experience',
     contact: 'Contact',
     cv: 'CV',
-    home: 'Home'
+    home: 'Home',
+    about: 'About',
+    tagline: 'Full-stack & AI engineer'
   },
   status: {
     open: 'Open to work',
@@ -32,10 +34,29 @@ const en = {
     story: 'Production',
     experience: 'Experience',
     faq: 'Questions',
+    about: 'About',
+    trust: 'Trust',
     contact: 'Contact'
+  },
+  hero: {
+    board: 'Running in production',
+    clients: 'Who I have built for',
+    show: 'Show'
+  },
+  demo: {
+    live: 'Product demo',
+    play: 'Play demo',
+    pause: 'Pause demo'
+  },
+  compare: {
+    before: 'Before',
+    after: 'After'
   },
   work: {
     readCase: 'Read the case study',
+    problem: 'Problem',
+    result: 'Result',
+    built: 'Built with',
     more: 'More work',
     moreIntro: 'Smaller builds, earlier work and prototypes.',
     role: 'Role',
@@ -46,7 +67,9 @@ const en = {
     title: 'Architecture to production, one owner',
     intro:
       'Most projects stall at the hand-offs between designer, frontend, backend, data, AI and ops. I cover every stage myself, and each one links to proof.',
-    proof: 'Proof'
+    proof: 'Proof',
+    usual: 'The usual way: six specialists, five hand-offs',
+    mine: 'With me: one owner, start to finish'
   },
   services: {
     includes: 'Includes',
@@ -54,7 +77,9 @@ const en = {
     price: 'Price',
     priceFallback: 'Fixed quote after a free scoping call',
     proof: 'Proof',
-    cta: 'Start with a scoping call'
+    cta: 'Start with a free call',
+    also: 'Also available',
+    note: 'Not sure which fits? Describe the problem and I will suggest a scope and a fixed price.'
   },
   process: {
     title: 'How a project runs',
@@ -80,7 +105,8 @@ const en = {
     email: 'Email',
     copy: 'Copy',
     copied: 'Copied',
-    or: 'or write here',
+    cvPdf: 'CV (PDF)',
+    or: 'Send a message',
     reply: 'Reply within one working day',
     name: 'Name',
     namePh: 'Your name',

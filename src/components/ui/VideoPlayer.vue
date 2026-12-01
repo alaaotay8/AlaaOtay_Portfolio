@@ -14,7 +14,7 @@ const poster = computed(() => image(props.poster))
 
 <template>
   <figure>
-    <div class="relative overflow-hidden rounded-xl border rule bg-console" :style="{ aspectRatio: `${poster.width} / ${poster.height}` }">
+    <div class="relative overflow-hidden rounded-xl2 border border-line bg-night" :style="{ aspectRatio: `${poster.width} / ${poster.height}` }">
       <video
         v-if="playing && !failed"
         :src="src"
@@ -35,13 +35,13 @@ const poster = computed(() => image(props.poster))
       >
         <img :src="poster.src" :width="poster.width" :height="poster.height" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
         <span
-          class="relative flex items-center gap-3 rounded-full bg-ember py-3 pl-4 pr-5 font-medium text-on-ember shadow-[0_12px_40px_-12px_oklch(var(--c-ember)/0.8)] transition-transform duration-200 ease-out group-hover:scale-[1.04]"
+          class="relative flex items-center gap-3 rounded-full bg-brand py-3 pl-4 pr-5 font-semibold text-on-brand shadow-lift transition-transform duration-200 ease-out group-hover:scale-[1.04]"
         >
           <svg viewBox="0 0 16 16" class="h-4 w-4" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
           {{ t('caseStudy.play') }}
         </span>
       </button>
-      <p v-if="failed" class="absolute inset-x-0 bottom-0 bg-console/90 p-3 text-sm text-console-ink">
+      <p v-if="failed" class="absolute inset-x-0 bottom-0 bg-night/90 p-3 text-sm text-night-ink">
         {{ t('caseStudy.videoError') }} <a :href="src" class="link-underline">MP4</a>
       </p>
     </div>

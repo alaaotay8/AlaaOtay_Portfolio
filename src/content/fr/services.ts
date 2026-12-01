@@ -8,7 +8,8 @@ export const services: Service[] = [
     outcome: 'Un processus pénible cartographié et automatisé dans n8n, avec branches d’erreur, alertes et journal d’audit.',
     includes: ['Cartographie du processus et estimation du temps gagné', 'Workflows n8n avec gestion des erreurs', 'Alertes sur Slack, Discord ou par e-mail', 'Documentation et démonstration vidéo enregistrée'],
     timeline: '1–2 semaines',
-    price: '',
+    price: 'À partir de 1 200 €',
+    image: 'n8n-chatbot',
     proof: '14 h de temps ops gagné par semaine lors d’un essai en production'
   },
   {
@@ -18,7 +19,8 @@ export const services: Service[] = [
     outcome: 'Un assistant RAG ou un agent branché sur vos documents et vos outils, sur le web, WhatsApp ou à la voix, avec une file de revue humaine et un registre des coûts.',
     includes: ['Ingestion depuis Drive, Notion ou des PDF', 'Un jeu d’évaluation et un score de qualité', 'Garde-fous et escalade vers un humain', 'Tableau de bord d’usage et de coûts'],
     timeline: '2–3 semaines',
-    price: '',
+    price: 'À partir de 2 500 €',
+    image: 'mitus-agent',
     proof: '91 % de qualité des réponses ; 1 042 appels IA pour 0,24 $'
   },
   {
@@ -28,7 +30,8 @@ export const services: Service[] = [
     outcome: 'Une application web cadrée, développée et déployée : authentification, base de données, administration, fonctions temps réel, tests et CI.',
     includes: ['Architecture et modèle de données', 'Frontend Vue ou React', 'FastAPI ou Node sur Postgres', 'Déploiement, supervision et passation'],
     timeline: '4–6 semaines',
-    price: '',
+    price: 'À partir de 6 000 €',
+    image: 'cu-demo',
     proof: 'Conductores Unidos : 36 PR, 241 tests, démo en ligne'
   },
   {
@@ -38,7 +41,8 @@ export const services: Service[] = [
     outcome: 'Un audit, la correction des problèmes critiques, puis tests, supervision et runbooks pour que la correction tienne.',
     includes: ['Audit du code et de l’infra, priorisé', 'Correction des problèmes critiques et majeurs', 'Tests et alertes sur les chemins d’échec', 'Runbook pour votre équipe'],
     timeline: '1–3 semaines',
-    price: '',
+    price: 'À partir de 1 500 €',
+    image: 'esteps-dashboard',
     proof: 'Une panne silencieuse de 5 mois résolue, avec 0 perte de données'
   },
   {
@@ -48,11 +52,13 @@ export const services: Service[] = [
     outcome: 'Sourcing, scoring et enrichissement des leads, séquences multicanales branchées sur votre CRM, avec des garde-fous sur le consentement et la délivrabilité.',
     includes: ['ICP et grille de scoring', 'Enrichissement et constitution de listes', 'Séquences avec classification des réponses', 'Synchro CRM et tableau de bord du funnel'],
     timeline: '2–4 semaines',
-    price: '',
+    price: 'À partir de 2 000 €',
+    image: 'n8n-outreach',
     proof: '128 e-mails à froid, 0 rebond ; un appel avec UCLA obtenu en 4 jours'
   },
   {
     id: 'fractional',
+    image: 'mitus-rehab-board',
     name: 'CTO à temps partagé',
     forWho: 'Jeunes équipes qui ont besoin d’un leadership technique à temps partiel',
     outcome: 'Architecture, processus de mise en production, sécurité et recrutement pour un jeune produit, quelques jours par semaine.',
@@ -63,6 +69,7 @@ export const services: Service[] = [
   },
   {
     id: 'founding',
+    image: 'mitus-report',
     name: 'Ingénieur fondateur',
     forWho: 'Équipes de l’amorçage à la série A',
     outcome: 'Temps plein, à distance ou avec relocalisation. Je prends en charge un périmètre produit de bout en bout, de l’appel client à l’astreinte.',
@@ -73,6 +80,7 @@ export const services: Service[] = [
   },
   {
     id: 'roles',
+    image: 'ops-systems',
     name: 'Postes visés',
     forWho: 'Éditeurs de logiciels et équipes IA en entreprise',
     outcome: 'Ingénieur full-stack, ingénieur IA ou ML, ingénieur plateforme ou automatisation, forward-deployed engineer.',
@@ -86,24 +94,28 @@ export const services: Service[] = [
 export const process: ProcessStep[] = [
   {
     index: '01',
+    when: 'Jours 1–2',
     title: 'Cadrage',
     body: 'Un appel gratuit de 30 minutes, puis un périmètre écrit : le problème, l’indicateur de réussite, ce qui est inclus ou exclu, le délai et un prix fixe.',
     artifact: 'Document de cadrage'
   },
   {
     index: '02',
+    when: 'Chaque semaine',
     title: 'Développement',
     body: 'Des cycles courts avec une démo chaque semaine sur un lien de préproduction. Vous voyez un logiciel qui fonctionne, pas des points d’avancement.',
     artifact: 'Démo hebdo + changelog'
   },
   {
     index: '03',
+    when: 'Dernière semaine',
     title: 'Fiabilisation',
     body: 'Tests sur les chemins d’échec, revue de sécurité, supervision et alertes avant que quoi que ce soit n’atteigne de vrais utilisateurs.',
     artifact: 'Rapport de tests + checklist sécurité'
   },
   {
     index: '04',
+    when: 'Jour du lancement',
     title: 'Passation',
     body: 'Chaque compte, dépôt, workflow et prompt vous appartient. Documentation, runbooks et démonstration vidéo inclus.',
     artifact: 'Runbook + vidéo de démonstration'

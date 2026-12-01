@@ -12,10 +12,10 @@ const socials = [
 </script>
 
 <template>
-  <footer class="site-chrome border-t rule">
+  <footer class="site-chrome mt-section border-t border-line">
     <div class="container-x flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
       <p class="max-w-[52ch]">{{ t('footer.built') }}</p>
-      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.875rem]">
         <li v-for="s in socials" :key="s.label">
           <a :href="s.href" target="_blank" rel="noopener noreferrer" class="link-underline hover:text-ink">{{ s.label }}</a>
         </li>

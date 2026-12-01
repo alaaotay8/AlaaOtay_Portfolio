@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .bg { fill: #14120f; } .fg { fill: #ece6da; } .ac { fill: #f2623a; }
-    @media (prefers-color-scheme: light) { .bg { fill: #f3eee4; } .fg { fill: #1d1a15; } .ac { fill: #c8421b; } }
+    .bg { fill: #2a3fd6; } .fg { fill: #f7f8fc; } .ac { fill: #efe94a; }
   </style>
-  <rect class="bg" width="64" height="64" rx="14"/>
+  <rect class="bg" width="64" height="64" rx="16"/>
   <path class="fg" d="M14 47 25.5 15h5L42 47h-6l-2.6-7.6H22.6L20 47zm10.4-12.8h7.2L28 23.4z"/>
   <circle class="ac" cx="48" cy="44" r="5"/>
 </svg>

@@ -11,9 +11,17 @@ export type SectionId =
   | 'story'
   | 'experience'
   | 'faq'
+  | 'about'
+  | 'trust'
   | 'contact'
 
 export type Tone = 'signal' | 'ember' | 'plain'
+
+/** Before/after values on the same unit, drawn as two bars. */
+export interface MetricCompare {
+  before: number
+  after: number
+}
 
 export interface Metric {
   value: string
@@ -21,6 +29,7 @@ export interface Metric {
   /** Baseline or source, e.g. "61.6 min → 32 s". */
   note?: string
   tone?: Tone
+  compare?: MetricCompare
 }
 
 export interface Cta {
@@ -42,6 +51,8 @@ export interface ProfileCopy {
   accent: string
   lede: string
   ctas: Cta[]
+  /** Short line under the CTAs: price, timing, reply time. */
+  note: string
   workTitle: string
   workIntro: string
   servicesTitle: string
@@ -64,6 +75,8 @@ export interface ProfileConfig {
   services: string[]
   /** FAQ ids shown. */
   faq: string[]
+  /** Trust promise ids shown in the trust section, most important first. */
+  trust: string[]
 }
 
 export interface MediaImage {
@@ -98,9 +111,24 @@ export interface LinkRef {
   href: string
 }
 
+export type ProjectVisual = 'browser' | 'phone' | 'terminal'
+
+export interface TerminalLine {
+  kind: 'cmd' | 'ok' | 'out'
+  text: string
+}
+
 export interface Project {
   slug: string
   title: string
+  /** Plain-language result a non-technical client understands. */
+  outcome: string
+  /** The problem before the work, in one sentence. */
+  challenge?: string
+  /** Lines for a terminal-framed visual. */
+  terminal?: TerminalLine[]
+  /** Silent looping product demo shown in the frame instead of the cover. */
+  demo?: { src: string; poster: string; fit?: 'cover' | 'contain' }
   /** Who it was for, public-safe. */
   client: string
   role: string
@@ -110,6 +138,10 @@ export interface Project {
   stack: string[]
   metric?: Metric
   cover?: MediaImage
+  /** How the cover is framed; defaults to a browser window. */
+  visual?: ProjectVisual
+  /** Label shown in the frame's address bar. */
+  frameLabel?: string
   caseStudy: boolean
   links?: LinkRef[]
 }
@@ -178,10 +210,13 @@ export interface Service {
   /** Empty → "fixed quote after a free scoping call". */
   price: string
   proof: string
+  /** Optional thumbnail image key. */
+  image?: string
 }
 
 export interface ProcessStep {
   index: string
+  when: string
   title: string
   body: string
   artifact: string
@@ -233,6 +268,11 @@ export interface Language {
   level: string
 }
 
+export interface Fact {
+  value: string
+  label: string
+}
+
 export interface About {
   name: string
   role: string
@@ -241,8 +281,40 @@ export interface About {
   availability: string
   bio: string[]
   portraitAlt: string
+  intro: string
+  facts: Fact[]
   languages: Language[]
   certifications: Certification[]
+}
+
+/** A promise on how I work, backed by something checkable. */
+export interface TrustItem {
+  id: string
+  /** StageIcon name. */
+  icon: string
+  title: string
+  body: string
+}
+
+export interface VerifyLink {
+  label: string
+  /** Short host or path shown in mono. */
+  meta: string
+  href: string
+}
+
+export interface TrustContent {
+  title: string
+  intro: string
+  items: TrustItem[]
+  verifyTitle: string
+  verify: VerifyLink[]
+  verifyNote: string
+}
+
+export interface Client {
+  name: string
+  place: string
 }
 
 export interface ContentBundle {
@@ -258,4 +330,6 @@ export interface ContentBundle {
   experience: Job[]
   education: Education[]
   faq: Faq[]
+  trust: TrustContent
+  clients: Client[]
 }

@@ -1,23 +1,32 @@
 <script setup lang="ts">
-defineProps<{
-  index: string
-  label: string
-  title: string
-  intro?: string
-  id?: string
-}>()
+withDefaults(
+  defineProps<{
+    eyebrow: string
+    title: string
+    intro?: string
+    id?: string
+    /** 'split' puts the intro beside the title on wide screens. */
+    layout?: 'stack' | 'split'
+    /** Smaller title for headers that sit in a narrow column. */
+    compact?: boolean
+  }>(),
+  { intro: '', id: undefined, layout: 'stack', compact: false }
+)
 </script>
 
 <template>
-  <header class="grid gap-x-10 gap-y-5 md:grid-cols-12 md:items-start">
-    <p class="label flex items-center gap-3 md:col-span-3 md:pt-[1.1rem]" v-reveal>
-      <span class="text-ember">{{ index }}</span>
-      <span aria-hidden="true" class="h-px w-6 bg-line"></span>
-      <span>{{ label }}</span>
-    </p>
-    <div class="md:col-span-9">
-      <h2 :id="id" class="font-display text-step-3 text-ink" v-reveal="60">{{ title }}</h2>
-      <p v-if="intro" class="mt-5 max-w-[58ch] text-step-1 text-muted leading-snug" v-reveal="120">{{ intro }}</p>
+  <header :class="layout === 'split' ? 'grid gap-6 lg:grid-cols-12 lg:items-end' : 'max-w-3xl'">
+    <div :class="layout === 'split' ? 'lg:col-span-7' : ''">
+      <p class="eyebrow" v-reveal>{{ eyebrow }}</p>
+      <h2 :id="id" class="display mt-3 text-ink" :class="compact ? 'text-step-2 lg:text-[2.5rem]' : 'text-step-3'" v-reveal="60">{{ title }}</h2>
     </div>
+    <p
+      v-if="intro"
+      class="max-w-[56ch] leading-snug text-muted"
+      :class="[compact ? 'text-step-0' : 'text-step-1', layout === 'split' ? 'lg:col-span-5 lg:pb-2' : 'mt-5']"
+      v-reveal="120"
+    >
+      {{ intro }}
+    </p>
   </header>
 </template>
