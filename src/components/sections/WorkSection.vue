@@ -4,6 +4,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '@/content'
 import { PROFILES } from '@/content/profiles'
+import { orderMoreWork } from '@/content/moreWork'
 import { useProfile } from '@/composables/useProfile'
 import type { Project } from '@/content/types'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
@@ -31,7 +32,7 @@ const rest = computed(() => {
     return { p, wide, aspect: wide ? frameAspect(p) : frameAspect(list[g], list[g + 1]) }
   })
 })
-const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.value].ranking.includes(p.slug)))
+const more = computed(() => orderMoreWork(content.value.projects, PROFILES[id.value].ranking))
 /** More work stays open but short: two rows of three (three items on a phone) until the visitor asks for the rest. */
 const MORE_VISIBLE = 6
 const MORE_VISIBLE_PHONE = 3
