@@ -34,7 +34,7 @@ function projectsOf(job: Job): Project[] {
     </div>
 
     <ol class="mt-12 border-t border-line">
-      <li v-for="(job, i) in content.experience" :key="job.company + job.start" v-reveal="Math.min(i, 3) * 50" class="grid gap-x-10 gap-y-5 border-b border-line py-10 lg:grid-cols-12">
+      <li v-for="(job, i) in content.experience" :key="job.company + job.start" v-reveal="Math.min(i, 3) * 50" class="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 border-b border-line py-10 lg:grid-cols-12">
         <!-- When and where -->
         <div class="lg:col-span-3">
           <p class="data flex items-center gap-2 text-brand">

@@ -42,7 +42,7 @@ export const services: Service[] = [
     includes: ['Audit du code et de l’infra, priorisé', 'Correction des problèmes critiques et majeurs', 'Tests et alertes sur les chemins d’échec', 'Runbook pour votre équipe'],
     timeline: '1–3 semaines',
     price: '',
-    image: 'esteps-dashboard',
+    image: 'esteps-overview',
     proof: 'Une panne silencieuse de 5 mois résolue, avec 0 perte de données'
   },
   {
@@ -80,7 +80,7 @@ export const services: Service[] = [
   },
   {
     id: 'roles',
-    image: 'ops-systems',
+    image: 'esteps-redesign-overview',
     name: 'Postes visés',
     forWho: 'Éditeurs de logiciels et équipes IA en entreprise',
     outcome: 'Ingénieur full-stack, ingénieur IA ou ML, ingénieur plateforme ou automatisation, forward-deployed engineer.',

@@ -42,7 +42,7 @@ export const services: Service[] = [
     includes: ['Code and infra audit, ranked', 'Fixes for critical and high issues', 'Tests and alerts on failure paths', 'Runbook for your team'],
     timeline: '1–3 weeks',
     price: '',
-    image: 'esteps-dashboard',
+    image: 'esteps-overview',
     proof: 'A 5-month silent outage recovered with 0 data lost'
   },
   {
@@ -80,7 +80,7 @@ export const services: Service[] = [
   },
   {
     id: 'roles',
-    image: 'ops-systems',
+    image: 'esteps-redesign-overview',
     name: 'Roles I am targeting',
     forWho: 'Product companies and enterprise AI teams',
     outcome: 'Full-stack engineer, AI or ML engineer, platform or automation engineer, forward-deployed engineer.',

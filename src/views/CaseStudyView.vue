@@ -16,6 +16,7 @@ import ButtonLink from '@/components/ui/ButtonLink.vue'
 import DemoReel from '@/components/ui/DemoReel.vue'
 import { PROJECT_VIDEOS } from '@/content/videos'
 import { hasImage, image } from '@/content/media'
+import { frameAspect } from '@/lib/frameAspect'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -37,20 +38,30 @@ const nextProject = computed(() => {
 
 const reel = computed(() => PROJECT_VIDEOS[slug.value] ?? [])
 
+/** Images at or above this ratio (diagrams, wide panels) run full width so their text stays readable. */
+const WIDE_RATIO = 2
+
 /**
- * Gallery layout per media index: the first image runs full width, tall (phone) shots are
- * height-capped, and a lone last tile in the two-column grid also runs full width.
+ * Gallery layout per media index. Images keep their natural shape: the first image and wide
+ * panels run full width, phone shots are height-capped, and a lone half-width tile goes full width.
  */
 const gallery = computed(() => {
   const media = study.value?.media ?? []
   const images = media.map((m, i) => ({ m, i })).filter(({ m }) => m.kind === 'image')
   const layout: Record<number, { wide: boolean; tall: boolean }> = {}
+  let halves: number[] = []
   images.forEach(({ m, i }, n) => {
     const size = m.kind === 'image' && hasImage(m.key) ? image(m.key) : null
-    const pairedCount = images.length - 1
-    const isLoneLast = n === images.length - 1 && n > 0 && pairedCount % 2 === 1
-    layout[i] = { wide: n === 0 || isLoneLast, tall: !!size && size.height > size.width }
+    const ratio = size ? size.width / size.height : 1.6
+    const wide = n === 0 || ratio >= WIDE_RATIO
+    layout[i] = { wide, tall: !!size && size.height > size.width }
+    if (wide) {
+      // A half tile left alone before a full-width one would leave a gap: widen it.
+      if (halves.length % 2 === 1) layout[halves[halves.length - 1]].wide = true
+      halves = []
+    } else halves.push(i)
   })
+  if (halves.length % 2 === 1) layout[halves[halves.length - 1]].wide = true
   return layout
 })
 const ctas = useProfileCtas(profileId)
@@ -78,7 +89,7 @@ watchEffect(() => {
           <p class="mt-6 max-w-[52ch] text-step-1 leading-snug text-muted">{{ project.outcome }}</p>
         </div>
         <div class="lg:col-span-6">
-          <ProjectVisual :project="project" sizes="(min-width: 1024px) 600px, 100vw" />
+          <ProjectVisual :project="project" :aspect="frameAspect(project)" sizes="(min-width: 1024px) 720px, 100vw" />
         </div>
       </div>
       <dl class="mt-12 grid gap-6 rounded-xl2 border border-line bg-surface p-6 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
@@ -189,7 +200,7 @@ watchEffect(() => {
     <!-- Media -->
     <section class="container-x mt-24">
       <h2 class="heading mb-6 text-step-2 text-ink">{{ t('caseStudy.media') }}</h2>
-      <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <div class="grid items-start gap-x-8 gap-y-14 md:grid-cols-2">
         <template v-for="(m, i) in study.media" :key="i">
           <div v-if="m.kind === 'video'" class="md:col-span-2">
             <VideoPlayer :src="m.src" :poster="m.poster" :caption="m.caption" />
@@ -203,7 +214,7 @@ watchEffect(() => {
                 :img-class="
                   gallery[i]?.tall
                     ? 'mx-auto max-h-[560px] w-auto rounded-[calc(var(--radius)-0.375rem)]'
-                    : 'aspect-[16/10] w-full rounded-[calc(var(--radius)-0.375rem)] object-cover object-top'
+                    : 'w-full rounded-[calc(var(--radius)-0.375rem)]'
                 "
               />
             </div>

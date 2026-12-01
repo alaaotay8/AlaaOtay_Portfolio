@@ -10,7 +10,7 @@ import SectionHeader from '@/components/ui/SectionHeader.vue'
 import ProjectVisual from './ProjectVisual.vue'
 import DemoReel from '@/components/ui/DemoReel.vue'
 import { FEATURED_VIDEOS } from '@/content/videos'
-import { image } from '@/content/media'
+import { frameAspect } from '@/lib/frameAspect'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -22,25 +22,7 @@ const ranked = computed<Project[]>(() =>
   PROFILES[id.value].ranking.flatMap((slug) => content.value.projects.filter((p) => p.slug === slug))
 )
 const feature = computed(() => ranked.value[0])
-/** Frames follow the screenshot's own shape, kept between these ratios so text stays legible. */
-const MIN_RATIO = 1.6
-const MAX_RATIO = 2.2
-
-function ratioOf(p: Project): number {
-  if (p.demo) return 16 / 9
-  if ((p.visual ?? 'browser') === 'browser' && p.cover) {
-    const { width, height } = image(p.cover.key)
-    return width / height
-  }
-  return MIN_RATIO
-}
-
-function aspectFor(...ps: (Project | undefined)[]): string {
-  const r = Math.max(...ps.filter((x): x is Project => !!x).map(ratioOf))
-  return `${Math.min(MAX_RATIO, Math.max(MIN_RATIO, r)).toFixed(3)} / 1`
-}
-
-const featureAspect = computed(() => aspectFor(feature.value))
+const featureAspect = computed(() => frameAspect(feature.value))
 
 /** Remaining ranked projects: pairs, with every third one wide. A pair shares one frame shape. */
 const rest = computed(() => {
@@ -48,7 +30,7 @@ const rest = computed(() => {
   return list.map((p, i) => {
     const wide = i % 3 === 2
     const g = Math.floor(i / 3) * 3
-    return { p, wide, aspect: wide ? aspectFor(p) : aspectFor(list[g], list[g + 1]) }
+    return { p, wide, aspect: wide ? frameAspect(p) : frameAspect(list[g], list[g + 1]) }
   })
 })
 const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.value].ranking.includes(p.slug)))

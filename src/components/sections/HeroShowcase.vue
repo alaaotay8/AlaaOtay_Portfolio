@@ -82,7 +82,7 @@ watch(
         :alt="content.about.portraitAlt"
         eager
         sizes="(min-width: 1024px) 600px, 100vw"
-        img-class="aspect-[4/3] w-full object-cover object-[50%_16%] lg:aspect-[16/11]"
+        img-class="aspect-[4/3] w-full object-cover object-[50%_18%] lg:aspect-[2/1]"
       />
       <figcaption class="shadow-soft absolute left-4 top-4 rounded-xl bg-surface/95 px-3.5 py-2">
         <span class="block text-[0.9375rem] font-bold leading-tight text-ink">{{
@@ -96,7 +96,7 @@ watch(
 
     <!-- Product window and board sit under the portrait, never over the face -->
     <div
-      class="relative z-10 -mt-14 grid items-end gap-3 px-3 sm:-mt-24 sm:grid-cols-[1.45fr_1fr] sm:gap-4 sm:px-5"
+      class="relative z-10 mt-3 grid items-stretch gap-3 sm:mt-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-4"
     >
       <RouterLink
         v-if="current"
@@ -137,7 +137,7 @@ watch(
             aria-hidden="true"
           ></span>
         </div>
-        <div class="relative aspect-[2/1] bg-night">
+        <div class="relative aspect-[16/10] bg-night">
           <template v-for="(p, i) in projects" :key="p.slug">
             <MediaImage
               v-if="p.cover"
@@ -145,7 +145,7 @@ watch(
               :alt="i === active ? p.cover.alt : ''"
               :eager="i === 0"
               sizes="(min-width: 1024px) 420px, 80vw"
-              img-class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-out"
+              img-class="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 ease-out"
               :class="i === active ? 'opacity-100' : 'opacity-0'"
             />
           </template>
@@ -154,11 +154,11 @@ watch(
 
       <!-- Production board -->
       <div
-        class="board on-night-surface shadow-lift relative rounded-2xl bg-night p-4 text-night-ink"
+        class="board on-night-surface shadow-lift relative flex flex-col justify-between rounded-2xl bg-night p-4 text-night-ink"
       >
         <div class="mb-3 flex items-center justify-between gap-2">
           <p
-            class="data flex items-center gap-2 whitespace-nowrap uppercase tracking-[0.04em] text-night-ink/70"
+            class="data flex min-w-0 items-center gap-2 truncate uppercase tracking-[0.04em] text-night-ink/70"
           >
             <span class="status-dot" aria-hidden="true"></span>{{ t('hero.board') }}
           </p>
@@ -191,7 +191,7 @@ watch(
             </svg>
           </button>
         </div>
-        <ul class="grid gap-1">
+        <ul class="grid grid-cols-[minmax(0,1fr)] gap-1">
           <li v-for="(p, i) in projects" :key="p.slug">
             <button
               type="button"
@@ -202,7 +202,7 @@ watch(
               @click="select(i)"
             >
               <span
-                class="data truncate"
+                class="data min-w-0 truncate"
                 :class="i === active ? 'text-night-ink' : 'text-night-ink/65'"
                 >{{ p.frameLabel ?? p.title }}</span
               >

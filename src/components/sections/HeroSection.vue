@@ -50,12 +50,12 @@ const showcase = computed<Project[]>(() =>
   <section class="relative" aria-labelledby="hero-title">
     <div class="grid-texture pointer-events-none absolute inset-x-0 -top-16 h-[46rem]" aria-hidden="true"></div>
 
-    <div class="container-x relative pt-6 sm:pt-10">
-      <ProfileSwitcher v-if="id !== 'default'" class="mb-8 sm:mb-12" />
+    <div class="container-x relative pt-5 sm:pt-6">
+      <ProfileSwitcher v-if="id !== 'default'" class="mb-6 sm:mb-8" />
 
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         <!-- Copy -->
-        <div class="lg:col-span-6 lg:pt-4">
+        <div class="lg:col-span-6">
           <ul class="flex flex-wrap gap-2">
             <li class="chip text-[0.875rem] font-medium !text-ink"><span class="status-dot" aria-hidden="true"></span>{{ content.about.availability }}</li>
             <li class="chip data hidden sm:inline-flex">
@@ -63,17 +63,17 @@ const showcase = computed<Project[]>(() =>
             </li>
           </ul>
 
-          <h1 id="hero-title" :key="`${id}-${locale}`" class="hero-title display mt-7 text-step-4 text-ink">
+          <h1 id="hero-title" :key="`${id}-${locale}`" class="hero-title display mt-5 text-step-4 text-ink">
             {{ headline.before }}<span v-if="headline.accent" class="mark">{{ headline.accent }}</span>{{ headline.after }}
           </h1>
 
-          <p :key="`lede-${id}-${locale}`" class="hero-lede mt-6 max-w-[48ch] text-step-1 leading-[1.55] text-muted">{{ copy.lede }}</p>
+          <p :key="`lede-${id}-${locale}`" class="hero-lede mt-5 max-w-[52ch] text-step-1 leading-[1.6] text-muted">{{ copy.lede }}</p>
 
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-7 flex flex-wrap gap-3">
             <ButtonLink v-for="c in ctas" :key="c.label" :href="c.href" :kind="c.kind" :download="c.download" size="lg">{{ c.label }}</ButtonLink>
           </div>
 
-          <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] text-muted">
+          <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.875rem] text-muted">
             <li v-for="n in noteItems" :key="n" class="flex items-center gap-2">
               <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ok" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
               {{ n }}

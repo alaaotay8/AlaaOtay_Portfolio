@@ -45,13 +45,17 @@ const ctaHref = computed(() => {
           featured.length >= 3 && i === 2 && 'md:col-span-2 lg:col-span-1'
         ]"
       >
-        <div v-if="s.image && hasImage(s.image)" class="p-2" :class="featured.length === 1 && 'md:order-2'">
+        <div v-if="s.image && hasImage(s.image)" class="p-2" :class="featured.length === 1 && 'md:order-2 md:self-center md:p-4'">
+          <!-- One card: the screenshot at its own shape. Several: one shared 2:1 frame so rows line up. -->
           <MediaImage
             :image-key="s.image"
             alt=""
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-            img-class="aspect-[16/9] w-full rounded-[calc(var(--radius)-0.375rem)] object-cover object-top"
-            :class="featured.length === 1 && 'md:h-full'"
+            :sizes="featured.length === 1 ? '(min-width: 768px) 720px, 100vw' : '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw'"
+            :img-class="
+              featured.length === 1
+                ? 'w-full rounded-[calc(var(--radius)-0.375rem)] shadow-lift'
+                : 'aspect-[2/1] w-full rounded-[calc(var(--radius)-0.375rem)] object-cover object-top'
+            "
           />
         </div>
         <div class="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5">

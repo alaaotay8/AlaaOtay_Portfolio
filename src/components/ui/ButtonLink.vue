@@ -21,7 +21,7 @@ const arrow = computed(() => (props.download ? '↓' : props.href.startsWith('#'
 const classes = computed(() => [
   'group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold',
   'transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98]',
-  props.size === 'lg' ? 'min-h-[3.25rem] px-6 text-[1.0625rem]' : 'min-h-11 px-5 text-[0.9375rem]',
+  props.size === 'lg' ? 'min-h-12 px-[1.375rem] text-[0.9375rem]' : 'min-h-10 px-[1.125rem] text-[0.875rem]',
   props.kind === 'primary' && 'bg-brand text-on-brand shadow-[0_1px_0_oklch(1_0_0/0.25)_inset] hover:bg-brand-deep',
   props.kind === 'ghost' && 'border border-line bg-surface text-ink hover:border-ink/40',
   props.kind === 'light' && 'bg-lemon text-on-lemon hover:bg-surface hover:text-ink'

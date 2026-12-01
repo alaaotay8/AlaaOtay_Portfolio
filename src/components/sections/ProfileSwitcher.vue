@@ -24,7 +24,7 @@ function onChange(e: Event): void {
       <label
         v-for="p in SELECTABLE_PROFILES"
         :key="p"
-        class="relative cursor-pointer rounded-full px-3.5 py-1.5 text-[0.875rem] font-semibold transition-colors duration-200 sm:px-4"
+        class="relative cursor-pointer rounded-full px-3 py-1 text-[0.8125rem] font-semibold transition-colors duration-200 sm:px-4"
         :class="id === p ? 'bg-brand text-on-brand' : 'text-muted hover:text-ink'"
       >
         <input type="radio" name="profile" class="peer sr-only" :value="p" :checked="id === p" @change="onChange" />
