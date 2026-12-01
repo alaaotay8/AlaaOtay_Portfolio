@@ -38,6 +38,7 @@ const en = {
     trust: 'Trust',
     contact: 'Contact'
   },
+  mobileCta: { note: 'Free 30-minute call, reply within a day' },
   hero: {
     pause: 'Pause the rotation',
     resume: 'Resume the rotation',

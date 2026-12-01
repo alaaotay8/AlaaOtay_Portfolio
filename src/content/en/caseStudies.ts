@@ -337,11 +337,11 @@ const automation: CaseStudy = {
     width: 1000,
     height: 360,
     nodes: [
-      { id: 'sources', label: 'Sources', sub: 'CMS · OpenAlex · Clay', x: 100, y: 80 },
+      { id: 'sources', label: 'Sources', sub: 'CMS · OpenAlex · news signals', x: 100, y: 80 },
       { id: 'score', label: 'Enrich + score', sub: '1–10 rubric', x: 300, y: 80 },
       { id: 'seq', label: 'Sequences', sub: 'email · LinkedIn · SMS', x: 500, y: 80, tone: 'ember' },
       { id: 'classify', label: 'AI reply classifier', sub: 'intent + routing', x: 700, y: 80 },
-      { id: 'crm', label: 'CRM + booking', sub: 'Attio · calendar', x: 900, y: 80, tone: 'signal' },
+      { id: 'crm', label: 'CRM + booking', sub: 'folk CRM · calendar', x: 900, y: 80, tone: 'signal' },
       { id: 'guards', label: 'Guards', sub: 'consent · claims linter', x: 300, y: 270 },
       { id: 'state', label: 'Supabase', sub: 'state + guard triggers', x: 500, y: 270 },
       { id: 'rag', label: 'RAG chatbot', sub: 'Gemini · pgvector', x: 700, y: 270 },
@@ -402,16 +402,117 @@ const automation: CaseStudy = {
   ],
   results: [
     { value: '140', label: 'workflows in 17 systems', note: '118 live', tone: 'plain' },
-    { value: '0', label: 'bounces on 128 cold emails', tone: 'signal' },
-    { value: '276', label: 'touches to 222 people' },
+    { value: '72', label: 'bad sends stopped before they left', tone: 'signal' },
+    { value: '510', label: 'touches to 382 people' },
     { value: '16,983', label: 'organisations swept', note: 'CMS public data' },
-    { value: '4 days', label: 'to a call with a UCLA researcher', note: '77 emails, first 3 replies', tone: 'signal' }
+    { value: '4 days', label: 'to a call with a US university researcher', note: '77 emails, first 3 replies', tone: 'signal' }
   ],
   media: [
     { kind: 'image', key: 'n8n-outreach', alt: 'n8n canvas of the outreach engine with scoring and sequencing branches', caption: 'Outreach engine: scoring, HTML generation, sequencing.' },
     { kind: 'image', key: 'n8n-chatbot', alt: 'n8n canvas of the RAG chatbot', caption: 'RAG chatbot v4.2: 43 nodes behind the website widget and WhatsApp.' }
   ],
   next: 'Move the reply classifier onto an eval set of real labelled replies, with weekly drift checks.'
+}
+
+const gtm: CaseStudy = {
+  slug: 'gtm-engines',
+  kicker: 'GTM engineering',
+  headline: 'An outbound machine that refuses to send a bad email',
+  context:
+    'From July to October 2026 I rebuilt outbound for Mitus AI and eSteps Health as four engines on self-hosted n8n and Supabase: football clubs over LinkedIn and email, US physical-therapy clinics sourced from CMS public data, funded health-tech founders, and Italian clinicians over phone, SMS and WhatsApp. Then I built GTM OS, a local control panel that reads the engines and names the one constraint blocking pipeline that day.',
+  role: [
+    'Designed the pipeline: signals, enrichment, verification, scoring, sequencing, reply handling',
+    'Built and tested every workflow, validator and copy linter (51 of 51 commits on the Studio engine)',
+    'Ran the weekly sprint reviews and wrote the post-mortems'
+  ],
+  constraints: [
+    'A legal basis per country: CAN-SPAM postal gate, an Italy and France legitimate-interest assessment, a Germany guard, the Italian do-not-call register',
+    'One sending domain with SPF, DKIM and DMARC, and daily caps per touch',
+    'No claim the product cannot back: a claims firewall on every message',
+    'Free public data first; paid lookups behind a hard spending cap'
+  ],
+  diagram: {
+    title: 'Signal-led outbound',
+    caption: 'Nothing is written until a lead has a signal, a verified address and a score; nothing is sent until a human approves the wave and the guards pass it.',
+    width: 1000,
+    height: 360,
+    nodes: [
+      { id: 'signals', label: 'Signals', sub: 'news · careers · CMS', x: 100, y: 80 },
+      { id: 'enrich', label: 'Enrich + verify', sub: 'Firecrawl · Reacher', x: 300, y: 80 },
+      { id: 'score', label: 'Score 0–10', sub: 'title · fit · urgency · intent', x: 500, y: 80 },
+      { id: 'approve', label: 'Human approval', sub: 'one wave at a time', x: 700, y: 80, tone: 'ember' },
+      { id: 'send', label: 'Guarded send', sub: 'linter · consent · caps', x: 900, y: 80 },
+      { id: 'replies', label: 'Replies', sub: 'classified · drafted in thread', x: 900, y: 270 },
+      { id: 'booking', label: 'Booking + CRM', sub: 'calendar · folk', x: 700, y: 270, tone: 'signal' },
+      { id: 'os', label: 'GTM OS', sub: 'blockers · health checks', x: 500, y: 270 },
+      { id: 'digest', label: 'Weekly digest', sub: 'what is blocked', x: 300, y: 270 }
+    ],
+    edges: [
+      { from: 'signals', to: 'enrich' },
+      { from: 'enrich', to: 'score' },
+      { from: 'score', to: 'approve' },
+      { from: 'approve', to: 'send' },
+      { from: 'send', to: 'replies' },
+      { from: 'replies', to: 'booking' },
+      { from: 'booking', to: 'os' },
+      { from: 'os', to: 'digest' }
+    ]
+  },
+  build: [
+    {
+      title: 'Mitus engine',
+      body: 'Six workflows (71 nodes): news signals graded A to D, a scored staff pool, Reacher verification, a daily human LinkedIn queue capped at 15, email touches with per-country gates, and replies classified and drafted in thread, never auto-sent.'
+    },
+    {
+      title: 'US clinics engine',
+      body: 'Seven workflows built around a public-data free asset: a per-clinic briefing sheet generated from CMS claims data, contact resolution with proof of ownership, and a weekly digest of what is blocked.'
+    },
+    {
+      title: 'Studio engine',
+      body: 'Eight workflows built test-first in git: careers-page and newsroom signals extracted by an LLM, an attribution gate on every contact, a Gmail draft queue with a linter, and a human who presses send.'
+    },
+    {
+      title: 'Italian clinicians, multichannel',
+      body: 'Eight workflows (104 nodes): a phone-first consent gate, then SMS and WhatsApp over Twilio and email, with STOP handling, delivery receipts and one conversation inbox.'
+    },
+    {
+      title: 'GTM OS',
+      body: 'A no-build control panel: today board, a blockers funnel that names the binding constraint, work queues read straight from n8n, a reply writer that keeps verified facts apart, n8n health grading and the claims-firewall gate.'
+    }
+  ],
+  decisions: [
+    {
+      title: 'Verification adds, it never condemns',
+      body: 'Pattern-guessed addresses failed verification 81 to 87% of the time, so only verified addresses go out. A verifier that rejected a real address is not allowed to suppress anyone on its own.'
+    },
+    {
+      title: 'Humans approve waves, machines refuse bad sends',
+      body: 'The linter stopped 48 emails greeting people by their LinkedIn handle, 22 rows with no legal basis in Germany or Italy, and 2 off-target rows, all before anything left.'
+    },
+    {
+      title: 'Measure the machine and the market separately',
+      body: 'The engines ran on schedule and stayed green; the September review showed the market response was the constraint. The next quarter changed the offer, not the plumbing.'
+    }
+  ],
+  reliability: [
+    'Mitus validator 121 checks; Studio 56 of 56; Health 73; Italian suite 77 plus 40 linter tests',
+    'GTM OS: 524 of 525 tests (one is date-dependent)',
+    'A Gmail step went from about 16,000 API calls per run to one',
+    'Every send logged in one touches table with a reconciler'
+  ],
+  results: [
+    { value: '7,368', label: 'leads across 3 products', note: '341 verified emails' },
+    { value: '72', label: 'bad sends stopped before they left', tone: 'signal' },
+    { value: '510', label: 'touches to 382 people', note: 'by 24 September' },
+    { value: '358', label: 'buying signals from 313 organisations', note: '$0 in API costs' },
+    { value: '4 days', label: 'to a call with a US university researcher', note: 'research lane, 4.4% reply rate', tone: 'signal' }
+  ],
+  media: [
+    { kind: 'image', key: 'gtm-runs', alt: 'Table of the Mitus and Studio workflows with schedule, node count and state', caption: 'What runs unattended every weekday, from the first sprint review.' },
+    { kind: 'image', key: 'gtm-sequence', alt: 'Preview of a five-touch outbound sequence: a LinkedIn note and the first email, with caps and checks', caption: 'Every touch is previewed exactly as it lands, with its cap and its checks. Names are placeholders.' },
+    { kind: 'image', key: 'gtm-exposure', alt: 'A per-clinic briefing sheet built from public CMS data, listing billed codes and allowed amounts', caption: 'The free asset: a per-clinic briefing generated from CMS public data. Clinic name replaced.' }
+  ],
+  next: 'Score replies against a labelled set, and let the blockers funnel open the next experiment on its own.'
 }
 
 const conductores: CaseStudy = {
@@ -584,6 +685,7 @@ const tooling: CaseStudy = {
 export const caseStudies: Record<string, CaseStudy> = {
   'mitus-ai': mitus,
   'ai-ops-control-plane': ops,
+  'gtm-engines': gtm,
   'automation-gtm-engines': automation,
   'esteps-care-platform': esteps,
   'conductores-unidos': conductores,

@@ -60,12 +60,12 @@ export const services: Service[] = [
     id: 'gtm',
     name: 'GTM engineering',
     forWho: 'Startups that need pipeline without a sales-ops hire',
-    outcome: 'Lead sourcing, scoring, enrichment and multi-channel sequences wired into your CRM, with consent and deliverability guards.',
-    includes: ['ICP and a scoring rubric', 'Enrichment and list building', 'Sequences with reply classification', 'CRM sync and funnel dashboard'],
+    outcome: 'A signal-led outbound engine: public-data and news signals, enrichment with verified emails, a 0–10 score, consent-checked sequences on email, LinkedIn and SMS, reply classification and booking sync, plus a dashboard that names what blocks pipeline.',
+    includes: ['ICP, scoring rubric and signal sources', 'Enrichment waterfall with email verification', 'Sending domain (SPF, DKIM, DMARC), caps and a copy linter', 'Reply classification, CRM sync and a blockers dashboard'],
     timeline: '2–4 weeks',
     price: '',
-    image: 'n8n-outreach',
-    proof: '128 cold emails, 0 bounces; a UCLA call booked in 4 days'
+    image: 'gtm-runs',
+    proof: '510 touches to 382 people; 72 bad sends stopped by the guards; a call with a US university researcher in 4 days'
   },
   {
     id: 'fractional',

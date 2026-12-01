@@ -44,9 +44,27 @@ export const projects: Project[] = [
     links: [{ label: 'Code source (GitHub)', href: 'https://github.com/alaaotay-estepshealth/eSteps-Operations-dashboard' }]
   },
   {
+    slug: 'gtm-engines',
+    title: 'Moteurs GTM & GTM OS',
+    outcome: 'Quatre moteurs de prospection pilotés par les signaux, et un tableau de bord qui nomme ce qui bloque le pipeline aujourd’hui.',
+    challenge: 'Deux produits health-tech devaient créer du pipeline sur des marchés froids, sans griller le domaine d’envoi ni enfreindre les règles de consentement.',
+    visual: 'browser',
+    frameLabel: 'GTM OS · ce qui tourne',
+    client: 'Mitus AI · eSteps Health',
+    role: 'GTM engineer : conception, développement, exploitation',
+    period: 'juil. → oct. 2026',
+    summary:
+      '33 workflows n8n (309 nœuds) en cinq suites : collecte de signaux, enrichissement et vérification, scoring de 0 à 10, vagues validées par un humain, envois contrôlés par e-mail, LinkedIn, SMS et WhatsApp, classification des réponses et synchronisation des rendez-vous, sous l’œil d’un tableau de bord GTM OS couvert par 525 tests.',
+    kinds: ['automation', 'ai', 'data'],
+    stack: ['n8n', 'Supabase', 'Node', 'OpenAI', 'Azure AI Foundry', 'Claude', 'Firecrawl', 'Reacher', 'Twilio'],
+    metric: { value: '72', label: 'envois fautifs bloqués avant le départ', note: '7 368 leads · 510 contacts auprès de 382 personnes', tone: 'signal' },
+    cover: { kind: 'image', key: 'gtm-runs', alt: 'Tableau des workflows de prospection qui tournent sans surveillance, avec horaire, nombre de nœuds et état' },
+    caseStudy: true
+  },
+  {
     slug: 'automation-gtm-engines',
     title: 'Moteurs d’automatisation et GTM',
-    outcome: 'Prospection, réponses, support et recrutement en pilote automatique sur 140 workflows, sans un seul e-mail rejeté.',
+    outcome: 'Prospection, réponses, support et recrutement en pilote automatique sur 140 workflows, avec des garde-fous qui bloquent les mauvais envois avant le départ.',
     challenge: 'Deux équipes health-tech avaient besoin d’automatisations fiables pour la prospection, les réponses, le support et le recrutement.',
     visual: 'browser',
     frameLabel: 'n8n · Outreach engine',
@@ -56,8 +74,8 @@ export const projects: Project[] = [
     summary:
       '140 workflows n8n répartis sur 17 systèmes : prospection multicanale avec un classifieur IA des réponses et des contrôles de consentement, ciblage sur données publiques, chatbot RAG sur le web et WhatsApp, pipelines de recrutement et alertes ops.',
     kinds: ['automation', 'ai', 'data'],
-    stack: ['n8n', 'Supabase', 'pgvector', 'Gemini', 'OpenAI', 'Claude', 'Clay', 'Attio', 'Twilio'],
-    metric: { value: '140', label: 'workflows n8n, 17 systèmes', note: '118 actifs · 0 rebond sur 128 e-mails à froid', tone: 'signal' },
+    stack: ['n8n', 'Supabase', 'pgvector', 'Gemini', 'OpenAI', 'Claude', 'Firecrawl', 'Reacher', 'Twilio'],
+    metric: { value: '140', label: 'workflows n8n, 17 systèmes', note: '118 actifs · 72 envois fautifs bloqués', tone: 'signal' },
     cover: { kind: 'image', key: 'n8n-outreach', alt: 'Canevas n8n du moteur de prospection, avec ses branches de scoring et de séquençage' },
     caseStudy: true
   },

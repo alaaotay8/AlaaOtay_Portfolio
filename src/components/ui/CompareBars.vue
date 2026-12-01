@@ -29,11 +29,11 @@ const afterPct = computed(() => Math.max(2, Math.round((props.compare.after / pr
   transform-origin: left;
 }
 
-:global(.reveal-ready) .compare .bar {
+:global(.reveal-ready .compare .bar) {
   transform: scaleX(0);
 }
 
-:global(.reveal-ready) .compare.is-revealed .bar {
+:global(.reveal-ready .compare.is-revealed .bar) {
   animation: grow-x 900ms var(--ease-out) 250ms forwards;
 }
 </style>

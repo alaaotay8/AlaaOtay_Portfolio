@@ -337,11 +337,11 @@ const automation: CaseStudy = {
     width: 1000,
     height: 360,
     nodes: [
-      { id: 'sources', label: 'Sources', sub: 'CMS · OpenAlex · Clay', x: 100, y: 80 },
+      { id: 'sources', label: 'Sources', sub: 'CMS · OpenAlex · signaux presse', x: 100, y: 80 },
       { id: 'score', label: 'Enrichissement + score', sub: 'barème 1–10', x: 300, y: 80 },
       { id: 'seq', label: 'Séquences', sub: 'e-mail · LinkedIn · SMS', x: 500, y: 80, tone: 'ember' },
       { id: 'classify', label: 'Classifieur IA', sub: 'intention + routage', x: 700, y: 80 },
-      { id: 'crm', label: 'CRM + prise de RDV', sub: 'Attio · agenda', x: 900, y: 80, tone: 'signal' },
+      { id: 'crm', label: 'CRM + prise de RDV', sub: 'folk CRM · agenda', x: 900, y: 80, tone: 'signal' },
       { id: 'guards', label: 'Garde-fous', sub: 'consentement · allégations', x: 300, y: 270 },
       { id: 'state', label: 'Supabase', sub: 'état + triggers de garde', x: 500, y: 270 },
       { id: 'rag', label: 'Chatbot RAG', sub: 'Gemini · pgvector', x: 700, y: 270 },
@@ -402,16 +402,117 @@ const automation: CaseStudy = {
   ],
   results: [
     { value: '140', label: 'workflows dans 17 systèmes', note: '118 actifs', tone: 'plain' },
-    { value: '0', label: 'rebond sur 128 e-mails à froid', tone: 'signal' },
-    { value: '276', label: 'contacts auprès de 222 personnes' },
+    { value: '72', label: 'envois fautifs bloqués avant le départ', tone: 'signal' },
+    { value: '510', label: 'contacts auprès de 382 personnes' },
     { value: '16 983', label: 'structures analysées', note: 'données publiques CMS' },
-    { value: '4 jours', label: 'jusqu’à un appel avec un chercheur de UCLA', note: '77 e-mails, 3 premières réponses', tone: 'signal' }
+    { value: '4 jours', label: 'jusqu’à un appel avec un chercheur d’une université américaine', note: '77 e-mails, 3 premières réponses', tone: 'signal' }
   ],
   media: [
     { kind: 'image', key: 'n8n-outreach', alt: 'Canevas n8n du moteur de prospection, avec ses branches de scoring et de séquençage', caption: 'Moteur de prospection : scoring, génération HTML, séquençage.' },
     { kind: 'image', key: 'n8n-chatbot', alt: 'Canevas n8n du chatbot RAG', caption: 'Chatbot RAG v4.2 : 43 nœuds derrière le widget du site et WhatsApp.' }
   ],
   next: 'Évaluer le classifieur de réponses sur un jeu de vraies réponses annotées, avec un contrôle de dérive chaque semaine.'
+}
+
+const gtm: CaseStudy = {
+  slug: 'gtm-engines',
+  kicker: 'GTM engineering',
+  headline: 'Une machine de prospection qui refuse d’envoyer un mauvais e-mail',
+  context:
+    'De juillet à octobre 2026, j’ai reconstruit la prospection de Mitus AI et d’eSteps Health en quatre moteurs sur n8n auto-hébergé et Supabase : des clubs de football par LinkedIn et e-mail, des cabinets de kinésithérapie américains repérés dans les données publiques CMS, des fondateurs health-tech financés, et des cliniciens italiens par téléphone, SMS et WhatsApp. J’ai ensuite construit GTM OS, un tableau de bord local qui lit les moteurs et nomme chaque jour la contrainte qui bloque le pipeline.',
+  role: [
+    'Conception du pipeline : signaux, enrichissement, vérification, scoring, séquences, gestion des réponses',
+    'Développement et tests de chaque workflow, validateur et linter de texte (51 commits sur 51 pour le moteur Studio)',
+    'Revues de sprint hebdomadaires et post-mortems'
+  ],
+  constraints: [
+    'Une base légale par pays : mention postale CAN-SPAM, analyse d’intérêt légitime pour l’Italie et la France, garde-fou Allemagne, liste d’opposition italienne',
+    'Un seul domaine d’envoi avec SPF, DKIM et DMARC, et des plafonds quotidiens par contact',
+    'Aucune affirmation que le produit ne peut prouver : un pare-feu d’allégations sur chaque message',
+    'Données publiques gratuites d’abord ; recherches payantes derrière un plafond de dépense'
+  ],
+  diagram: {
+    title: 'Prospection guidée par les signaux',
+    caption: 'Rien n’est rédigé sans signal, adresse vérifiée et score ; rien ne part sans validation humaine de la vague et sans passage des garde-fous.',
+    width: 1000,
+    height: 360,
+    nodes: [
+      { id: 'signals', label: 'Signaux', sub: 'presse · recrutement · CMS', x: 100, y: 80 },
+      { id: 'enrich', label: 'Enrichir + vérifier', sub: 'Firecrawl · Reacher', x: 300, y: 80 },
+      { id: 'score', label: 'Score 0–10', sub: 'poste · fit · urgence · intention', x: 500, y: 80 },
+      { id: 'approve', label: 'Validation humaine', sub: 'une vague à la fois', x: 700, y: 80, tone: 'ember' },
+      { id: 'send', label: 'Envoi contrôlé', sub: 'linter · consentement · plafonds', x: 900, y: 80 },
+      { id: 'replies', label: 'Réponses', sub: 'classées · brouillon dans le fil', x: 900, y: 270 },
+      { id: 'booking', label: 'RDV + CRM', sub: 'agenda · folk', x: 700, y: 270, tone: 'signal' },
+      { id: 'os', label: 'GTM OS', sub: 'blocages · contrôles', x: 500, y: 270 },
+      { id: 'digest', label: 'Récap hebdo', sub: 'ce qui bloque', x: 300, y: 270 }
+    ],
+    edges: [
+      { from: 'signals', to: 'enrich' },
+      { from: 'enrich', to: 'score' },
+      { from: 'score', to: 'approve' },
+      { from: 'approve', to: 'send' },
+      { from: 'send', to: 'replies' },
+      { from: 'replies', to: 'booking' },
+      { from: 'booking', to: 'os' },
+      { from: 'os', to: 'digest' }
+    ]
+  },
+  build: [
+    {
+      title: 'Moteur Mitus',
+      body: 'Six workflows (71 nœuds) : signaux presse notés de A à D, un vivier de contacts scoré, vérification Reacher, une file LinkedIn quotidienne traitée par un humain et plafonnée à 15, des e-mails filtrés par pays, et des réponses classées et rédigées dans le fil, jamais envoyées automatiquement.'
+    },
+    {
+      title: 'Moteur cabinets américains',
+      body: 'Sept workflows autour d’un contenu offert issu des données publiques : une fiche par cabinet générée à partir des remboursements CMS, la recherche de contacts avec preuve de rattachement, et un récapitulatif hebdomadaire de ce qui bloque.'
+    },
+    {
+      title: 'Moteur Studio',
+      body: 'Huit workflows développés en test-first sous git : signaux tirés des pages carrières et des actualités par un LLM, une vérification d’origine pour chaque contact, une file de brouillons Gmail avec linter, et un humain qui appuie sur Envoyer.'
+    },
+    {
+      title: 'Cliniciens italiens, multicanal',
+      body: 'Huit workflows (104 nœuds) : consentement obtenu d’abord par téléphone, puis SMS et WhatsApp via Twilio et e-mail, avec gestion du STOP, accusés de réception et une boîte de conversation unique.'
+    },
+    {
+      title: 'GTM OS',
+      body: 'Un tableau de bord sans build : vue du jour, un entonnoir des blocages qui nomme la contrainte principale, des files de travail lues directement dans n8n, un rédacteur de réponses qui sépare les faits vérifiés, un contrôle de santé de n8n et le pare-feu d’allégations.'
+    }
+  ],
+  decisions: [
+    {
+      title: 'La vérification ajoute, elle ne condamne jamais',
+      body: 'Les adresses devinées échouaient à la vérification dans 81 à 87 % des cas : seules les adresses vérifiées partent. Un vérificateur qui a rejeté une adresse réelle ne peut exclure personne à lui seul.'
+    },
+    {
+      title: 'Les humains valident les vagues, la machine refuse les mauvais envois',
+      body: 'Le linter a bloqué 48 e-mails qui saluaient les gens par leur identifiant LinkedIn, 22 lignes sans base légale en Allemagne ou en Italie et 2 lignes hors cible, avant tout envoi.'
+    },
+    {
+      title: 'Mesurer la machine et le marché séparément',
+      body: 'Les moteurs ont tourné à l’heure et sont restés au vert ; la revue de septembre a montré que la contrainte venait de la réponse du marché. Le trimestre suivant a changé l’offre, pas la tuyauterie.'
+    }
+  ],
+  reliability: [
+    'Validateur Mitus : 121 contrôles ; Studio 56 sur 56 ; Health 73 ; suite italienne 77 plus 40 tests de linter',
+    'GTM OS : 524 tests sur 525 (un dépend de la date)',
+    'Une étape Gmail est passée d’environ 16 000 appels d’API par exécution à un seul',
+    'Chaque envoi journalisé dans une table unique avec un réconciliateur'
+  ],
+  results: [
+    { value: '7 368', label: 'leads sur 3 produits', note: '341 e-mails vérifiés' },
+    { value: '72', label: 'envois fautifs bloqués avant le départ', tone: 'signal' },
+    { value: '510', label: 'contacts auprès de 382 personnes', note: 'au 24 septembre' },
+    { value: '358', label: 'signaux d’achat sur 313 organisations', note: '0 $ de coûts d’API' },
+    { value: '4 jours', label: 'jusqu’à un appel avec un chercheur d’une université américaine', note: 'piste recherche, 4,4 % de réponses', tone: 'signal' }
+  ],
+  media: [
+    { kind: 'image', key: 'gtm-runs', alt: 'Tableau des workflows Mitus et Studio avec horaire, nombre de nœuds et état', caption: 'Ce qui tourne sans surveillance chaque jour ouvré, extrait de la première revue de sprint.' },
+    { kind: 'image', key: 'gtm-sequence', alt: 'Aperçu d’une séquence de prospection en cinq étapes : une note LinkedIn et le premier e-mail, avec plafonds et contrôles', caption: 'Chaque contact est prévisualisé tel qu’il arrive, avec son plafond et ses contrôles. Noms fictifs.' },
+    { kind: 'image', key: 'gtm-exposure', alt: 'Fiche par cabinet générée à partir des données publiques CMS, avec codes facturés et montants autorisés', caption: 'Le contenu offert : une fiche par cabinet générée à partir des données publiques CMS. Nom du cabinet remplacé.' }
+  ],
+  next: 'Noter les réponses sur un jeu étiqueté, et laisser l’entonnoir des blocages lancer seul la prochaine expérience.'
 }
 
 const conductores: CaseStudy = {
@@ -584,6 +685,7 @@ const tooling: CaseStudy = {
 export const caseStudies: Record<string, CaseStudy> = {
   'mitus-ai': mitus,
   'ai-ops-control-plane': ops,
+  'gtm-engines': gtm,
   'automation-gtm-engines': automation,
   'esteps-care-platform': esteps,
   'conductores-unidos': conductores,

@@ -53,7 +53,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
           <template v-else>{{ feature.title }}</template>
         </h3>
         <dl class="mt-5 grid gap-4">
-          <div v-if="feature.challenge">
+          <div v-if="feature.challenge" class="hidden sm:block">
             <dt class="data text-faint">{{ t('work.problem') }}</dt>
             <dd class="mt-1 text-muted">{{ feature.challenge }}</dd>
           </div>
@@ -66,8 +66,8 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
           <span class="display text-[2.25rem] leading-none text-brand">{{ feature.metric.value }}</span>
           <span class="text-[0.9375rem] font-medium text-muted">{{ feature.metric.label }}<template v-if="feature.metric.note"> · {{ feature.metric.note }}</template></span>
         </div>
-        <p class="data mt-5 text-faint">{{ t('work.built') }}</p>
-        <ul class="mt-2 flex flex-wrap gap-1.5" :aria-label="t('work.built')">
+        <p class="data mt-5 hidden text-faint sm:block">{{ t('work.built') }}</p>
+        <ul class="mt-2 hidden flex-wrap gap-1.5 sm:flex" :aria-label="t('work.built')">
           <li v-for="s in feature.stack.slice(0, 6)" :key="s" class="tag">{{ s }}</li>
         </ul>
         <p v-if="feature.caseStudy" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand">
@@ -95,7 +95,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
             <template v-else>{{ p.title }}</template>
           </h3>
           <dl class="mt-3 grid max-w-[54ch] gap-3 text-[0.9375rem] leading-relaxed">
-            <div v-if="p.challenge" class="grid gap-x-3 sm:grid-cols-[5.5rem_1fr]">
+            <div v-if="p.challenge" class="hidden gap-x-3 sm:grid sm:grid-cols-[5.5rem_1fr]">
               <dt class="data pt-0.5 text-faint">{{ t('work.problem') }}</dt>
               <dd class="text-muted">{{ p.challenge }}</dd>
             </div>

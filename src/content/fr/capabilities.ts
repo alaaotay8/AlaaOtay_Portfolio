@@ -78,7 +78,7 @@ export const capabilities: CapabilityStage[] = [
     index: '10',
     title: 'Automatisation & GTM',
     body: 'Des workflows qui trouvent, qualifient et contactent les bonnes personnes, puis routent les réponses.',
-    tools: ['n8n', 'Clay', 'Attio', 'Smartlead', 'Twilio', 'Triggers Supabase', 'Linter d’allégations'],
+    tools: ['n8n', 'Triggers Supabase', 'Firecrawl', 'Reacher', 'Twilio', 'OpenAI', 'Linter d’allégations'],
     proof: { label: '140 workflows', href: '/work/automation-gtm-engines' }
   }
 ]

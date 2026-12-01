@@ -27,13 +27,13 @@ const content = useContent()
         </div>
       </div>
 
-      <ol class="grid gap-px overflow-hidden rounded-xl2 border border-line bg-line md:grid-cols-2 lg:col-span-8">
-        <li v-for="(s, i) in content.capabilities" :key="s.id" v-reveal="(i % 2) * 60" class="flex flex-col gap-3 bg-surface p-6 sm:p-7">
-          <div class="flex items-center gap-3">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><StageIcon :name="s.id" /></span>
-            <h3 class="heading text-[1.1875rem] text-ink">{{ s.title }}</h3>
+      <ol class="grid grid-cols-2 gap-px overflow-hidden rounded-xl2 border border-line bg-line lg:col-span-8">
+        <li v-for="(s, i) in content.capabilities" :key="s.id" v-reveal="(i % 2) * 60" class="flex flex-col gap-3 bg-surface p-4 sm:p-7">
+          <div class="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand sm:h-11 sm:w-11"><StageIcon :name="s.id" /></span>
+            <h3 class="heading text-[1rem] text-ink sm:text-[1.1875rem]">{{ s.title }}</h3>
           </div>
-          <p class="text-[0.9375rem] leading-relaxed text-muted">{{ s.body }}</p>
+          <p class="hidden text-[0.9375rem] leading-relaxed text-muted sm:block">{{ s.body }}</p>
           <RouterLink v-if="s.proof.href.startsWith('/')" :to="s.proof.href" class="mt-auto inline-flex items-center gap-1.5 pt-1 text-[0.875rem] font-semibold text-brand link-underline">
             {{ t('cycle.proof') }}: {{ s.proof.label }}
           </RouterLink>

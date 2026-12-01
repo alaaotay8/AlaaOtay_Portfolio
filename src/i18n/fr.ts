@@ -40,6 +40,7 @@ const fr: Messages = {
     trust: 'Confiance',
     contact: 'Contact'
   },
+  mobileCta: { note: 'Appel gratuit de 30 min, réponse sous un jour' },
   hero: {
     pause: 'Mettre la rotation en pause',
     resume: 'Reprendre la rotation',

@@ -6,8 +6,8 @@ export const LINKS = {
   whatsapp: 'https://wa.me/21654056747',
   site: 'https://alaaotay.netlify.app',
   mitusYoutube: 'https://www.youtube.com/@MitusAi-c7v',
-  /** Cal.com / Calendly URL. Empty → booking buttons scroll to the contact form. */
-  booking: '',
+  /** Google Calendar booking page. Empty → booking buttons scroll to the contact form. */
+  booking: 'https://calendar.app.google/5aK1NEvGWGvE6DFb9',
   cv: { en: '/cv_en.pdf', fr: '/cv_fr.pdf' }
 } as const
 

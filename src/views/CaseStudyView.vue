@@ -163,7 +163,13 @@ watchEffect(() => {
     <section class="container-x mt-24">
       <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.built') }}</h2>
       <div class="mt-6 grid gap-px overflow-hidden rounded-xl2 border border-line bg-line md:grid-cols-2">
-        <div v-for="(b, i) in study.build" :key="b.title" v-reveal="i * 60" class="bg-surface p-7">
+        <div
+          v-for="(b, i) in study.build"
+          :key="b.title"
+          v-reveal="i * 60"
+          class="bg-surface p-7"
+          :class="study.build.length % 2 === 1 && i === study.build.length - 1 && 'md:col-span-2'"
+        >
           <span class="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-[0.875rem] font-bold text-brand" aria-hidden="true">{{ i + 1 }}</span>
           <h3 class="heading mt-4 text-step-1 text-ink">{{ b.title }}</h3>
           <p class="mt-3 text-muted">{{ b.body }}</p>

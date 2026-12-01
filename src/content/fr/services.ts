@@ -60,12 +60,12 @@ export const services: Service[] = [
     id: 'gtm',
     name: 'GTM engineering',
     forWho: 'Startups qui ont besoin de pipeline commercial sans recruter en sales ops',
-    outcome: 'Sourcing, scoring et enrichissement des leads, séquences multicanales branchées sur votre CRM, avec des garde-fous sur le consentement et la délivrabilité.',
-    includes: ['ICP et grille de scoring', 'Enrichissement et constitution de listes', 'Séquences avec classification des réponses', 'Synchro CRM et tableau de bord du funnel'],
+    outcome: 'Un moteur de prospection guidé par les signaux : données publiques et actualités, enrichissement avec e-mails vérifiés, un score de 0 à 10, des séquences e-mail, LinkedIn et SMS contrôlées pour le consentement, la classification des réponses et la synchronisation des rendez-vous, plus un tableau de bord qui nomme ce qui bloque le pipeline.',
+    includes: ['ICP, grille de scoring et sources de signaux', 'Enrichissement en cascade avec vérification des e-mails', 'Domaine d’envoi (SPF, DKIM, DMARC), plafonds et linter de texte', 'Classification des réponses, synchro CRM et tableau des blocages'],
     timeline: '2–4 semaines',
     price: '',
-    image: 'n8n-outreach',
-    proof: '128 e-mails à froid, 0 rebond ; un appel avec UCLA obtenu en 4 jours'
+    image: 'gtm-runs',
+    proof: '510 contacts auprès de 382 personnes ; 72 envois fautifs bloqués ; un appel avec un chercheur d’une université américaine en 4 jours'
   },
   {
     id: 'fractional',

@@ -47,11 +47,11 @@ withDefaults(defineProps<{ project: Project; sizes?: string; aspect?: string }>(
 
 <style scoped>
 /* Lines print one after another once the terminal scrolls into view. */
-:global(.reveal-ready) .term li {
+:global(.reveal-ready .term li) {
   opacity: 0;
 }
 
-:global(.reveal-ready) .term.is-revealed li {
+:global(.reveal-ready .term.is-revealed li) {
   animation: rise 360ms var(--ease-out) both;
   animation-delay: calc(var(--i) * 260ms + 200ms);
 }

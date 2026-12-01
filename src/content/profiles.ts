@@ -26,8 +26,9 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
     ranking: [
       'mitus-ai',
       'ai-ops-control-plane',
-      'automation-gtm-engines',
+      'gtm-engines',
       'esteps-care-platform',
+      'automation-gtm-engines',
       'conductores-unidos',
       'agent-tooling-mcp'
     ],
@@ -41,6 +42,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
     path: '/freelance',
     sections: ['work', 'services', 'trust', 'process', 'cycle', 'story', 'about', 'faq', 'contact'],
     ranking: [
+      'gtm-engines',
       'automation-gtm-engines',
       'ai-ops-control-plane',
       'conductores-unidos',
@@ -48,8 +50,8 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp',
       'esteps-care-platform'
     ],
-    metrics: ['leadTime', 'hoursSaved', 'bounces', 'aiCost'],
-    services: ['automation', 'agents', 'mvp', 'phased', 'rescue', 'gtm'],
+    metrics: ['leadTime', 'hoursSaved', 'guarded', 'aiCost'],
+    services: ['gtm', 'automation', 'agents', 'mvp', 'phased', 'rescue'],
     faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda'],
     trust: ['price', 'demo', 'ownership', 'hardening', 'handover', 'reply']
   },
@@ -59,6 +61,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
     sections: ['work', 'cycle', 'story', 'trust', 'services', 'about', 'faq', 'contact'],
     ranking: [
       'mitus-ai',
+      'gtm-engines',
       'esteps-care-platform',
       'conductores-unidos',
       'automation-gtm-engines',
@@ -66,7 +69,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp'
     ],
     metrics: ['scan', 'commits', 'releases', 'workflows'],
-    services: ['fractional', 'founding', 'mvp', 'phased', 'gtm'],
+    services: ['fractional', 'gtm', 'founding', 'mvp', 'phased'],
     faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
     trust: ['releases', 'reviews', 'security', 'ownership', 'demo', 'handbook']
   },
@@ -79,6 +82,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'esteps-care-platform',
       'ai-ops-control-plane',
       'automation-gtm-engines',
+      'gtm-engines',
       'conductores-unidos',
       'agent-tooling-mcp'
     ],

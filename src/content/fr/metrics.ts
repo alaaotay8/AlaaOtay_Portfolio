@@ -7,7 +7,7 @@ export const metrics: Record<string, Metric> = {
   workflows: { value: '140', label: 'workflows n8n, 17 systèmes', note: '118 actifs · oct. 2026', tone: 'plain' },
   hoursSaved: { value: '14 h', label: 'de temps ops gagné par semaine', note: 'plan de contrôle des opérations IA', tone: 'signal' },
   aiCost: { value: '0,24 $', label: 'pour 1 042 appels IA', note: 'suivi dans un registre des coûts', tone: 'plain' },
-  bounces: { value: '0', label: 'rebond sur 128 e-mails à froid', note: '306 contrôles automatisés', tone: 'signal' },
+  guarded: { value: '72', label: 'envois fautifs bloqués avant le départ', note: 'linter et garde-fous de consentement', tone: 'signal' },
   commits: { value: '1 745', label: 'commits en 12 mois', note: 'et 387 pull requests', tone: 'plain' },
   releases: { value: '81', label: 'notes de mise en production', note: 'aucune mise en production sans ma validation', tone: 'plain' },
   pullRequests: { value: '451', label: 'pull requests fusionnées', note: 'sur 467 dans les dépôts eSteps', tone: 'plain' },

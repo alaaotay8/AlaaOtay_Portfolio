@@ -15,7 +15,7 @@ const content = useContent()
           image-key="portrait"
           :alt="content.about.portraitAlt"
           sizes="(min-width: 1024px) 460px, 90vw"
-          img-class="aspect-[4/5] w-full rounded-[1.75rem] object-cover object-top grayscale"
+          img-class="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[50%_18%] grayscale sm:aspect-[4/5] sm:object-top"
         />
         <figcaption class="absolute -bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 shadow-lift sm:left-8 sm:right-auto">
           <span class="status-dot" aria-hidden="true"></span>
