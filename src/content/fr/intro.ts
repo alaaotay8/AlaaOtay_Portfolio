@@ -7,6 +7,10 @@ export const intro: IntroVideo = {
   play: 'Lancer le film de présentation ({length})',
   playShort: 'Lecture',
   soundOn: 'Activer le son',
+  mute: 'Couper le son',
+  pause: 'Pause',
+  fullscreen: 'Plein écran',
+  seek: 'Position dans le film',
   transcriptLabel: 'Lire la transcription (traduite)',
   languageNote: 'Film en anglais, sous-titres anglais incrustés.',
   transcript: [

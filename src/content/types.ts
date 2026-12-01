@@ -332,8 +332,14 @@ export interface IntroVideo {
   play: string
   /** Short visible label on the play button. */
   playShort: string
-  /** Button that turns the muted autoplay preview into the full film with sound. */
+  /** Sound pill while the film plays muted (the browser blocked sound): unmutes from the top. */
   soundOn: string
+  /** Sound pill while the film plays with sound. */
+  mute: string
+  pause: string
+  fullscreen: string
+  /** Accessible name of the seek slider. */
+  seek: string
   transcriptLabel: string
   /** The narration, one spoken line per entry. */
   transcript: string[]

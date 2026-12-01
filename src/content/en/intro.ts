@@ -7,6 +7,10 @@ export const intro: IntroVideo = {
   play: 'Play the intro film ({length})',
   playShort: 'Play',
   soundOn: 'Tap for sound',
+  mute: 'Mute',
+  pause: 'Pause',
+  fullscreen: 'Full screen',
+  seek: 'Position in the film',
   transcriptLabel: 'Read the transcript',
   transcript: [
     "A process that eats your team's week. An idea stuck in a slide deck. An app that breaks every Friday.",
