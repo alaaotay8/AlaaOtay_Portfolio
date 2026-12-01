@@ -17,7 +17,7 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React 19', 'Node', 'Postgres', 'FastAPI', 'YOLOv11', 'RF-DETR', 'DBOS', 'Azure', 'Claude API'],
     metric: { value: '115×', label: 'faster player scans', note: '61.6 min → 32 s', tone: 'signal' },
     cover: { kind: 'image', key: 'mitus-hero', alt: 'Mitus AI landing visual: a runner rendered as a skeleton with joint-load overlays' },
-    demo: { src: '/media/mitus-rehab-demo.mp4', poster: 'mitus-rehab-board' },
+    demo: { src: '/media/mitus-rehab-loop.mp4', poster: 'mitus-rehab-board' },
     caseStudy: true,
     links: [
       { label: 'mitus.ai', href: 'https://mitus.ai' },
