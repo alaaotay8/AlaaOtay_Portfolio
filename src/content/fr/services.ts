@@ -2,17 +2,6 @@ import type { ProcessStep, Service } from '../types'
 
 export const services: Service[] = [
   {
-    id: 'automation',
-    name: 'Sprint automatisation',
-    forWho: 'Équipes qui perdent des heures en tâches ops manuelles',
-    outcome: 'Un processus pénible cartographié et automatisé dans n8n, avec branches d’erreur, alertes et journal d’audit.',
-    includes: ['Cartographie du processus et estimation du temps gagné', 'Workflows n8n avec gestion des erreurs', 'Alertes sur Slack, Discord ou par e-mail', 'Documentation et démonstration vidéo enregistrée'],
-    timeline: '1–2 semaines',
-    price: '',
-    image: 'n8n-chatbot',
-    proof: '14 h de temps ops gagné par semaine lors d’un essai en production'
-  },
-  {
     id: 'agents',
     name: 'Assistant IA sur vos données',
     forWho: 'Équipes support, ventes ou ops qui répondent sans cesse aux mêmes questions',
@@ -25,25 +14,14 @@ export const services: Service[] = [
   },
   {
     id: 'mvp',
-    name: 'Sprint MVP',
-    forWho: 'Fondateurs avec une idée validée et sans équipe technique',
-    outcome: 'Une application web cadrée, développée et déployée : authentification, base de données, administration, fonctions temps réel, tests et CI.',
-    includes: ['Architecture et modèle de données', 'Frontend Vue ou React', 'FastAPI ou Node sur Postgres', 'Déploiement, supervision et passation'],
-    timeline: '4–6 semaines',
+    name: 'MVP et produit complet',
+    forWho: 'Fondateurs et équipes avec un produit à lancer, de la première version à la plateforme complète',
+    outcome: 'Un produit cadré, développé et déployé : authentification, base de données, administration, temps réel, IA quand elle sert, tests et CI. Une première version en 4 à 6 semaines ; les produits plus grands continuent par phases, chacune avec son prix fixe, sa démo et sa livraison.',
+    includes: ['Cadrage, architecture et modèle de données', 'Frontend Vue ou React sur FastAPI ou Node avec Postgres', 'Tests, CI, supervision et revue de sécurité', 'Démos hebdomadaires, documentation et passation complète'],
+    timeline: '4–6 semaines, puis par phases',
     price: '',
     image: 'cu-clean',
-    proof: 'Conductores Unidos : 36 PR, 241 tests, démo en ligne'
-  },
-  {
-    id: 'phased',
-    name: 'Produit construit par phases',
-    forWho: 'Les produits qui demandent plus de six semaines',
-    outcome: 'Un projet plus large découpé en phases de 4 à 6 semaines. Chaque phase a son prix fixe, sa démo et sa livraison : vous pouvez arrêter ou continuer après chacune.',
-    includes: ['Roadmap découpée en phases', 'Prix fixe et démo pour chaque phase', 'Arrêt ou suite après chaque phase', 'Support mensuel après le lancement, si vous le souhaitez'],
-    timeline: '6 semaines et plus, par phases',
-    price: '',
-    image: 'esteps-roster',
-    proof: 'Plateforme de soins eSteps : construite et enrichie phase par phase depuis juin 2026'
+    proof: 'Conductores Unidos : 36 PR, 241 tests, démo en ligne ; Mitus AI livré aux clubs et aux cliniques'
   },
   {
     id: 'rescue',
@@ -58,14 +36,14 @@ export const services: Service[] = [
   },
   {
     id: 'gtm',
-    name: 'GTM engineering',
-    forWho: 'Startups qui ont besoin de pipeline commercial sans recruter en sales ops',
-    outcome: 'Un moteur de prospection guidé par les signaux : données publiques et actualités, enrichissement avec e-mails vérifiés, un score de 0 à 10, des séquences e-mail, LinkedIn et SMS contrôlées pour le consentement, la classification des réponses et la synchronisation des rendez-vous, plus un tableau de bord qui nomme ce qui bloque le pipeline.',
-    includes: ['ICP, grille de scoring et sources de signaux', 'Enrichissement en cascade avec vérification des e-mails', 'Domaine d’envoi (SPF, DKIM, DMARC), plafonds et linter de texte', 'Classification des réponses, synchro CRM et tableau des blocages'],
+    name: 'Moteur GTM et automatisation',
+    forWho: 'Équipes qui veulent du pipeline et moins de travail manuel, sans recruter en sales ops',
+    outcome: 'Une prospection guidée par les signaux avec e-mails vérifiés, un score de 0 à 10 et des séquences e-mail, LinkedIn et SMS contrôlées pour le consentement, plus les automatisations n8n autour : réponses, synchro CRM, alertes et rapports.',
+    includes: ['ICP, signaux et grille de scoring', 'Enrichissement avec vérification des e-mails', 'Séquences avec linter de texte, consentement et plafonds', 'Automatisations n8n : réponses, CRM, alertes et rapports'],
     timeline: '2–4 semaines',
     price: '',
     image: 'gtm-runs',
-    proof: '510 contacts auprès de 382 personnes ; 72 envois fautifs bloqués ; un appel avec un chercheur d’une université américaine en 4 jours'
+    proof: '140 workflows n8n construits ; 510 contacts auprès de 382 personnes ; 72 envois fautifs bloqués'
   },
   {
     id: 'fractional',

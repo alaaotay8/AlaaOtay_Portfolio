@@ -2,17 +2,6 @@ import type { ProcessStep, Service } from '../types'
 
 export const services: Service[] = [
   {
-    id: 'automation',
-    name: 'Automation sprint',
-    forWho: 'Teams losing hours to manual ops work',
-    outcome: 'One painful process mapped and automated in n8n, with error branches, alerts and an audit log.',
-    includes: ['Process map and time-saved estimate', 'n8n workflows with error handling', 'Alerts to Slack, Discord or email', 'Docs and a recorded walkthrough'],
-    timeline: '1–2 weeks',
-    price: '',
-    image: 'n8n-chatbot',
-    proof: '14 h of ops time saved per week in a production trial'
-  },
-  {
     id: 'agents',
     name: 'AI assistant on your data',
     forWho: 'Support, sales or ops teams answering the same questions',
@@ -25,25 +14,14 @@ export const services: Service[] = [
   },
   {
     id: 'mvp',
-    name: 'MVP sprint',
-    forWho: 'Founders with a validated idea and no engineering team',
-    outcome: 'A scoped web app built and deployed: auth, database, admin, real-time features, tests and CI.',
-    includes: ['Architecture and data model', 'Vue or React frontend', 'FastAPI or Node on Postgres', 'Deploy, monitoring and handover'],
-    timeline: '4–6 weeks',
+    name: 'MVP & product build',
+    forWho: 'Founders and teams with a product to ship, from first version to full platform',
+    outcome: 'A scoped product built and deployed: auth, database, admin, real-time features, AI where it helps, tests and CI. A first version in 4 to 6 weeks; bigger products continue in phases, each with its own fixed price, demo and handover.',
+    includes: ['Scope, architecture and data model', 'Vue or React frontend on FastAPI or Node with Postgres', 'Tests, CI, monitoring and a security pass', 'Weekly demos, docs and full handover'],
+    timeline: '4–6 weeks, then phases',
     price: '',
     image: 'cu-clean',
-    proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo'
-  },
-  {
-    id: 'phased',
-    name: 'Product build in phases',
-    forWho: 'Products that need more than six weeks',
-    outcome: 'A larger build cut into 4 to 6 week phases. Each phase has its own fixed price, demo and handover, so you can stop or continue after any of them.',
-    includes: ['Roadmap cut into phases', 'Fixed price and demo for each phase', 'Stop or continue after any phase', 'Monthly support after launch, if you want it'],
-    timeline: '6 weeks and more, in phases',
-    price: '',
-    image: 'esteps-roster',
-    proof: 'eSteps care platform: built and extended phase by phase since June 2026'
+    proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo; Mitus AI shipped to clubs and clinics'
   },
   {
     id: 'rescue',
@@ -58,14 +36,14 @@ export const services: Service[] = [
   },
   {
     id: 'gtm',
-    name: 'GTM engineering',
-    forWho: 'Startups that need pipeline without a sales-ops hire',
-    outcome: 'A signal-led outbound engine: public-data and news signals, enrichment with verified emails, a 0–10 score, consent-checked sequences on email, LinkedIn and SMS, reply classification and booking sync, plus a dashboard that names what blocks pipeline.',
-    includes: ['ICP, scoring rubric and signal sources', 'Enrichment waterfall with email verification', 'Sending domain (SPF, DKIM, DMARC), caps and a copy linter', 'Reply classification, CRM sync and a blockers dashboard'],
+    name: 'GTM & automation engine',
+    forWho: 'Teams that need pipeline and less manual ops work, without a sales-ops hire',
+    outcome: 'Signal-led outbound with verified emails, a 0–10 score and consent-checked sequences on email, LinkedIn and SMS, plus the n8n automations around it: reply handling, CRM sync, alerts and reports.',
+    includes: ['ICP, signals and a scoring rubric', 'Enrichment with email verification', 'Sequences with a copy linter, consent gates and caps', 'n8n automations for replies, CRM, alerts and reports'],
     timeline: '2–4 weeks',
     price: '',
     image: 'gtm-runs',
-    proof: '510 touches to 382 people; 72 bad sends stopped by the guards; a call with a US university researcher in 4 days'
+    proof: '140 n8n workflows built; 510 touches to 382 people; 72 bad sends stopped by the guards'
   },
   {
     id: 'fractional',

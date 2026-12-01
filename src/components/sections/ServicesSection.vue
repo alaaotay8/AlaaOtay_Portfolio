@@ -20,8 +20,11 @@ const copy = computed(() => content.value.profiles[id.value])
 const services = computed(() =>
   PROFILES[id.value].services.flatMap((sid) => content.value.services.filter((s) => s.id === sid))
 )
-const featured = computed(() => services.value.slice(0, 3))
-const others = computed(() => services.value.slice(3))
+/** Up to four main options as full cards; anything else is listed in rows below. */
+const FEATURED_COUNT = 4
+const featured = computed(() => services.value.slice(0, FEATURED_COUNT))
+const others = computed(() => services.value.slice(FEATURED_COUNT))
+const wide = computed(() => featured.value.length >= 2)
 const ctaHref = computed(() => {
   if (id.value === 'hire') return LINKS.cv[locale.value === 'fr' ? 'fr' : 'en']
   const href = bookingHref()
@@ -33,7 +36,7 @@ const ctaHref = computed(() => {
   <section id="services" class="container-x pt-section" aria-labelledby="services-title">
     <SectionHeader id="services-title" layout="split" :eyebrow="t('section.services')" :title="copy.servicesTitle" :intro="copy.servicesIntro" />
 
-    <ul class="mt-12 grid gap-5 lg:mt-14" :class="featured.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : featured.length === 2 ? 'md:grid-cols-2' : ''">
+    <ul class="mt-12 grid gap-5 lg:mt-14" :class="wide && 'md:grid-cols-2'">
       <li
         v-for="(s, i) in featured"
         :key="s.id"
@@ -42,7 +45,7 @@ const ctaHref = computed(() => {
         :class="[
           i === 0 ? 'on-brand-surface border-brand bg-brand text-on-brand' : 'border-line bg-surface text-ink',
           featured.length === 1 && 'md:grid md:grid-cols-2',
-          featured.length >= 3 && i === 2 && 'md:col-span-2 lg:col-span-1'
+          wide && featured.length % 2 === 1 && i === featured.length - 1 && 'md:col-span-2'
         ]"
       >
         <div v-if="s.image && hasImage(s.image)" class="p-2" :class="featured.length === 1 && 'md:order-2 md:self-center md:p-4'">
@@ -50,24 +53,30 @@ const ctaHref = computed(() => {
           <MediaImage
             :image-key="s.image"
             alt=""
-            :sizes="featured.length === 1 ? '(min-width: 768px) 720px, 100vw' : '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw'"
+            :sizes="featured.length === 1 ? '(min-width: 768px) 720px, 100vw' : '(min-width: 768px) 720px, 100vw'"
             :img-class="
               featured.length === 1
                 ? 'w-full rounded-[calc(var(--radius)-0.375rem)] shadow-lift'
-                : 'aspect-[2/1] w-full rounded-[calc(var(--radius)-0.375rem)] object-cover object-top'
+                : 'aspect-[2.4/1] w-full rounded-[calc(var(--radius)-0.375rem)] object-cover object-top'
             "
           />
         </div>
-        <div class="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5">
-          <p class="text-[0.875rem] font-medium md:min-h-[2lh]" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.forWho }}</p>
-          <h3 class="heading mt-2 text-step-2 md:min-h-[2lh]">{{ s.name }}</h3>
+        <div class="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5" :class="wide && 'xl:grid xl:grid-cols-2 xl:gap-x-8'">
+          <div class="flex flex-col">
+          <p class="text-[0.875rem] font-medium" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.forWho }}</p>
+          <h3 class="heading mt-2 text-step-2">{{ s.name }}</h3>
           <p class="data mt-3 inline-flex items-center gap-2 self-start rounded-full px-3 py-1" :class="i === 0 ? 'bg-on-brand/15 text-on-brand' : 'bg-brand-soft text-brand'">
             <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.8V8l2 1.3" /></svg>
             {{ s.timeline }}
           </p>
           <p class="mt-4 text-[0.9375rem] leading-relaxed" :class="i === 0 ? 'text-on-brand/90' : 'text-muted'">{{ s.outcome }}</p>
+          <div v-if="id !== 'hire'" class="mt-6 hidden xl:block" :class="!wide && '!hidden'">
+            <ButtonLink :href="ctaHref" :kind="i === 0 ? 'light' : 'ghost'">{{ t('services.cta') }}</ButtonLink>
+          </div>
+          </div>
+          <div class="flex flex-col">
           <h4 class="sr-only">{{ t('services.includes') }}</h4>
-          <ul class="mt-5 space-y-2 text-[0.9375rem]">
+          <ul class="mt-5 space-y-2 text-[0.9375rem] xl:mt-1">
             <li v-for="inc in s.includes" :key="inc" class="flex gap-2.5">
               <svg viewBox="0 0 16 16" class="mt-1 h-4 w-4 shrink-0" :class="i === 0 ? 'text-lemon dark:text-on-brand' : 'text-ok'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
               {{ inc }}
@@ -77,8 +86,9 @@ const ctaHref = computed(() => {
             <span class="font-semibold" :class="i === 0 ? 'text-on-brand' : 'text-ink'">{{ t('services.proof') }}:</span> {{ s.proof }}
           </p>
           <div class="flex-1" aria-hidden="true"></div>
-          <div v-if="id !== 'hire'" class="mt-6">
+          <div v-if="id !== 'hire'" class="mt-6" :class="wide && 'xl:hidden'">
             <ButtonLink :href="ctaHref" :kind="i === 0 ? 'light' : 'ghost'">{{ t('services.cta') }}</ButtonLink>
+          </div>
           </div>
         </div>
       </li>

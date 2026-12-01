@@ -33,7 +33,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp'
     ],
     metrics: ['scan', 'tests', 'leadTime', 'workflows'],
-    services: ['automation', 'agents', 'mvp', 'phased', 'fractional', 'rescue'],
+    services: ['mvp', 'gtm', 'agents', 'fractional', 'rescue'],
     faq: ['freelanceAvailability', 'scope', 'stack', 'ownership', 'timezone', 'nda'],
     trust: ['ownership', 'releases', 'hardening', 'price', 'demo', 'reply']
   },
@@ -51,7 +51,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'esteps-care-platform'
     ],
     metrics: ['leadTime', 'hoursSaved', 'guarded', 'aiCost'],
-    services: ['gtm', 'automation', 'agents', 'mvp', 'phased', 'rescue'],
+    services: ['mvp', 'gtm', 'agents', 'rescue'],
     faq: ['freelanceAvailability', 'pricing', 'scope', 'ownership', 'stack', 'timezone', 'nda'],
     trust: ['price', 'demo', 'ownership', 'hardening', 'handover', 'reply']
   },
@@ -69,7 +69,7 @@ const CONFIGS: Readonly<Record<ProfileId, ProfileConfig>> = {
       'agent-tooling-mcp'
     ],
     metrics: ['scan', 'commits', 'releases', 'workflows'],
-    services: ['fractional', 'gtm', 'founding', 'mvp', 'phased'],
+    services: ['mvp', 'fractional', 'gtm', 'founding'],
     faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
     trust: ['releases', 'reviews', 'security', 'ownership', 'demo', 'handbook']
   },
