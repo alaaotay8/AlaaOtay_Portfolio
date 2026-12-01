@@ -6,7 +6,7 @@ import { SELECTABLE_PROFILES } from '@/content/profiles'
 import { useProfile } from '@/composables/useProfile'
 import type { ProfileId } from '@/content/types'
 
-/** Compact segmented control shown on a profile page: switch audience or go back to everything. */
+/** Segmented control at the top of every page: pick an audience; on a profile page, go back to everything. */
 const { t } = useI18n()
 const router = useRouter()
 const content = useContent()
@@ -36,7 +36,7 @@ function onChange(e: Event): void {
         <span class="sr-only">: {{ content.profiles[p].hint }}</span>
       </label>
     </div>
-    <button type="button" class="text-[0.875rem] font-medium text-muted link-underline hover:text-ink" @click="switchTo('default')">
+    <button v-if="id !== 'default'" type="button" class="text-[0.875rem] font-medium text-muted link-underline hover:text-ink" @click="switchTo('default')">
       {{ t('switcher.reset') }}
     </button>
   </fieldset>

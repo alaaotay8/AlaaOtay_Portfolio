@@ -5,7 +5,7 @@ export type AudienceFlags = Readonly<Record<AudienceId, boolean>>
 
 /**
  * Audience pages. Set one to `false` to take it off the site: its URL redirects to the
- * home page and it leaves the switcher, the landing doors and the sitemap.
+ * home page and it leaves the switcher and the sitemap.
  *
  * Turning `hire` off also removes every full-time and relocation mention from the
  * other pages (founding-engineer package, full-time FAQs, "full-time roles" wording).

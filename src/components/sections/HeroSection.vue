@@ -9,7 +9,6 @@ import { useProfile } from '@/composables/useProfile'
 import { useClock } from '@/composables/useClock'
 import type { Project } from '@/content/types'
 import ProfileSwitcher from './ProfileSwitcher.vue'
-import ProfileDoors from './ProfileDoors.vue'
 import HeroShowcase from './HeroShowcase.vue'
 import ClientStrip from './ClientStrip.vue'
 import ButtonLink from '@/components/ui/ButtonLink.vue'
@@ -90,7 +89,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     </div>
 
     <div class="container-x relative pt-5 sm:pt-6">
-      <ProfileSwitcher v-if="id !== 'default'" class="mb-6 sm:mb-8" />
+      <ProfileSwitcher class="mb-6 sm:mb-8" />
 
       <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         <!-- Copy -->
@@ -126,7 +125,6 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
         </div>
       </div>
 
-      <ProfileDoors v-if="id === 'default'" class="mt-14 lg:mt-16" />
 
       <ClientStrip :class="id === 'default' ? 'mt-12' : 'mt-16 lg:mt-24'" />
 
