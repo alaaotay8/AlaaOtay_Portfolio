@@ -40,7 +40,6 @@ const ctaHref = computed(() => {
       <li
         v-for="(s, i) in featured"
         :key="s.id"
-        v-reveal="i * 70"
         class="flex flex-col overflow-hidden rounded-xl2 border"
         :class="[
           i === 0 ? 'on-brand-surface border-brand bg-brand text-on-brand' : 'border-line bg-surface text-ink',

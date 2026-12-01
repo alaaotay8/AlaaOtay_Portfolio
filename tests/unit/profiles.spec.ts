@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { PROFILES, PROFILE_IDS, DEFAULT_PROFILE, resolveProfile, profilePath } from '@/content/profiles'
+import { PROFILES, PROFILE_IDS, DEFAULT_PROFILE, isProfileEnabled, resolveProfile, profilePath } from '@/content/profiles'
 
 describe('resolveProfile', () => {
   it('maps profile routes to profile ids', () => {
     expect(resolveProfile('/freelance')).toBe('freelance')
     expect(resolveProfile('/startups')).toBe('startups')
-    expect(resolveProfile('/hire')).toBe('hire')
+    expect(resolveProfile('/hire')).toBe(isProfileEnabled('hire') ? 'hire' : DEFAULT_PROFILE)
   })
 
   it('ignores trailing slashes and case', () => {
@@ -19,7 +19,7 @@ describe('resolveProfile', () => {
   })
 
   it('round-trips with profilePath', () => {
-    for (const id of PROFILE_IDS) expect(resolveProfile(profilePath(id))).toBe(id)
+    for (const id of PROFILE_IDS) expect(resolveProfile(profilePath(id))).toBe(isProfileEnabled(id) ? id : DEFAULT_PROFILE)
   })
 })
 

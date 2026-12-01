@@ -13,7 +13,7 @@ export type AudienceFlags = Readonly<Record<AudienceId, boolean>>
 export const AUDIENCES: AudienceFlags = {
   freelance: true,
   startups: true,
-  hire: true
+  hire: false
 }
 
 /** Service and FAQ ids that only make sense while the site says "open to full-time roles". */

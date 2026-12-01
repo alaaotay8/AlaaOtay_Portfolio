@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isProfileEnabled } from '@/content/profiles'
 import { computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -30,7 +31,7 @@ onMounted(() => setPageMeta(`${t('cv.title')} · Alaa Otay`, content.value.profi
 <template>
   <div class="container-x py-12 print:p-0">
     <div class="no-print mb-10 flex flex-wrap items-center gap-3">
-      <RouterLink to="/hire" class="label mr-auto hover:text-ink">← {{ t('nav.home') }}</RouterLink>
+      <RouterLink :to="isProfileEnabled('hire') ? '/hire' : '/'" class="label mr-auto hover:text-ink">← {{ t('nav.home') }}</RouterLink>
       <button type="button" class="min-h-11 rounded-full border border-line px-5 text-sm hover:border-ink" @click="print">{{ t('cv.print') }}</button>
       <a :href="pdf" download class="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-deep">{{ t('cv.pdf') }} ↓</a>
     </div>
