@@ -17,6 +17,7 @@ import AboutSection from '@/components/sections/AboutSection.vue'
 import TrustSection from '@/components/sections/TrustSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
 import MobileCta from '@/components/sections/MobileCta.vue'
+import IntroVideo from '@/components/sections/IntroVideo.vue'
 
 const SECTION_COMPONENTS: Readonly<Record<SectionId, Component>> = {
   work: WorkSection,
@@ -49,6 +50,7 @@ watchEffect(() => {
 <template>
   <div>
     <HeroSection />
+    <IntroVideo />
     <component :is="s.component" v-for="s in sections" :key="s.id" />
     <MobileCta />
   </div>

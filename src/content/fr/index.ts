@@ -7,6 +7,7 @@ import { capabilities } from './capabilities'
 import { services, process } from './services'
 import { about, story, experience, education, faq } from './about'
 import { trust, clients } from './trust'
+import { intro } from './intro'
 
 export const fr: ContentBundle = {
   about,
@@ -22,5 +23,6 @@ export const fr: ContentBundle = {
   education,
   faq,
   trust,
-  clients
+  clients,
+  intro
 }

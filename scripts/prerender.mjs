@@ -22,6 +22,7 @@ const vite = await createServer({ root: ROOT, logLevel: 'error', server: { middl
 const { getContent } = await vite.ssrLoadModule('/src/content/index.ts')
 const { PROFILES, PROFILE_IDS, isProfileEnabled, profilePath } = await vite.ssrLoadModule('/src/content/profiles.ts')
 const { LINKS } = await vite.ssrLoadModule('/src/content/links.ts')
+const { INTRO_MEDIA, INTRO_PUBLISHED } = await vite.ssrLoadModule('/src/content/introMedia.ts')
 await vite.close()
 
 const c = getContent('en')
@@ -92,6 +93,25 @@ const faqLd = (faq) => ({
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
 })
 
+const introCut = INTRO_MEDIA.landscape
+const videoLd = {
+  '@type': 'VideoObject',
+  '@id': `${SITE}/#intro-video`,
+  name: `${c.about.name} · ${c.intro.title}`,
+  description: c.intro.lede,
+  thumbnailUrl: `${SITE}${introCut.poster}`,
+  contentUrl: `${SITE}${introCut.src}`,
+  uploadDate: INTRO_PUBLISHED,
+  duration: introCut.isoDuration,
+  inLanguage: 'en',
+  transcript: c.intro.transcript.join(' '),
+  author: { '@id': `${SITE}/#person` }
+}
+
+function introHtml() {
+  return `<section><h2>${esc(c.intro.title)}</h2><p>${esc(c.intro.lede)}</p><p><a href="${introCut.src}">Watch the intro film (${esc(introCut.length)})</a></p><h3>Transcript</h3><p>${esc(c.intro.transcript.join(' '))}</p></section>`
+}
+
 // ---------- static body ----------
 function contactHtml() {
   return `<section><h2>Contact</h2><p><a href="mailto:${esc(LINKS.email)}">${esc(LINKS.email)}</a> · <a href="${esc(LINKS.booking)}">Book a free 30-minute call</a> · <a href="${esc(LINKS.linkedin)}">LinkedIn</a> · <a href="${esc(LINKS.github)}">GitHub</a></p></section>`
@@ -108,7 +128,7 @@ function profileBody(id) {
   const faq = faqFor(id)
     .map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`)
     .join('')
-  return `<h1>${esc(copy.headline)}</h1><p>${esc(copy.lede)}</p><p>${esc(copy.note)}</p>
+  return `<h1>${esc(copy.headline)}</h1><p>${esc(copy.lede)}</p><p>${esc(copy.note)}</p>${introHtml()}
 <section><h2>${esc(copy.servicesTitle)}</h2><ul>${services}</ul></section>
 <section><h2>${esc(copy.workTitle)}</h2><ul>${work}</ul></section>
 <section><h2>FAQ</h2><dl>${faq}</dl></section>${contactHtml()}`
@@ -135,7 +155,7 @@ const pages = [
   ...enabledProfiles.map((id) => {
     const copy = c.profiles[id]
     const path = profilePath(id)
-    return { path, title: copy.seoTitle, description: copy.seoDescription, body: profileBody(id), extra: [faqLd(faqFor(id))] }
+    return { path, title: copy.seoTitle, description: copy.seoDescription, body: profileBody(id), extra: [faqLd(faqFor(id)), videoLd] }
   }),
   ...caseSlugs.map((slug) => {
     const p = c.projects.find((x) => x.slug === slug)
@@ -195,6 +215,11 @@ const freelance = isProfileEnabled('freelance') ? 'freelance' : 'default'
 const llms = `# ${c.about.name}
 
 > Full-stack, AI automation and GTM engineer in Monastir, Tunisia (UTC+1). Builds MVPs, n8n and AI automations and outbound GTM engines, and works as a fractional CTO. Day job: full-time and remote at eSteps Health and Mitus AI (CTO). Client projects run on weekday evenings and weekends, one at a time. Site in English and French (add ?lang=fr).
+
+## Intro film
+
+- [Watch the intro film (${introCut.length})](${SITE}${introCut.src}): ${c.intro.lede}
+- Transcript: ${c.intro.transcript.join(' ')}
 
 ## Services and typical budgets (EUR)
 

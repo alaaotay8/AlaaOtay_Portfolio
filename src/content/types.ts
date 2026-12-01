@@ -323,6 +323,24 @@ export interface Client {
   place: string
 }
 
+/** The narrated intro film shown after the hero (landscape on wide screens, portrait on phones). */
+export interface IntroVideo {
+  eyebrow: string
+  title: string
+  lede: string
+  /** Accessible name of the play button; "{length}" is replaced with the running time. */
+  play: string
+  /** Short visible label on the play button. */
+  playShort: string
+  /** Button that turns the muted autoplay preview into the full film with sound. */
+  soundOn: string
+  transcriptLabel: string
+  /** The narration, one spoken line per entry. */
+  transcript: string[]
+  /** Shown under the player when the film's language differs from the page's. */
+  languageNote?: string
+}
+
 export interface ContentBundle {
   about: About
   profiles: Record<ProfileId, ProfileCopy>
@@ -338,4 +356,5 @@ export interface ContentBundle {
   faq: Faq[]
   trust: TrustContent
   clients: Client[]
+  intro: IntroVideo
 }
