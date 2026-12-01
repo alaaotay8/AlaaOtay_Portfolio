@@ -23,7 +23,7 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
     metrics: ['scan', 'tests', 'leadTime', 'workflows'],
     services: ['automation', 'agents', 'mvp', 'fractional', 'rescue'],
     faq: ['freelanceAvailability', 'scope', 'stack', 'ownership', 'timezone', 'nda'],
-    trust: ['ownership', 'releases', 'hardening', 'price', 'alerts', 'reply']
+    trust: ['ownership', 'releases', 'hardening', 'price', 'demo', 'reply']
   },
   freelance: {
     id: 'freelance',
@@ -57,7 +57,7 @@ export const PROFILES: Readonly<Record<ProfileId, ProfileConfig>> = {
     metrics: ['scan', 'commits', 'releases', 'workflows'],
     services: ['fractional', 'founding', 'mvp', 'gtm'],
     faq: ['startupRole', 'scope', 'stack', 'timezone', 'nda', 'ownership'],
-    trust: ['releases', 'alerts', 'security', 'ownership', 'demo', 'handbook']
+    trust: ['releases', 'reviews', 'security', 'ownership', 'demo', 'handbook']
   },
   hire: {
     id: 'hire',

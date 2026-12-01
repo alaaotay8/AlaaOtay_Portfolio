@@ -18,8 +18,12 @@ const playing = ref(false)
 const userPaused = ref(false)
 const loaded = ref(false)
 const reduced = ref(false)
-const posterSrc = computed(() => image(props.poster).src)
+const failed = ref(false)
+/** Poster loads only once the tile is near the viewport. */
+const near = ref(false)
+const posterSrc = computed(() => (near.value ? image(props.poster).src : undefined))
 let observer: IntersectionObserver | undefined
+let nearObserver: IntersectionObserver | undefined
 
 async function play(): Promise<void> {
   const el = video.value
@@ -30,15 +34,13 @@ async function play(): Promise<void> {
   }
   try {
     await el.play()
-    playing.value = true
   } catch {
-    playing.value = false
+    // Autoplay refused or interrupted by pause(); the play/pause events keep the state right.
   }
 }
 
 function pause(): void {
   video.value?.pause()
-  playing.value = false
 }
 
 function toggle(): void {
@@ -53,7 +55,20 @@ function toggle(): void {
 
 onMounted(() => {
   reduced.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduced.value || !('IntersectionObserver' in window) || !root.value) return
+  if (!('IntersectionObserver' in window) || !root.value) {
+    near.value = true
+    return
+  }
+  nearObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return
+      near.value = true
+      nearObserver?.disconnect()
+    },
+    { rootMargin: '600px 0px' }
+  )
+  nearObserver.observe(root.value)
+  if (reduced.value) return
   observer = new IntersectionObserver(
     ([entry]) => {
       if (entry.intersectionRatio >= VISIBLE_RATIO && !userPaused.value) void play()
@@ -63,7 +78,10 @@ onMounted(() => {
   )
   observer.observe(root.value)
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  nearObserver?.disconnect()
+})
 </script>
 
 <template>
@@ -78,13 +96,17 @@ onBeforeUnmount(() => observer?.disconnect())
       playsinline
       preload="none"
       :aria-label="label"
+      @play="playing = true"
+      @pause="playing = false"
+      @error="failed = true"
     ></video>
 
-    <span class="data pointer-events-none absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-night/85 px-2.5 py-1 text-night-ink">
+    <span v-if="!failed" class="data pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-night/85 px-2.5 py-1 text-night-ink">
       <span class="h-1.5 w-1.5 rounded-full" :class="playing ? 'bg-danger' : 'bg-night-ink/60'" aria-hidden="true"></span>{{ t('demo.live') }}
     </span>
 
     <button
+      v-if="!failed"
       type="button"
       class="absolute bottom-3 right-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-night/85 text-night-ink transition-colors duration-200 hover:bg-lemon hover:text-on-lemon"
       :aria-label="playing ? t('demo.pause') : t('demo.play')"

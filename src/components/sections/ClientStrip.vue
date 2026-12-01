@@ -25,7 +25,7 @@ const content = useContent()
 
 <style scoped>
 .ticker {
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 .track {

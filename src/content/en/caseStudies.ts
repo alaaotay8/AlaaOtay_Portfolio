@@ -205,7 +205,7 @@ const ops: CaseStudy = {
     { value: '$0.24', label: 'for 1,042 Gemini calls' }
   ],
   media: [
-    { kind: 'image', key: 'ops-overview', alt: 'Mission-control overview with campaign progress and workflow health', caption: 'Mission control: what ran, what failed, what is next.' },
+    { kind: 'image', key: 'ops-briefing', alt: 'Mission-control overview with campaign progress and workflow health', caption: 'Mission control: what ran, what failed, what is next.' },
     { kind: 'image', key: 'ops-insights', alt: 'Insights hub with a weekly AI strategy memo and recent activity', caption: 'Insights hub with the weekly AI memo and the ops assistant.' },
     { kind: 'image', key: 'ops-systems', alt: 'Automation systems view with per-system success rates', caption: 'Every automation system with its success rate and cost.' },
     { kind: 'image', key: 'n8n-chatbot', alt: 'n8n canvas of the RAG chatbot v4.2', caption: 'Chatbot v4.2 on n8n: retrieval, answer, confidence, escalation.' }
@@ -216,7 +216,7 @@ const ops: CaseStudy = {
 const esteps: CaseStudy = {
   slug: 'esteps-care-platform',
   kicker: 'eSteps Health · tech lead',
-  headline: 'A medical wearable platform with 1,325 of 1,325 tests green',
+  headline: 'Gait data from insole to doctor, safely',
   context:
     'eSteps makes a smart insole that measures gait for clinicians. Data flows from the insole to a phone over Bluetooth, through MQTT into the cloud, and onto a doctor dashboard. From June to September 2026 I was tech lead across the backend, the dashboard and the mobile releases.',
   role: [
@@ -303,7 +303,12 @@ const esteps: CaseStudy = {
   ],
   media: [
     { kind: 'image', key: 'esteps-insole', alt: 'eSteps smart insoles on a wooden floor', caption: 'The insole. Everything else exists to make its data trustworthy.' },
-    { kind: 'image', key: 'esteps-dashboard', alt: 'Doctor dashboard headline showing how many patients need review this week', caption: 'Doctor dashboard: who needs attention this week.' },
+    { kind: 'image', key: 'esteps-overview', alt: 'Doctor dashboard overview: one patient needs review this week, with weekly compliance and session counts', caption: 'Doctor dashboard in production: who needs attention this week. Demo clinic data.' },
+    { kind: 'image', key: 'esteps-gait', alt: 'Gait at a glance: stride time, steps per minute and ground time with trend sparklines for timed walk tests', caption: 'Gait at a glance: stride time, cadence and ground time from the insole signal.' },
+    { kind: 'image', key: 'esteps-roster', alt: 'Patient roster with status, EDSS score, engagement and last seen, filterable by review state', caption: 'Patient roster: filter by who needs review, who went silent, who is stable.' },
+    { kind: 'image', key: 'esteps-redesign-overview', alt: 'Proposed dashboard redesign listing the patients needing attention with Open and Mark reviewed actions', caption: 'Redesign I proposed: the overview names the patient and lets the doctor act in one click.' },
+    { kind: 'image', key: 'esteps-redesign-patient', alt: 'Proposed patient view showing gait numbers, why the patient was flagged, and log note or mark reviewed actions', caption: 'Proposed patient view: who, what changed, why it was flagged, and the next action.' },
+    { kind: 'image', key: 'esteps-flow', alt: 'User-flow diagram from login to overview to a five-step patient read ending in a closed review', caption: 'The doctor journey I mapped: from a deep link to a closed review, with no dead ends.' },
     { kind: 'image', key: 'esteps-app', alt: 'Mobile app walk-test results screen', caption: 'Patient app: walk-test results.' }
   ],
   next: 'Per-patient silence alerts, so a clinician knows the same day when a sensor stops sending.'
@@ -499,7 +504,7 @@ const conductores: CaseStudy = {
     {
       kind: 'video',
       src: '/media/conductores-demo.mp4',
-      poster: 'cu-poster',
+      poster: 'cu-clean',
       caption: 'Rider and driver apps side by side during a trip (Spanish UI).'
     },
     { kind: 'image', key: 'cu-map', alt: 'Rider app map screen asking where to go', caption: 'Rider app, original Taxini build.' },

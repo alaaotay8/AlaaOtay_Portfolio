@@ -55,8 +55,8 @@ const ctaHref = computed(() => {
           />
         </div>
         <div class="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5">
-          <p class="text-[0.875rem] font-medium" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.forWho }}</p>
-          <h3 class="heading mt-2 text-step-2">{{ s.name }}</h3>
+          <p class="text-[0.875rem] font-medium md:min-h-[2lh]" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.forWho }}</p>
+          <h3 class="heading mt-2 text-step-2 md:min-h-[2lh]">{{ s.name }}</h3>
           <p class="mt-3 flex flex-wrap items-baseline gap-x-3">
             <span class="display text-[1.75rem] leading-none" :class="i === 0 ? 'text-lemon dark:text-on-brand' : 'text-brand'">{{ s.price || t('services.priceFallback') }}</span>
             <span class="text-[0.9375rem]" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.timeline }}</span>
@@ -81,7 +81,7 @@ const ctaHref = computed(() => {
     </ul>
 
     <div v-if="others.length" class="mt-8">
-      <h3 class="label mb-3">{{ t('services.also') }}</h3>
+      <h3 class="eyebrow mb-3">{{ t('services.also') }}</h3>
       <ul class="divide-y divide-line rounded-xl2 border border-line bg-surface">
         <li v-for="s in others" :key="s.id" class="grid gap-1 px-5 py-4 sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-7">
           <p class="font-semibold text-ink sm:col-span-3">{{ s.name }}</p>

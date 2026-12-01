@@ -205,7 +205,7 @@ const ops: CaseStudy = {
     { value: '0,24 $', label: 'pour 1 042 appels Gemini' }
   ],
   media: [
-    { kind: 'image', key: 'ops-overview', alt: 'Vue d’ensemble de la supervision avec l’avancement des campagnes et la santé des workflows', caption: 'Supervision : ce qui a tourné, ce qui a échoué, ce qui vient ensuite.' },
+    { kind: 'image', key: 'ops-briefing', alt: 'Vue d’ensemble de la supervision avec l’avancement des campagnes et la santé des workflows', caption: 'Supervision : ce qui a tourné, ce qui a échoué, ce qui vient ensuite.' },
     { kind: 'image', key: 'ops-insights', alt: 'Hub d’analyses avec un mémo stratégique IA hebdomadaire et l’activité récente', caption: 'Hub d’analyses avec le mémo IA hebdomadaire et l’assistant ops.' },
     { kind: 'image', key: 'ops-systems', alt: 'Vue des systèmes d’automatisation avec le taux de réussite de chacun', caption: 'Chaque système d’automatisation avec son taux de réussite et son coût.' },
     { kind: 'image', key: 'n8n-chatbot', alt: 'Canevas n8n du chatbot RAG v4.2', caption: 'Chatbot v4.2 sur n8n : recherche, réponse, confiance, escalade.' }
@@ -216,7 +216,7 @@ const ops: CaseStudy = {
 const esteps: CaseStudy = {
   slug: 'esteps-care-platform',
   kicker: 'eSteps Health · tech lead',
-  headline: 'Une plateforme médicale connectée avec 1 325 tests sur 1 325 au vert',
+  headline: 'Les données de marche, de la semelle au médecin, en sécurité',
   context:
     'eSteps fabrique une semelle connectée qui mesure la marche pour les cliniciens. Les données passent de la semelle au téléphone en Bluetooth, puis par MQTT vers le cloud, jusqu’au tableau de bord du médecin. De juin à septembre 2026, j’ai été tech lead sur le backend, le tableau de bord et les versions mobiles.',
   role: [
@@ -303,7 +303,12 @@ const esteps: CaseStudy = {
   ],
   media: [
     { kind: 'image', key: 'esteps-insole', alt: 'Semelles connectées eSteps sur un parquet', caption: 'La semelle. Tout le reste existe pour rendre ses données fiables.' },
-    { kind: 'image', key: 'esteps-dashboard', alt: 'En-tête du tableau de bord médecin indiquant combien de patients sont à revoir cette semaine', caption: 'Tableau de bord médecin : qui a besoin d’attention cette semaine.' },
+    { kind: 'image', key: 'esteps-overview', alt: 'Vue d’ensemble du tableau de bord médecin : un patient à revoir cette semaine, avec l’observance et le nombre de sessions', caption: 'Tableau de bord médecin en production : qui a besoin d’attention cette semaine. Données d’une clinique de démonstration.' },
+    { kind: 'image', key: 'esteps-gait', alt: 'La marche en un coup d’œil : temps de foulée, pas par minute et temps d’appui avec courbes de tendance', caption: 'La marche en un coup d’œil : foulée, cadence et temps d’appui issus du signal de la semelle.' },
+    { kind: 'image', key: 'esteps-roster', alt: 'Liste des patients avec statut, score EDSS, engagement et dernière activité, filtrable par état de revue', caption: 'Liste des patients : à revoir, silencieux, stables, en un filtre.' },
+    { kind: 'image', key: 'esteps-redesign-overview', alt: 'Refonte proposée du tableau de bord listant les patients à surveiller avec les actions Ouvrir et Marquer comme revu', caption: 'Refonte que j’ai proposée : la vue d’ensemble nomme le patient et permet d’agir en un clic.' },
+    { kind: 'image', key: 'esteps-redesign-patient', alt: 'Vue patient proposée avec les chiffres de marche, la raison du signalement et les actions note ou revu', caption: 'Vue patient proposée : qui, ce qui a changé, pourquoi il est signalé, et l’action suivante.' },
+    { kind: 'image', key: 'esteps-flow', alt: 'Parcours utilisateur de la connexion à la vue d’ensemble puis une lecture patient en cinq étapes jusqu’à une revue close', caption: 'Le parcours médecin que j’ai cartographié : d’un lien direct à une revue close, sans impasse.' },
     { kind: 'image', key: 'esteps-app', alt: 'Écran de résultats du test de marche dans l’app mobile', caption: 'App patient : résultats du test de marche.' }
   ],
   next: 'Des alertes de silence par patient, pour qu’un clinicien sache le jour même qu’un capteur n’envoie plus rien.'
@@ -499,7 +504,7 @@ const conductores: CaseStudy = {
     {
       kind: 'video',
       src: '/media/conductores-demo.mp4',
-      poster: 'cu-poster',
+      poster: 'cu-clean',
       caption: 'Apps passager et chauffeur côte à côte pendant une course (interface en espagnol).'
     },
     { kind: 'image', key: 'cu-map', alt: 'Écran carte de l’app passager demandant la destination', caption: 'App passager, version Taxini d’origine.' },

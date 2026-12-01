@@ -17,7 +17,7 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React 19', 'Node', 'Postgres', 'FastAPI', 'YOLOv11', 'RF-DETR', 'DBOS', 'Azure', 'Claude API'],
     metric: { value: '115×', label: 'faster player scans', note: '61.6 min → 32 s', tone: 'signal' },
     cover: { kind: 'image', key: 'mitus-hero', alt: 'Mitus AI landing visual: a runner rendered as a skeleton with joint-load overlays' },
-    demo: { src: '/media/mitus-rehab-demo.mp4', poster: 'mitus-rehab-reco' },
+    demo: { src: '/media/mitus-rehab-demo.mp4', poster: 'mitus-rehab-board' },
     caseStudy: true,
     links: [
       { label: 'mitus.ai', href: 'https://mitus.ai' },
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     outcome: 'Put five AI automations under control: leads handled twice as fast, 14 hours of ops work saved every week.',
     challenge: 'Five AI automations ran with no way to tell what ran, what failed, what it cost, or whether an AI reply was safe to send.',
     visual: 'browser',
-    frameLabel: 'Mission control',
+    frameLabel: 'Ops briefing',
     client: 'eSteps Health · engineering thesis',
     role: 'Architect and sole engineer',
     period: 'Feb → Jul 2026',
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     kinds: ['ai', 'automation', 'fullstack', 'security'],
     stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'n8n', 'Gemini', 'Vue 3', 'Docker', 'Locust'],
     metric: { value: '−52%', label: 'lead processing time', note: '8 → 3.8 min', tone: 'signal' },
-    cover: { kind: 'image', key: 'ops-overview', alt: 'Mission-control dashboard showing pipeline health, campaign progress and activity feed' },
+    cover: { kind: 'image', key: 'ops-briefing', alt: 'AI ops morning briefing: decision hub and today’s priorities, with overdue follow-ups, tasks due today and hot uncontacted leads' },
     caseStudy: true,
     links: [{ label: 'Source (GitHub)', href: 'https://github.com/alaaotay-estepshealth/eSteps-Operations-dashboard' }]
   },
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       '140 n8n workflows across 17 systems: multi-channel outbound with an AI reply classifier and consent gates, public-data prospecting, a RAG chatbot on web and WhatsApp, hiring pipelines and ops alerts.',
     kinds: ['automation', 'ai', 'data'],
     stack: ['n8n', 'Supabase', 'pgvector', 'Gemini', 'OpenAI', 'Claude', 'Clay', 'Attio', 'Twilio'],
-    metric: { value: '0', label: 'bounces on 128 cold emails', note: '306 checks passing', tone: 'signal' },
+    metric: { value: '140', label: 'n8n workflows in 17 systems', note: '118 live · 0 bounces on 128 cold emails', tone: 'signal' },
     cover: { kind: 'image', key: 'n8n-outreach', alt: 'n8n canvas of the outreach engine with branching scoring and sequencing nodes' },
     caseStudy: true
   },
@@ -95,8 +95,8 @@ export const projects: Project[] = [
     kinds: ['fullstack', 'product', 'security'],
     stack: ['FastAPI', 'SQLModel', 'Supabase Realtime', 'Vue 3', 'Pinia', 'Mapbox', 'Railway', 'Vercel'],
     metric: { value: '241', label: 'automated tests', note: '36 merged pull requests', tone: 'plain' },
-    cover: { kind: 'image', key: 'cu-demo', alt: 'Rider and driver apps side by side on a dark map during a trip' },
-    demo: { src: '/media/conductores-demo.mp4', poster: 'cu-poster', fit: 'contain' },
+    cover: { kind: 'image', key: 'cu-clean', alt: 'Rider and driver apps side by side on a dark map during a trip' },
+    demo: { src: '/media/conductores-demo.mp4', poster: 'cu-clean', fit: 'contain' },
     caseStudy: true,
     links: [
       { label: 'Live demo (Taxini)', href: 'https://taxini-app.vercel.app' },

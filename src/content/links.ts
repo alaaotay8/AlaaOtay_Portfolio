@@ -5,6 +5,7 @@ export const LINKS = {
   github: 'https://github.com/alaaotay8',
   whatsapp: 'https://wa.me/21654056747',
   site: 'https://alaaotay.netlify.app',
+  mitusYoutube: 'https://www.youtube.com/@MitusAi-c7v',
   /** Cal.com / Calendly URL. Empty → booking buttons scroll to the contact form. */
   booking: '',
   cv: { en: '/cv_en.pdf', fr: '/cv_fr.pdf' }

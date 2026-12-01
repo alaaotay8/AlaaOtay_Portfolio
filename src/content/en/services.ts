@@ -31,7 +31,7 @@ export const services: Service[] = [
     includes: ['Architecture and data model', 'Vue or React frontend', 'FastAPI or Node on Postgres', 'Deploy, monitoring and handover'],
     timeline: '4–6 weeks',
     price: 'From €6,000',
-    image: 'cu-demo',
+    image: 'cu-clean',
     proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo'
   },
   {

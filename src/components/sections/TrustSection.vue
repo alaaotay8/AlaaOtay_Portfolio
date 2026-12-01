@@ -24,7 +24,7 @@ const items = computed(() =>
 
     <div class="mt-12 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
       <!-- Promises -->
-      <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
+      <ul class="grid content-start gap-x-10 sm:grid-cols-2 lg:col-span-7">
         <li v-for="(item, i) in items" :key="item.id" v-reveal="(i % 2) * 70" class="flex gap-4 border-t border-line py-6">
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><StageIcon :name="item.icon" /></span>
           <div>

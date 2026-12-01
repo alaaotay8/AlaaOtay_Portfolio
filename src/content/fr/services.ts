@@ -31,7 +31,7 @@ export const services: Service[] = [
     includes: ['Architecture et modèle de données', 'Frontend Vue ou React', 'FastAPI ou Node sur Postgres', 'Déploiement, supervision et passation'],
     timeline: '4–6 semaines',
     price: 'À partir de 6 000 €',
-    image: 'cu-demo',
+    image: 'cu-clean',
     proof: 'Conductores Unidos : 36 PR, 241 tests, démo en ligne'
   },
   {

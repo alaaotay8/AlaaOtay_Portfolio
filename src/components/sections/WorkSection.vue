@@ -8,6 +8,8 @@ import { useProfile } from '@/composables/useProfile'
 import type { Project } from '@/content/types'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
 import ProjectVisual from './ProjectVisual.vue'
+import DemoReel from '@/components/ui/DemoReel.vue'
+import { MITUS_VIDEOS } from '@/content/videos'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -35,7 +37,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
         <ProjectVisual :project="feature" sizes="(min-width: 1024px) 720px, 100vw" />
       </div>
       <div class="lg:col-span-5">
-        <p class="data text-muted">{{ feature.client }} · {{ feature.period }}</p>
+        <p class="data text-muted">{{ feature.client }} · <span class="whitespace-nowrap">{{ feature.period }}</span></p>
         <h3 class="heading mt-3 text-step-3 text-ink">
           <RouterLink v-if="feature.caseStudy" :to="`/work/${feature.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ feature.title }}</RouterLink>
           <template v-else>{{ feature.title }}</template>
@@ -77,7 +79,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
           <ProjectVisual :project="p" :sizes="wide ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 768px) 50vw, 100vw'" />
         </div>
         <div :class="wide && 'md:order-1 md:col-span-5'">
-          <p class="data text-muted">{{ p.client }} · {{ p.period }}</p>
+          <p class="data text-muted">{{ p.client }} · <span class="whitespace-nowrap">{{ p.period }}</span></p>
           <h3 class="heading mt-2 text-step-2 text-ink">
             <RouterLink v-if="p.caseStudy" :to="`/work/${p.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ p.title }}</RouterLink>
             <template v-else>{{ p.title }}</template>
@@ -103,6 +105,18 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
       </article>
     </div>
 
+    <!-- Product demos -->
+    <div class="mt-20 lg:mt-24" v-reveal>
+      <div class="mb-6 grid gap-3 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="eyebrow">{{ t('demo.label') }}</p>
+          <h3 class="heading mt-2 text-step-2 text-ink">{{ t('demo.reel') }}</h3>
+        </div>
+        <p class="max-w-[52ch] text-[0.9375rem] text-muted lg:col-span-5">{{ t('demo.reelIntro') }}</p>
+      </div>
+      <DemoReel :videos="MITUS_VIDEOS" />
+    </div>
+
     <!-- More work, collapsed -->
     <details v-if="more.length" class="more group/more mt-16 rounded-xl2 border border-line bg-surface lg:mt-20">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 sm:px-7">
@@ -116,7 +130,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
         <li v-for="p in more" :key="p.slug" class="grid gap-2 px-5 py-5 sm:px-7 md:grid-cols-12 md:gap-6">
           <div class="md:col-span-4">
             <p class="font-semibold text-ink">{{ p.title }}</p>
-            <p class="data text-muted">{{ p.client }} · {{ p.period }}</p>
+            <p class="data text-muted">{{ p.client }} · <span class="whitespace-nowrap">{{ p.period }}</span></p>
           </div>
           <p class="text-[0.9375rem] text-muted md:col-span-6">{{ p.outcome }}</p>
           <div class="md:col-span-2 md:text-right">

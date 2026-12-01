@@ -73,11 +73,11 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       'CTO at Mitus AI: 1,745 commits and 387 PRs in a year, GPU computer vision, Claude assistant, release ownership. Available as founding engineer or fractional CTO.'
   },
   hire: {
-    name: 'Company',
+    name: 'Hiring',
     hint: 'You are hiring',
     eyebrow: 'Full-stack & AI engineer · Tunisia, UTC+1 · remote or relocation',
-    headline: 'Production systems, measured results, claims you can check.',
-    accent: 'claims you can check.',
+    headline: 'Production systems with results you can check.',
+    accent: 'you can check.',
     lede: 'Software engineering degree (ISIMM, 2026). CTO at Mitus AI and previously tech lead on the eSteps smart-insole platform. I own architecture, delivery, security reviews and releases for products used by clinics and sports clubs.',
     ctas: [
       { label: 'Download CV', href: LINKS.cv.en, kind: 'primary', download: true },

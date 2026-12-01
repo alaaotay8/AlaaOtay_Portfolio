@@ -15,7 +15,7 @@ const content = useContent()
           image-key="portrait"
           :alt="content.about.portraitAlt"
           sizes="(min-width: 1024px) 460px, 90vw"
-          img-class="aspect-[4/5] w-full rounded-[1.75rem] object-cover object-top"
+          img-class="aspect-[4/5] w-full rounded-[1.75rem] object-cover object-top grayscale"
         />
         <figcaption class="absolute -bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 shadow-lift sm:left-8 sm:right-auto">
           <span class="status-dot" aria-hidden="true"></span>
@@ -31,16 +31,12 @@ const content = useContent()
         </div>
 
         <dl class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl2 border border-line bg-line sm:grid-cols-4">
-          <div v-for="f in content.about.facts" :key="f.label" class="flex flex-col-reverse gap-2 bg-surface p-4">
+          <div v-for="f in content.about.facts" :key="f.label" class="flex flex-col-reverse justify-end gap-2 bg-surface p-4">
             <dt class="text-[0.8125rem] leading-snug text-muted">{{ f.label }}</dt>
             <dd class="display text-[1.75rem] leading-none text-brand">{{ f.value }}</dd>
           </div>
         </dl>
 
-        <p class="mt-6 text-[0.9375rem] text-muted">
-          <span class="font-semibold text-ink">{{ t('experience.languages') }}:</span>
-          {{ content.about.languages.map((l) => `${l.name} (${l.level})`).join(', ') }}
-        </p>
       </div>
     </div>
   </section>

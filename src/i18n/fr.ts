@@ -41,14 +41,26 @@ const fr: Messages = {
     contact: 'Contact'
   },
   hero: {
+    pause: 'Mettre la rotation en pause',
+    resume: 'Reprendre la rotation',
     board: 'En production',
     clients: 'Pour qui j’ai construit',
     show: 'Afficher'
   },
   demo: {
+    label: 'Démos',
     live: 'Démo produit',
     play: 'Lire la démo',
-    pause: 'Mettre la démo en pause'
+    pause: 'Mettre la démo en pause',
+    reel: 'Le produit en action',
+    reelIntro: 'Démos de Mitus AI enregistrées sur l’application en production. Rien ne se charge depuis YouTube avant que vous lanciez la lecture.',
+    channel: 'Toutes les vidéos sur YouTube',
+    watch: 'Lire la vidéo',
+    audience: {
+      coach: 'Coach',
+      clinician: 'Clinicien',
+      model3d: 'Modèle 3D'
+    },
   },
   compare: {
     before: 'Avant',
@@ -130,6 +142,7 @@ const fr: Messages = {
     invalid: 'Ajoutez votre nom, un e-mail valide et un message.'
   },
   caseStudy: {
+    client: 'Client',
     back: 'Tous les projets',
     context: 'Contexte',
     role: 'Mon rôle',

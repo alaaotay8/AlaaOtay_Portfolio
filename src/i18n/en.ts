@@ -39,14 +39,26 @@ const en = {
     contact: 'Contact'
   },
   hero: {
+    pause: 'Pause the rotation',
+    resume: 'Resume the rotation',
     board: 'Running in production',
     clients: 'Who I have built for',
     show: 'Show'
   },
   demo: {
+    label: 'Demos',
     live: 'Product demo',
     play: 'Play demo',
-    pause: 'Pause demo'
+    pause: 'Pause demo',
+    reel: 'Watch the product run',
+    reelIntro: 'Mitus AI demos recorded on the production app. Nothing loads from YouTube until you press play.',
+    channel: 'All videos on YouTube',
+    watch: 'Play video',
+    audience: {
+      coach: 'Coach',
+      clinician: 'Clinician',
+      model3d: '3D model'
+    },
   },
   compare: {
     before: 'Before',
@@ -128,6 +140,7 @@ const en = {
     invalid: 'Please add your name, a valid email and a message.'
   },
   caseStudy: {
+    client: 'Client',
     back: 'All work',
     context: 'Context',
     role: 'My role',

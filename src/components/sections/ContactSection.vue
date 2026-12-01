@@ -46,12 +46,12 @@ async function copyEmail(): Promise<void> {
             <p class="mt-5 max-w-[46ch] text-step-1 leading-snug text-on-brand/85" v-reveal="80">{{ copy.contactIntro }}</p>
 
             <div class="mt-10" v-reveal="140">
-              <p class="text-[0.875rem] font-semibold text-on-brand/75">{{ t('contact.email') }}</p>
+              <p class="text-[0.875rem] font-semibold text-on-brand">{{ t('contact.email') }}</p>
               <div class="mt-2 flex flex-wrap items-center gap-3">
                 <a :href="`mailto:${LINKS.email}`" class="heading break-all text-[clamp(1.35rem,1rem+1.6vw,2rem)] underline decoration-on-brand/40 decoration-2 underline-offset-[0.2em] hover:decoration-lemon">{{ LINKS.email }}</a>
                 <button
                   type="button"
-                  class="min-h-10 rounded-full bg-on-brand/15 px-4 text-[0.875rem] font-semibold transition-colors hover:bg-lemon hover:text-on-lemon"
+                  class="min-h-10 rounded-full bg-on-brand px-4 text-[0.875rem] font-semibold text-brand transition-colors hover:bg-lemon hover:text-on-lemon"
                   @click="copyEmail"
                 >
                   <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
@@ -59,13 +59,13 @@ async function copyEmail(): Promise<void> {
               </div>
             </div>
 
-            <ul class="mt-10 flex flex-wrap gap-2">
+            <ul class="mt-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               <li v-for="l in links" :key="l.label">
                 <a
                   :href="l.href"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-on-brand/30 px-4 text-[0.9375rem] font-medium transition-colors hover:border-lemon hover:bg-lemon hover:text-on-lemon"
+                  class="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-on-brand/40 sm:w-auto px-4 text-[0.9375rem] font-medium transition-colors hover:border-lemon hover:bg-lemon hover:text-on-lemon"
                   >{{ l.label }} <span aria-hidden="true">↗</span><span class="sr-only">({{ t('a11y.external') }})</span></a
                 >
               </li>

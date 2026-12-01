@@ -15,10 +15,9 @@ const { switchTo } = useProfile(router)
 <template>
   <nav :aria-label="t('switcher.label')" class="grid gap-3 sm:grid-cols-3">
     <p class="label sm:col-span-3">{{ t('switcher.label') }}</p>
-    <RouterLink
-      v-for="(p, i) in SELECTABLE_PROFILES"
-      :key="p"
-      :to="profilePath(p)"
+    <RouterLink v-for="(p, i) in SELECTABLE_PROFILES" :key="p" v-slot="{ href }" :to="profilePath(p)" custom>
+      <a
+      :href="href"
       v-reveal="i * 70"
       class="door group flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-5 py-4 text-left transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-soft"
       @click.prevent="switchTo(p)"
@@ -32,6 +31,7 @@ const { switchTo } = useProfile(router)
         class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition-colors duration-200 group-hover:bg-brand group-hover:text-on-brand"
         >→</span
       >
+      </a>
     </RouterLink>
   </nav>
 </template>

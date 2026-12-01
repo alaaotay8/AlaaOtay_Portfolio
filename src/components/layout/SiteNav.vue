@@ -45,7 +45,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
 <template>
   <header
     class="site-chrome sticky top-0 z-40 border-b transition-colors duration-300"
-    :class="scrolled || menuOpen ? 'border-line bg-bg/95' : 'border-transparent bg-bg/0'"
+    :class="scrolled || menuOpen ? 'border-line bg-bg' : 'border-transparent bg-bg/0'"
   >
     <nav class="container-x flex h-16 items-center gap-4" :aria-label="t('nav.home')">
       <RouterLink :to="profilePath(id)" class="group mr-auto flex items-center gap-3" :aria-label="`Alaa Otay, ${t('nav.home')}`">

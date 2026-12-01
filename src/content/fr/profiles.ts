@@ -73,11 +73,11 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       'CTO chez Mitus AI : 1 745 commits et 387 PR en un an, vision par ordinateur sur GPU, assistant Claude, responsabilité des mises en production. Disponible comme ingénieur fondateur ou CTO à temps partagé.'
   },
   hire: {
-    name: 'Entreprise',
+    name: 'Recrutement',
     hint: 'Vous recrutez',
     eyebrow: 'Ingénieur full-stack & IA · Tunisie, UTC+1 · à distance ou relocalisation',
-    headline: 'Des systèmes en production, des résultats mesurés, tout est vérifiable.',
-    accent: 'tout est vérifiable.',
+    headline: 'Des systèmes en production, des résultats vérifiables.',
+    accent: 'des résultats vérifiables.',
     lede: 'Diplôme d’ingénieur en génie logiciel (ISIMM, 2026). CTO chez Mitus AI, auparavant tech lead de la plateforme de semelles connectées eSteps. Je suis responsable de l’architecture, de la livraison, des revues de sécurité et des mises en production de produits utilisés par des cliniques et des clubs sportifs.',
     ctas: [
       { label: 'Télécharger le CV', href: LINKS.cv.fr, kind: 'primary', download: true },

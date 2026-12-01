@@ -22,6 +22,7 @@ export const trust: TrustContent = {
   verifyTitle: 'Vérifiez par vous-même',
   verify: [
     { label: 'Mitus AI, produit en ligne', meta: 'mitus.ai', href: 'https://mitus.ai' },
+    { label: 'Démos Mitus AI sur YouTube', meta: 'youtube / @MitusAi-c7v', href: LINKS.mitusYoutube },
     { label: 'Conductores Unidos, démo en ligne', meta: 'taxini-app.vercel.app', href: 'https://taxini-app.vercel.app' },
     { label: 'Application VTC, code public', meta: 'github / taxini-app-public', href: 'https://github.com/alaaotay8/taxini-app-public' },
     { label: 'Tableau de bord IA ops, code source', meta: 'github / eSteps-Operations-dashboard', href: 'https://github.com/alaaotay-estepshealth/eSteps-Operations-dashboard' },

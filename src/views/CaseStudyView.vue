@@ -13,6 +13,9 @@ import ProjectVisual from '@/components/sections/ProjectVisual.vue'
 import MediaImage from '@/components/ui/MediaImage.vue'
 import VideoPlayer from '@/components/ui/VideoPlayer.vue'
 import ButtonLink from '@/components/ui/ButtonLink.vue'
+import DemoReel from '@/components/ui/DemoReel.vue'
+import { PROJECT_VIDEOS } from '@/content/videos'
+import { hasImage, image } from '@/content/media'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -32,6 +35,24 @@ const nextProject = computed(() => {
   return content.value.projects.find((p) => p.slug === nextSlug)
 })
 
+const reel = computed(() => PROJECT_VIDEOS[slug.value] ?? [])
+
+/**
+ * Gallery layout per media index: the first image runs full width, tall (phone) shots are
+ * height-capped, and a lone last tile in the two-column grid also runs full width.
+ */
+const gallery = computed(() => {
+  const media = study.value?.media ?? []
+  const images = media.map((m, i) => ({ m, i })).filter(({ m }) => m.kind === 'image')
+  const layout: Record<number, { wide: boolean; tall: boolean }> = {}
+  images.forEach(({ m, i }, n) => {
+    const size = m.kind === 'image' && hasImage(m.key) ? image(m.key) : null
+    const pairedCount = images.length - 1
+    const isLoneLast = n === images.length - 1 && n > 0 && pairedCount % 2 === 1
+    layout[i] = { wide: n === 0 || isLoneLast, tall: !!size && size.height > size.width }
+  })
+  return layout
+})
 const ctas = useProfileCtas(profileId)
 const primaryCta = computed(() => ctas.value.find((c) => !c.download) ?? ctas.value[0])
 
@@ -62,7 +83,7 @@ watchEffect(() => {
       </div>
       <dl class="mt-12 grid gap-6 rounded-xl2 border border-line bg-surface p-6 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <dt class="label">{{ project.title }}</dt>
+          <dt class="label">{{ t('caseStudy.client') }}</dt>
           <dd class="mt-1 text-ink">{{ project.client }}</dd>
         </div>
         <div>
@@ -88,23 +109,34 @@ watchEffect(() => {
       <ResultGrid :items="study.results" />
     </section>
 
+    <!-- Product demos -->
+    <section v-if="reel.length" class="container-x mt-20" :aria-label="t('demo.reel')">
+      <div class="mb-6 grid gap-3 lg:grid-cols-12 lg:items-end">
+        <h2 class="heading text-step-2 text-ink lg:col-span-7">{{ t('demo.reel') }}</h2>
+        <p class="max-w-[52ch] text-[0.9375rem] text-muted lg:col-span-5">{{ t('demo.reelIntro') }}</p>
+      </div>
+      <DemoReel :videos="reel" />
+    </section>
+
     <!-- Context / role / constraints -->
     <section class="container-x mt-24 grid gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.context') }}</h2>
-        <p class="mt-4 text-step-1 leading-[1.55] text-ink">{{ study.context }}</p>
-      </div>
-      <div class="space-y-10 lg:col-span-4 lg:col-start-9">
+      <div class="space-y-10 lg:col-span-7">
         <div>
-          <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.role') }}</h2>
-          <ul class="mt-4 space-y-2 text-muted">
-            <li v-for="r in study.role" :key="r" class="flex gap-3"><span aria-hidden="true" class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>{{ r }}</li>
-          </ul>
+          <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.context') }}</h2>
+          <p class="mt-4 text-step-1 leading-[1.55] text-ink">{{ study.context }}</p>
         </div>
         <div>
           <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.constraints') }}</h2>
           <ul class="mt-4 space-y-2 text-muted">
             <li v-for="c in study.constraints" :key="c" class="flex gap-3"><span aria-hidden="true" class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-faint"></span>{{ c }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lg:col-span-4 lg:col-start-9">
+        <div class="rounded-xl2 border border-line bg-surface p-6">
+          <h2 class="heading text-step-1 text-ink">{{ t('caseStudy.role') }}</h2>
+          <ul class="mt-4 space-y-2 text-muted">
+            <li v-for="r in study.role" :key="r" class="flex gap-3"><span aria-hidden="true" class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>{{ r }}</li>
           </ul>
         </div>
       </div>
@@ -162,9 +194,18 @@ watchEffect(() => {
           <div v-if="m.kind === 'video'" class="md:col-span-2">
             <VideoPlayer :src="m.src" :poster="m.poster" :caption="m.caption" />
           </div>
-          <figure v-else v-reveal :class="i === 0 || (study.media[0]?.kind === 'video' && i === 1) ? 'md:col-span-2' : ''">
+          <figure v-else v-reveal :class="gallery[i]?.wide && 'md:col-span-2'">
             <div class="overflow-hidden rounded-xl2 border border-line bg-surface p-1.5 shadow-soft">
-              <MediaImage :image-key="m.key" :alt="m.alt" sizes="(min-width: 768px) 60vw, 100vw" img-class="w-full rounded-[calc(var(--radius)-0.375rem)]" />
+              <MediaImage
+                :image-key="m.key"
+                :alt="m.alt"
+                :sizes="gallery[i]?.wide ? '(min-width: 768px) 1200px, 100vw' : '(min-width: 768px) 600px, 100vw'"
+                :img-class="
+                  gallery[i]?.tall
+                    ? 'mx-auto max-h-[560px] w-auto rounded-[calc(var(--radius)-0.375rem)]'
+                    : 'aspect-[16/10] w-full rounded-[calc(var(--radius)-0.375rem)] object-cover object-top'
+                "
+              />
             </div>
             <figcaption v-if="m.caption" class="mt-3 text-sm text-muted">{{ m.caption }}</figcaption>
           </figure>
