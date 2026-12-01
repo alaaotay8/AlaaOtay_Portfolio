@@ -32,7 +32,7 @@ const SIZES: Readonly<Record<string, readonly [number, number]>> = {
   'mitus-report': [1283, 700],
   'n8n-chatbot': [1600, 757],
   'n8n-outreach': [1600, 728],
-  'ops-briefing': [1490, 452],
+  'ops-briefing': [1200, 452],
   'ops-insights': [1600, 728],
   'ops-systems': [1600, 761],
   portrait: [900, 1088],

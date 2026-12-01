@@ -13,7 +13,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'See the work', href: '#work', kind: 'primary' },
       { label: 'Download CV', href: LINKS.cv.en, kind: 'ghost', download: true }
     ],
-    note: 'Freelance from €1,200 · Full-time roles · Reply within one working day',
+    note: 'Freelance projects · Full-time roles · Reply within one working day',
     workTitle: 'Selected work',
     workIntro:
       'Six systems I designed, built and ran in production. Numbers come from release notes, test reports and a 4-week production trial.',
@@ -36,7 +36,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Start with a free call', href: bookingHref(), kind: 'primary' },
       { label: 'See packages', href: '#services', kind: 'ghost' }
     ],
-    note: 'Fixed price from €1,200 · 1 to 6 weeks · You own everything at handover',
+    note: 'Fixed price agreed upfront · 1 to 6 weeks · You own everything at handover',
     workTitle: 'Systems I have built for teams like yours',
     workIntro:
       'Automation, AI and full-stack builds with measured results. Client names stay private; the numbers are real.',

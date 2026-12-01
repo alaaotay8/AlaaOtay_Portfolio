@@ -71,7 +71,7 @@
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 1240px;
+    max-width: 1520px;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }

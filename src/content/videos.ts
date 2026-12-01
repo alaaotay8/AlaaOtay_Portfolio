@@ -16,5 +16,8 @@ export const MITUS_VIDEOS: readonly YouTubeVideo[] = [
 
 /** Demo reels per project slug. */
 export const PROJECT_VIDEOS: Readonly<Record<string, readonly YouTubeVideo[]>> = {
-  'mitus-ai': MITUS_VIDEOS
+  'mitus-ai': MITUS_VIDEOS.filter((v) => v.id !== 'SQ85SHEatj4')
 }
+
+/** The two demos shown on the home page: the full platform and the clinician flow. */
+export const FEATURED_VIDEOS: readonly YouTubeVideo[] = MITUS_VIDEOS.slice(0, 2)

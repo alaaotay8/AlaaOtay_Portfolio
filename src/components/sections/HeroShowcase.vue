@@ -34,11 +34,14 @@ function start(): void {
   stop()
   if (reduced.value || props.projects.length < 2) return
   timer = setInterval(() => {
-    if (document.visibilityState === 'visible') active.value = (active.value + 1) % props.projects.length
+    if (document.visibilityState === 'visible')
+      active.value = (active.value + 1) % props.projects.length
   }, ROTATE_MS)
 }
 
-const running = computed(() => !reduced.value && !paused.value && !stopped.value && props.projects.length > 1)
+const running = computed(
+  () => !reduced.value && !paused.value && !stopped.value && props.projects.length > 1
+)
 
 function select(i: number): void {
   active.value = i
@@ -66,90 +69,164 @@ watch(
 </script>
 
 <template>
-  <div class="relative" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false">
+  <div
+    class="relative"
+    @mouseenter="paused = true"
+    @mouseleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
+  >
     <figure class="relative overflow-hidden rounded-[1.75rem] bg-brand">
       <MediaImage
         image-key="portrait-cobalt"
         :alt="content.about.portraitAlt"
         eager
         sizes="(min-width: 1024px) 600px, 100vw"
-        img-class="aspect-square w-full object-cover object-[50%_14%] sm:aspect-[4/3] lg:aspect-[6/5.4] lg:-translate-x-[7%] lg:scale-[1.14]"
+        img-class="aspect-[4/3] w-full object-cover object-[50%_16%] lg:aspect-[16/11]"
       />
-      <figcaption class="absolute left-4 top-4 rounded-xl bg-surface/95 px-3.5 py-2 shadow-soft">
-        <span class="block text-[0.9375rem] font-bold leading-tight text-ink">{{ content.about.name }}</span>
-        <span class="data block leading-tight text-muted">{{ content.about.role.split(' · ')[1] ?? content.about.role }}</span>
+      <figcaption class="shadow-soft absolute left-4 top-4 rounded-xl bg-surface/95 px-3.5 py-2">
+        <span class="block text-[0.9375rem] font-bold leading-tight text-ink">{{
+          content.about.name
+        }}</span>
+        <span class="data block leading-tight text-muted">{{
+          content.about.role.split(' · ')[1] ?? content.about.role
+        }}</span>
       </figcaption>
     </figure>
 
-    <!-- Product window: cycles through the projects on the board -->
-    <RouterLink
-      v-if="current"
-      :to="`/work/${current.slug}`"
-      class="float-frame group relative z-10 -mt-28 ml-6 mr-20 hidden overflow-hidden rounded-xl2 border border-line bg-surface shadow-lift sm:block lg:absolute lg:-bottom-10 lg:-left-10 lg:m-0 lg:w-[68%]"
-      :aria-label="`${current.title}: ${t('work.readCase')}`"
+    <!-- Product window and board sit under the portrait, never over the face -->
+    <div
+      class="relative z-10 -mt-14 grid items-end gap-3 px-3 sm:-mt-24 sm:grid-cols-[1.45fr_1fr] sm:gap-4 sm:px-5"
     >
-      <div class="relative flex items-center gap-3 border-b border-line bg-surface-2/80 px-3 py-2.5">
-        <span aria-hidden="true" class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span></span>
-        <span class="data flex min-w-0 items-center gap-1.5 truncate rounded-md bg-surface px-2.5 py-1 text-muted">
-          <svg viewBox="0 0 12 12" aria-hidden="true" class="h-3 w-3 shrink-0 fill-none stroke-current" stroke-width="1.4"><rect x="2.5" y="5.5" width="7" height="5" rx="1" /><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" /></svg>
-          <Transition name="label" mode="out-in"><span :key="current.slug" class="truncate">{{ current.frameLabel }}</span></Transition>
-        </span>
-        <span v-if="running" :key="`p-${active}`" class="progress absolute bottom-0 left-0 h-[2px] bg-brand" :style="{ animationDuration: `${ROTATE_MS}ms` }" aria-hidden="true"></span>
-      </div>
-      <div class="relative aspect-[16/10] bg-night">
-        <template v-for="(p, i) in projects" :key="p.slug">
-          <MediaImage
-            v-if="p.cover"
-            :image-key="p.cover.key"
-            :alt="i === active ? p.cover.alt : ''"
-            :eager="i === 0"
-            sizes="(min-width: 1024px) 420px, 80vw"
-            img-class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-out"
-            :class="i === active ? 'opacity-100' : 'opacity-0'"
-          />
-        </template>
-      </div>
-    </RouterLink>
-
-    <!-- Production board -->
-    <div class="board on-night-surface relative z-20 mx-4 -mt-10 rounded-2xl bg-night p-4 text-night-ink shadow-lift sm:absolute sm:right-[-0.75rem] sm:top-[22%] sm:m-0 sm:w-[17.5rem] lg:-right-8">
-      <div class="mb-3 flex items-center justify-between gap-2">
-        <p class="data flex items-center gap-2 whitespace-nowrap uppercase tracking-[0.04em] text-night-ink/70">
-          <span class="status-dot" aria-hidden="true"></span>{{ t('hero.board') }}
-        </p>
-        <button
-          v-if="!reduced && projects.length > 1"
-          type="button"
-          class="grid h-7 w-7 place-items-center rounded-full text-night-ink/70 transition-colors hover:bg-white/10 hover:text-night-ink"
-          :aria-label="stopped ? t('hero.resume') : t('hero.pause')"
-          :aria-pressed="stopped"
-          @click="toggleRotation"
+      <RouterLink
+        v-if="current"
+        :to="`/work/${current.slug}`"
+        class="float-frame shadow-lift group relative hidden overflow-hidden rounded-xl2 border border-line bg-surface sm:block"
+        :aria-label="`${current.title}: ${t('work.readCase')}`"
+      >
+        <div
+          class="relative flex items-center gap-3 border-b border-line bg-surface-2/80 px-3 py-2.5"
         >
-          <svg v-if="stopped" viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8Z" /></svg>
-          <svg v-else viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" /><rect x="9.5" y="3" width="3" height="10" rx="1" /></svg>
-        </button>
-      </div>
-      <ul class="grid gap-1">
-        <li v-for="(p, i) in projects" :key="p.slug">
-          <button
-            type="button"
-            class="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-300"
-            :class="i === active ? 'bg-white/10' : 'hover:bg-white/5'"
-            :aria-pressed="i === active"
-            :aria-label="`${t('hero.show')}: ${p.title}`"
-            @click="select(i)"
+          <span aria-hidden="true" class="flex gap-1.5"
+            ><span class="h-2.5 w-2.5 rounded-full bg-line"></span
+            ><span class="h-2.5 w-2.5 rounded-full bg-line"></span
+          ></span>
+          <span
+            class="data flex min-w-0 items-center gap-1.5 truncate rounded-md bg-surface px-2.5 py-1 text-muted"
           >
-            <span class="data truncate" :class="i === active ? 'text-night-ink' : 'text-night-ink/65'">{{ p.frameLabel ?? p.title }}</span>
-            <span class="data flex shrink-0 items-center gap-1.5 text-night-ink/60"><span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>live</span>
+            <svg
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+              class="h-3 w-3 shrink-0 fill-none stroke-current"
+              stroke-width="1.4"
+            >
+              <rect x="2.5" y="5.5" width="7" height="5" rx="1" />
+              <path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" />
+            </svg>
+            <Transition name="label" mode="out-in"
+              ><span :key="current.slug" class="truncate">{{
+                current.frameLabel
+              }}</span></Transition
+            >
+          </span>
+          <span
+            v-if="running"
+            :key="`p-${active}`"
+            class="progress absolute bottom-0 left-0 h-[2px] bg-brand"
+            :style="{ animationDuration: `${ROTATE_MS}ms` }"
+            aria-hidden="true"
+          ></span>
+        </div>
+        <div class="relative aspect-[2/1] bg-night">
+          <template v-for="(p, i) in projects" :key="p.slug">
+            <MediaImage
+              v-if="p.cover"
+              :image-key="p.cover.key"
+              :alt="i === active ? p.cover.alt : ''"
+              :eager="i === 0"
+              sizes="(min-width: 1024px) 420px, 80vw"
+              img-class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-out"
+              :class="i === active ? 'opacity-100' : 'opacity-0'"
+            />
+          </template>
+        </div>
+      </RouterLink>
+
+      <!-- Production board -->
+      <div
+        class="board on-night-surface shadow-lift relative rounded-2xl bg-night p-4 text-night-ink"
+      >
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <p
+            class="data flex items-center gap-2 whitespace-nowrap uppercase tracking-[0.04em] text-night-ink/70"
+          >
+            <span class="status-dot" aria-hidden="true"></span>{{ t('hero.board') }}
+          </p>
+          <button
+            v-if="!reduced && projects.length > 1"
+            type="button"
+            class="grid h-7 w-7 place-items-center rounded-full text-night-ink/70 transition-colors hover:bg-white/10 hover:text-night-ink"
+            :aria-label="stopped ? t('hero.resume') : t('hero.pause')"
+            :aria-pressed="stopped"
+            @click="toggleRotation"
+          >
+            <svg
+              v-if="stopped"
+              viewBox="0 0 16 16"
+              class="h-3.5 w-3.5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M4.5 2.8v10.4L13 8Z" />
+            </svg>
+            <svg
+              v-else
+              viewBox="0 0 16 16"
+              class="h-3.5 w-3.5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="3.5" y="3" width="3" height="10" rx="1" />
+              <rect x="9.5" y="3" width="3" height="10" rx="1" />
+            </svg>
           </button>
-        </li>
-      </ul>
-      <Transition name="label" mode="out-in">
-        <p v-if="current?.metric" :key="current.slug" class="mt-2 flex items-baseline gap-2.5 border-t border-white/10 px-2.5 pt-3">
-          <span class="display shrink-0 text-[1.75rem] leading-none text-lemon">{{ current.metric.value }}</span>
-          <span class="text-[0.8125rem] leading-snug text-night-ink/80">{{ current.metric.label }}</span>
-        </p>
-      </Transition>
+        </div>
+        <ul class="grid gap-1">
+          <li v-for="(p, i) in projects" :key="p.slug">
+            <button
+              type="button"
+              class="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-300"
+              :class="i === active ? 'bg-white/10' : 'hover:bg-white/5'"
+              :aria-pressed="i === active"
+              :aria-label="`${t('hero.show')}: ${p.title}`"
+              @click="select(i)"
+            >
+              <span
+                class="data truncate"
+                :class="i === active ? 'text-night-ink' : 'text-night-ink/65'"
+                >{{ p.frameLabel ?? p.title }}</span
+              >
+              <span class="data flex shrink-0 items-center gap-1.5 text-night-ink/60"
+                ><span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>live</span
+              >
+            </button>
+          </li>
+        </ul>
+        <Transition name="label" mode="out-in">
+          <p
+            v-if="current?.metric"
+            :key="current.slug"
+            class="mt-2 flex items-baseline gap-2.5 border-t border-white/10 px-2.5 pt-3"
+          >
+            <span class="display shrink-0 text-[1.75rem] leading-none text-lemon">{{
+              current.metric.value
+            }}</span>
+            <span class="text-[0.8125rem] leading-snug text-night-ink/80">{{
+              current.metric.label
+            }}</span>
+          </p>
+        </Transition>
+      </div>
     </div>
   </div>
 </template>

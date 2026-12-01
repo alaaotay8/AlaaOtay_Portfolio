@@ -28,13 +28,12 @@ const content = useContent()
       </div>
 
       <ol class="grid gap-px overflow-hidden rounded-xl2 border border-line bg-line md:grid-cols-2 lg:col-span-8">
-        <li v-for="(s, i) in content.capabilities" :key="s.id" v-reveal="(i % 2) * 60" class="flex flex-col gap-3 bg-surface p-6">
+        <li v-for="(s, i) in content.capabilities" :key="s.id" v-reveal="(i % 2) * 60" class="flex flex-col gap-3 bg-surface p-6 sm:p-7">
           <div class="flex items-center gap-3">
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><StageIcon :name="s.id" /></span>
             <h3 class="heading text-[1.1875rem] text-ink">{{ s.title }}</h3>
           </div>
           <p class="text-[0.9375rem] leading-relaxed text-muted">{{ s.body }}</p>
-          <p class="text-[0.8125rem] leading-relaxed text-faint">{{ s.tools.join(' · ') }}</p>
           <RouterLink v-if="s.proof.href.startsWith('/')" :to="s.proof.href" class="mt-auto inline-flex items-center gap-1.5 pt-1 text-[0.875rem] font-semibold text-brand link-underline">
             {{ t('cycle.proof') }}: {{ s.proof.label }}
           </RouterLink>

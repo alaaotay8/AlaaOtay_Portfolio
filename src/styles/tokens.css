@@ -58,7 +58,7 @@
   --step-4: clamp(2.375rem, 1.55rem + 3.1vw, 4.125rem);
 
   --space-section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
-  --gutter: clamp(1.125rem, 0.6rem + 2.2vw, 2.5rem);
+  --gutter: clamp(1.125rem, 0.6rem + 2.2vw, 3rem);
   --measure: 64ch;
   --radius: 1.25rem;
 

@@ -93,7 +93,7 @@ const fr: Messages = {
     proof: 'Preuve',
     cta: 'Commencer par un appel gratuit',
     also: 'Aussi disponible',
-    note: 'Vous hésitez ? Décrivez le problème, je vous propose un périmètre et un prix fixe.'
+    note: 'Chaque formule a un prix fixe, convenu après un appel gratuit de 30 minutes. Vous hésitez ? Décrivez le problème, je vous propose un périmètre.'
   },
   process: {
     title: 'Comment se déroule un projet',

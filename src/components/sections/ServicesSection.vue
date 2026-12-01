@@ -57,9 +57,9 @@ const ctaHref = computed(() => {
         <div class="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5">
           <p class="text-[0.875rem] font-medium md:min-h-[2lh]" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.forWho }}</p>
           <h3 class="heading mt-2 text-step-2 md:min-h-[2lh]">{{ s.name }}</h3>
-          <p class="mt-3 flex flex-wrap items-baseline gap-x-3">
-            <span class="display text-[1.75rem] leading-none" :class="i === 0 ? 'text-lemon dark:text-on-brand' : 'text-brand'">{{ s.price || t('services.priceFallback') }}</span>
-            <span class="text-[0.9375rem]" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.timeline }}</span>
+          <p class="data mt-3 inline-flex items-center gap-2 self-start rounded-full px-3 py-1" :class="i === 0 ? 'bg-on-brand/15 text-on-brand' : 'bg-brand-soft text-brand'">
+            <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.8V8l2 1.3" /></svg>
+            {{ s.timeline }}
           </p>
           <p class="mt-4 text-[0.9375rem] leading-relaxed" :class="i === 0 ? 'text-on-brand/90' : 'text-muted'">{{ s.outcome }}</p>
           <h4 class="sr-only">{{ t('services.includes') }}</h4>
@@ -87,8 +87,7 @@ const ctaHref = computed(() => {
           <p class="font-semibold text-ink sm:col-span-3">{{ s.name }}</p>
           <p class="text-[0.9375rem] text-muted sm:col-span-6">{{ s.outcome }}</p>
           <p class="text-[0.9375rem] sm:col-span-3 sm:text-right">
-            <span class="font-bold text-brand">{{ s.price || t('services.priceFallback') }}</span>
-            <span class="text-muted"> · {{ s.timeline }}</span>
+            <span class="data text-brand">{{ s.timeline }}</span>
           </p>
         </li>
       </ul>

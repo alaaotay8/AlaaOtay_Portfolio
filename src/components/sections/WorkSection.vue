@@ -9,7 +9,8 @@ import type { Project } from '@/content/types'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
 import ProjectVisual from './ProjectVisual.vue'
 import DemoReel from '@/components/ui/DemoReel.vue'
-import { MITUS_VIDEOS } from '@/content/videos'
+import { FEATURED_VIDEOS } from '@/content/videos'
+import { image } from '@/content/media'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -21,8 +22,35 @@ const ranked = computed<Project[]>(() =>
   PROFILES[id.value].ranking.flatMap((slug) => content.value.projects.filter((p) => p.slug === slug))
 )
 const feature = computed(() => ranked.value[0])
-/** Remaining ranked projects; every third one is laid out wide to break the grid rhythm. */
-const rest = computed(() => ranked.value.slice(1).map((p, i) => ({ p, wide: i % 3 === 2 })))
+/** Frames follow the screenshot's own shape, kept between these ratios so text stays legible. */
+const MIN_RATIO = 1.6
+const MAX_RATIO = 2.2
+
+function ratioOf(p: Project): number {
+  if (p.demo) return 16 / 9
+  if ((p.visual ?? 'browser') === 'browser' && p.cover) {
+    const { width, height } = image(p.cover.key)
+    return width / height
+  }
+  return MIN_RATIO
+}
+
+function aspectFor(...ps: (Project | undefined)[]): string {
+  const r = Math.max(...ps.filter((x): x is Project => !!x).map(ratioOf))
+  return `${Math.min(MAX_RATIO, Math.max(MIN_RATIO, r)).toFixed(3)} / 1`
+}
+
+const featureAspect = computed(() => aspectFor(feature.value))
+
+/** Remaining ranked projects: pairs, with every third one wide. A pair shares one frame shape. */
+const rest = computed(() => {
+  const list = ranked.value.slice(1)
+  return list.map((p, i) => {
+    const wide = i % 3 === 2
+    const g = Math.floor(i / 3) * 3
+    return { p, wide, aspect: wide ? aspectFor(p) : aspectFor(list[g], list[g + 1]) }
+  })
+})
 const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.value].ranking.includes(p.slug)))
 
 </script>
@@ -34,7 +62,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
     <!-- Feature -->
     <article v-if="feature" :key="`f-${feature.slug}`" class="group relative mt-12 grid items-center gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12" v-reveal>
       <div class="lg:col-span-7">
-        <ProjectVisual :project="feature" sizes="(min-width: 1024px) 720px, 100vw" />
+        <ProjectVisual :project="feature" :aspect="featureAspect" sizes="(min-width: 1024px) 760px, 100vw" />
       </div>
       <div class="lg:col-span-5">
         <p class="data text-muted">{{ feature.client }} · <span class="whitespace-nowrap">{{ feature.period }}</span></p>
@@ -69,14 +97,14 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
     <!-- The rest: pairs, with every third project wide -->
     <div class="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-20">
       <article
-        v-for="({ p, wide }, i) in rest"
+        v-for="({ p, wide, aspect }, i) in rest"
         :key="p.slug"
         v-reveal="(i % 2) * 80"
         class="group relative grid content-start gap-6"
         :class="wide && 'md:col-span-2 md:grid-cols-12 md:items-center md:gap-10'"
       >
         <div :class="wide && 'md:order-2 md:col-span-7'">
-          <ProjectVisual :project="p" :sizes="wide ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 768px) 50vw, 100vw'" />
+          <ProjectVisual :project="p" :aspect="aspect" :sizes="wide ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 768px) 50vw, 100vw'" />
         </div>
         <div :class="wide && 'md:order-1 md:col-span-5'">
           <p class="data text-muted">{{ p.client }} · <span class="whitespace-nowrap">{{ p.period }}</span></p>
@@ -114,7 +142,7 @@ const more = computed(() => content.value.projects.filter((p) => !PROFILES[id.va
         </div>
         <p class="max-w-[52ch] text-[0.9375rem] text-muted lg:col-span-5">{{ t('demo.reelIntro') }}</p>
       </div>
-      <DemoReel :videos="MITUS_VIDEOS" />
+      <DemoReel :videos="FEATURED_VIDEOS" />
     </div>
 
     <!-- More work, collapsed -->

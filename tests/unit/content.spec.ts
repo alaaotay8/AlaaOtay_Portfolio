@@ -87,11 +87,11 @@ describe('content integrity', () => {
     }
   })
 
-  it('every project has a plain-language outcome and every freelance package a price', () => {
+  it('every project has a plain-language outcome and every freelance package a timeline', () => {
     for (const [name, c] of locales) {
       for (const p of c.projects) expect(p.outcome.length, `${name}:${p.slug}`).toBeGreaterThan(20)
       for (const id of PROFILES.freelance.services) {
-        expect(c.services.find((s) => s.id === id)?.price, `${name}:${id}`).toBeTruthy()
+        expect(c.services.find((s) => s.id === id)?.timeline, `${name}:${id}`).toBeTruthy()
       }
     }
   })

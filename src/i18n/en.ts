@@ -91,7 +91,7 @@ const en = {
     proof: 'Proof',
     cta: 'Start with a free call',
     also: 'Also available',
-    note: 'Not sure which fits? Describe the problem and I will suggest a scope and a fixed price.'
+    note: 'Every package is a fixed price, agreed after a free 30-minute call. Not sure which fits? Describe the problem and I will suggest a scope.'
   },
   process: {
     title: 'How a project runs',

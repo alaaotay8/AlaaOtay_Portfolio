@@ -8,7 +8,7 @@ export const services: Service[] = [
     outcome: 'One painful process mapped and automated in n8n, with error branches, alerts and an audit log.',
     includes: ['Process map and time-saved estimate', 'n8n workflows with error handling', 'Alerts to Slack, Discord or email', 'Docs and a recorded walkthrough'],
     timeline: '1–2 weeks',
-    price: 'From €1,200',
+    price: '',
     image: 'n8n-chatbot',
     proof: '14 h of ops time saved per week in a production trial'
   },
@@ -19,7 +19,7 @@ export const services: Service[] = [
     outcome: 'A RAG assistant or agent over your docs and tools, on web, WhatsApp or voice, with a human review queue and a cost ledger.',
     includes: ['Ingestion from Drive, Notion or PDFs', 'An eval set and a quality score', 'Guardrails and escalation to a human', 'Usage and cost dashboard'],
     timeline: '2–3 weeks',
-    price: 'From €2,500',
+    price: '',
     image: 'mitus-agent',
     proof: '91% answer quality; 1,042 AI calls for $0.24'
   },
@@ -30,7 +30,7 @@ export const services: Service[] = [
     outcome: 'A scoped web app built and deployed: auth, database, admin, real-time features, tests and CI.',
     includes: ['Architecture and data model', 'Vue or React frontend', 'FastAPI or Node on Postgres', 'Deploy, monitoring and handover'],
     timeline: '4–6 weeks',
-    price: 'From €6,000',
+    price: '',
     image: 'cu-clean',
     proof: 'Conductores Unidos: 36 PRs, 241 tests, live demo'
   },
@@ -41,7 +41,7 @@ export const services: Service[] = [
     outcome: 'An audit, fixes for the critical issues, then tests, monitoring and runbooks so it stays fixed.',
     includes: ['Code and infra audit, ranked', 'Fixes for critical and high issues', 'Tests and alerts on failure paths', 'Runbook for your team'],
     timeline: '1–3 weeks',
-    price: 'From €1,500',
+    price: '',
     image: 'esteps-dashboard',
     proof: 'A 5-month silent outage recovered with 0 data lost'
   },
@@ -52,7 +52,7 @@ export const services: Service[] = [
     outcome: 'Lead sourcing, scoring, enrichment and multi-channel sequences wired into your CRM, with consent and deliverability guards.',
     includes: ['ICP and a scoring rubric', 'Enrichment and list building', 'Sequences with reply classification', 'CRM sync and funnel dashboard'],
     timeline: '2–4 weeks',
-    price: 'From €2,000',
+    price: '',
     image: 'n8n-outreach',
     proof: '128 cold emails, 0 bounces; a UCLA call booked in 4 days'
   },

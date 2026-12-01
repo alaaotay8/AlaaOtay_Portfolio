@@ -26,7 +26,7 @@ function pick(i: number): void {
 <template>
   <div class="grid gap-4 lg:grid-cols-12 lg:gap-5">
     <!-- Stage -->
-    <div class="relative overflow-hidden rounded-xl2 border border-line bg-night shadow-soft lg:col-span-8">
+    <div class="relative self-start overflow-hidden rounded-xl2 border border-line bg-night shadow-soft lg:col-span-8">
       <div class="relative aspect-video">
         <iframe
           v-if="started"
