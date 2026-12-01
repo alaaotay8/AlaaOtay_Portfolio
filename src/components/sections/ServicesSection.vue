@@ -68,6 +68,9 @@ const ctaHref = computed(() => {
           <div class="flex flex-col">
           <p class="text-[0.875rem] font-medium" :class="i === 0 ? 'text-on-brand/80' : 'text-muted'">{{ s.forWho }}</p>
           <h3 class="heading mt-2 text-step-2">{{ s.name }}</h3>
+          <p v-if="s.price" class="mt-2 text-[1.0625rem] font-bold" :class="i === 0 ? 'text-on-brand' : 'text-ink'">
+            {{ s.price }} <span class="whitespace-nowrap text-[0.8125rem] font-medium" :class="i === 0 ? 'text-on-brand/75' : 'text-muted'">· {{ t('services.budget') }}</span>
+          </p>
           <p class="data mt-3 inline-flex items-center gap-2 self-start rounded-full px-3 py-1" :class="i === 0 ? 'bg-on-brand/15 text-on-brand' : 'bg-brand-soft text-brand'">
             <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.8V8l2 1.3" /></svg>
             {{ s.timeline }}
@@ -105,6 +108,7 @@ const ctaHref = computed(() => {
           <p class="text-[0.9375rem] text-muted sm:col-span-6">{{ s.outcome }}</p>
           <p class="text-[0.9375rem] sm:col-span-3 sm:text-right">
             <span class="data text-brand">{{ s.timeline }}</span>
+            <span v-if="s.price" class="block font-semibold text-ink">{{ s.price }}</span>
           </p>
         </li>
       </ul>

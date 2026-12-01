@@ -40,7 +40,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Start with a free call', href: bookingHref(), kind: 'primary' },
       { label: 'See packages', href: '#services', kind: 'ghost' }
     ],
-    note: 'Fixed price agreed upfront · 1 week to several months · You own everything at handover',
+    note: 'Fixed price from €400 · Evenings and weekends, UTC+1 · You own everything at handover',
     workTitle: 'Systems I have built for teams like yours',
     workIntro:
       'Automation, AI and full-stack builds with measured results. Client names stay private; the numbers are real.',

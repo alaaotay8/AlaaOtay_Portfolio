@@ -181,12 +181,12 @@ export const faq: Faq[] = [
   {
     id: 'freelanceAvailability',
     q: 'Do you take freelance projects alongside your role?',
-    a: 'Yes, scoped ones. I keep only a few builds running at a time so each gets full attention, and I never reuse an employer’s or a client’s code.'
+    a: 'Yes. My day job (eSteps Health and Mitus AI) is full-time and remote, so client work runs on weekday evenings (UTC+1) and weekends: about 15 to 20 hours a week, one project at a time. You still get a demo every week and a reply within one working day, and I never reuse an employer’s or a client’s code.'
   },
   {
     id: 'pricing',
     q: 'How do you price?',
-    a: 'A fixed price per scope, agreed before work starts, after a free 30-minute call. Paid in milestones. No hourly meter running.'
+    a: 'Typical budgets: an automation or AI agent €800 – €2,500, a GTM engine €1,200 – €3,000, an MVP first version €2,500 – €6,000, a production rescue €400 – €1,500, fractional CTO €800 – €1,500 a month. After a free 30-minute call you get one fixed price, paid in milestones. Small changes after handover: €35 an hour.'
   },
   {
     id: 'scope',
@@ -206,7 +206,7 @@ export const faq: Faq[] = [
   {
     id: 'timezone',
     q: 'Where are you, and when are you online?',
-    a: 'Monastir, Tunisia, UTC+1 all year. Full overlap with Europe, most of the day with the Gulf, and US East Coast mornings.'
+    a: 'Monastir, Tunisia, UTC+1 all year. Calls on weekday evenings, 18:00 to 21:00 UTC+1 (midday on the US East Coast), and on weekends. Messages get a reply within one working day.'
   },
   {
     id: 'nda',

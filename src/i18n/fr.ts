@@ -40,7 +40,7 @@ const fr: Messages = {
     trust: 'Confiance',
     contact: 'Contact'
   },
-  mobileCta: { note: 'Appel gratuit de 30 min, réponse sous un jour' },
+  mobileCta: { note: 'Appel gratuit, 30 min' },
   hero: {
     pause: 'Mettre la rotation en pause',
     resume: 'Reprendre la rotation',
@@ -87,6 +87,7 @@ const fr: Messages = {
     mine: 'Avec moi : un seul responsable, du début à la fin'
   },
   services: {
+    budget: 'budget habituel',
     includes: 'Inclus',
     timeline: 'Délai',
     price: 'Prix',
@@ -94,7 +95,7 @@ const fr: Messages = {
     proof: 'Preuve\u00A0:',
     cta: 'Commencer par un appel gratuit',
     also: 'Aussi disponible',
-    note: 'Chaque formule a un prix fixe, convenu après un appel gratuit de 30 minutes. Vous hésitez ? Décrivez le problème, je vous propose un périmètre.'
+    note: 'Les prix sont des budgets habituels. Après un appel gratuit de 30 minutes, vous recevez un prix fixe pour votre périmètre. Les projets clients avancent en soirée (UTC+1) et le week-end, un projet à la fois.'
   },
   process: {
     title: 'Comment se déroule un projet',

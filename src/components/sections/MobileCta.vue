@@ -52,11 +52,12 @@ const shown = computed(() => pastHero.value && !contactVisible.value && !!primar
     :class="shown ? 'is-shown' : 'pointer-events-none'"
     :aria-hidden="!shown"
   >
-    <div class="flex items-center gap-3">
-      <p class="min-w-0 flex-1 text-[0.8125rem] leading-snug text-muted">
+    <div class="flex items-center justify-end gap-3">
+      <!-- The note only fits beside the button on wider phones; the button already says "free call". -->
+      <p class="hidden min-w-0 flex-1 text-[0.8125rem] leading-snug text-muted min-[430px]:block">
         <span class="status-dot mr-1.5 inline-block align-middle" aria-hidden="true"></span>{{ t('mobileCta.note') }}
       </p>
-      <ButtonLink v-if="primary" :href="primary.href" :kind="primary.kind === 'ghost' ? 'primary' : primary.kind" :download="primary.download" :tabindex="shown ? 0 : -1">{{
+      <ButtonLink v-if="primary" class="w-full justify-center min-[430px]:w-auto" :href="primary.href" :kind="primary.kind === 'ghost' ? 'primary' : primary.kind" :download="primary.download" :tabindex="shown ? 0 : -1">{{
         primary.label
       }}</ButtonLink>
     </div>

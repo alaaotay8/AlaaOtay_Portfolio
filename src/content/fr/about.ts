@@ -181,12 +181,12 @@ export const faq: Faq[] = [
   {
     id: 'freelanceAvailability',
     q: 'Acceptez-vous des missions freelance en parallèle de votre poste ?',
-    a: 'Oui, des missions bien cadrées. Je ne mène que quelques projets à la fois pour que chacun reçoive toute mon attention, et je ne réutilise jamais le code d’un employeur ou d’un client.'
+    a: 'Oui. Mon poste principal (eSteps Health et Mitus AI) est à temps plein et à distance : les projets clients avancent en soirée (UTC+1) et le week-end, soit 15 à 20 heures par semaine, un projet à la fois. Vous avez quand même une démo chaque semaine et une réponse sous un jour ouvré, et je ne réutilise jamais le code d’un employeur ou d’un client.'
   },
   {
     id: 'pricing',
     q: 'Comment fixez-vous vos tarifs ?',
-    a: 'Un prix fixe par périmètre, convenu avant le début du travail, après un appel gratuit de 30 minutes. Paiement par jalons. Pas de compteur horaire.'
+    a: 'Budgets habituels : automatisation ou agent IA 800 – 2 500 €, moteur GTM 1 200 – 3 000 €, première version d’un MVP 2 500 – 6 000 €, sauvetage de production 400 – 1 500 €, CTO à temps partagé 800 – 1 500 € par mois. Après un appel gratuit de 30 minutes, vous recevez un prix fixe, payé par jalons. Petites modifications après la livraison : 35 € de l’heure.'
   },
   {
     id: 'scope',
@@ -206,7 +206,7 @@ export const faq: Faq[] = [
   {
     id: 'timezone',
     q: 'Où êtes-vous, et quand êtes-vous joignable ?',
-    a: 'À Monastir, en Tunisie, en UTC+1 toute l’année. Chevauchement complet avec l’Europe, la majeure partie de la journée avec le Golfe, et les matinées de la côte Est des États-Unis.'
+    a: 'À Monastir, en Tunisie, en UTC+1 toute l’année. Appels en semaine de 18 h à 21 h (UTC+1) et le week-end. Réponse aux messages sous un jour ouvré.'
   },
   {
     id: 'nda',

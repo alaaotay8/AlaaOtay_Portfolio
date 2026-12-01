@@ -5,9 +5,7 @@
     "vitest.config.*",
     "cypress.config.*",
     "nightwatch.conf.*",
-    "playwright.config.*",
-    "src/content/audiences.ts",
-    "src/content/types.ts"
+    "playwright.config.*"
   ],
   "compilerOptions": {
     "composite": true,

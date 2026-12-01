@@ -38,7 +38,7 @@ const en = {
     trust: 'Trust',
     contact: 'Contact'
   },
-  mobileCta: { note: 'Free 30-minute call, reply within a day' },
+  mobileCta: { note: 'Free 30-min call' },
   hero: {
     pause: 'Pause the rotation',
     resume: 'Resume the rotation',
@@ -85,6 +85,7 @@ const en = {
     mine: 'With me: one owner, start to finish'
   },
   services: {
+    budget: 'typical budget',
     includes: 'Includes',
     timeline: 'Timeline',
     price: 'Price',
@@ -92,7 +93,7 @@ const en = {
     proof: 'Proof:',
     cta: 'Start with a free call',
     also: 'Also available',
-    note: 'Every package is a fixed price, agreed after a free 30-minute call. Not sure which fits? Describe the problem and I will suggest a scope.'
+    note: 'Prices are typical budgets. After a free 30-minute call you get one fixed price for your scope. Client work runs on evenings (UTC+1) and weekends, one project at a time.'
   },
   process: {
     title: 'How a project runs',

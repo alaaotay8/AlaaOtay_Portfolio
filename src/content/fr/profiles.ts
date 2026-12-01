@@ -40,7 +40,7 @@ export const profiles: Record<ProfileId, ProfileCopy> = {
       { label: 'Commencer par un appel gratuit', href: bookingHref(), kind: 'primary' },
       { label: 'Voir les offres', href: '#services', kind: 'ghost' }
     ],
-    note: 'Prix fixe convenu à l’avance · D’une semaine à plusieurs mois · Tout vous appartient à la livraison',
+    note: 'Prix fixe dès 400 € · Soirs et week-ends, UTC+1 · Tout vous appartient à la livraison',
     workTitle: 'Des systèmes construits pour des équipes comme la vôtre',
     workIntro:
       'Automatisation, IA et full-stack, avec des résultats mesurés. Les noms des clients restent confidentiels ; les chiffres sont réels.',
